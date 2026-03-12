@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>com.claudehistory.plugin</id>
+    <name>Claude History</name>
+    <vendor email="plugin@claudehistory.com">Claude History</vendor>
+    <description><![CDATA[
+        Browse, search, and manage your Claude Code conversation history directly in your IDE.
+        Find past conversations, view full threads with syntax highlighting, and resume sessions in the terminal.
+    ]]></description>
+
+    <!-- Required for all modern plugins; enables cross-IDE compatibility (WebStorm + IDEA) -->
+    <depends>com.intellij.modules.platform</depends>
+    <!-- Terminal integration (bundled plugin; required for Phase 7 resume feature) -->
+    <depends>org.jetbrains.plugins.terminal</depends>
+    <!-- Optional: JCEF resource serving support. Not available in all IDE variants. -->
+    <depends optional="true" config-file="plugin-images.xml">com.intellij.platform.images</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window: Sidebar conversation tree (Phase 4 will flesh this out) -->
+        <toolWindow id="Claude History"
+                    factoryClass="com.claudehistory.ui.tree.ClaudeHistoryToolWindowFactory"
+                    anchor="right"
+                    icon="/icons/claude-history.svg"
+                    secondary="false"/>
+
+        <!-- Notifications -->
+        <notificationGroup id="Claude History"
+                           displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <!-- Actions registered in Phase 8 -->
+    </actions>
+</idea-plugin>

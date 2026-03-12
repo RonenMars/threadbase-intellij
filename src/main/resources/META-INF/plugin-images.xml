@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Extensions requiring com.intellij.platform.images go here (Phase 5) -->
+    </extensions>
+</idea-plugin>
