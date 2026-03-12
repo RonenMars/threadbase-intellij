@@ -1,0 +1,18 @@
+# Gradle
+.gradle/
+build/
+gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ Platform Plugin
+.intellijPlatform/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+
+# Node (for future webview)
+node_modules/
+webview/dist/
