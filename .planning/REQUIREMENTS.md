@@ -10,8 +10,8 @@
 - [x] **INFR-01**: Plugin builds with `./gradlew build` using IntelliJ Platform Gradle Plugin 2.12+, Kotlin 2.1.x, JVM 21
 - [x] **INFR-02**: Plugin loads in WebStorm 2025.3+ via `./gradlew runIde` with tool window visible
 - [x] **INFR-03**: Plugin loads in IntelliJ IDEA 2025.3+ (cross-IDE compatibility via `com.intellij.modules.platform`)
-- [ ] **INFR-04**: CI pipeline builds, tests, and verifies plugin on push/PR
-- [ ] **INFR-05**: At least 1 unit test and 1 integration test pass via `./gradlew test`
+- [x] **INFR-04**: CI pipeline builds, tests, and verifies plugin on push/PR
+- [x] **INFR-05**: At least 1 unit test and 1 integration test pass via `./gradlew test`
 
 ### Data Layer
 

@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
-status: planning
-stopped_at: Completed 00-scaffolding/00-01-PLAN.md
-last_updated: "2026-03-12T21:03:26.196Z"
-last_activity: 2026-03-12 — Roadmap created; ready to begin Phase 0
+status: in-progress
+stopped_at: Completed 00-scaffolding/00-02-PLAN.md
+last_updated: "2026-03-12T21:22:11Z"
+last_activity: 2026-03-12 — Completed 00-02 (CI workflow, JUnit 5 + BasePlatformTestCase tests)
 progress:
   total_phases: 11
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
-  percent: 50
+  completed_plans: 2
+  percent: 100
 ---
 
 # Project State
@@ -25,30 +25,31 @@ See: .planning/PROJECT.md (updated 2026-03-12)
 
 ## Current Position
 
-Phase: 0 of 10 (Scaffolding)
-Plan: 1 of 2 in current phase (00-01 complete)
-Status: In Progress
-Last activity: 2026-03-12 — Completed 00-01 (Gradle scaffolding, plugin.xml, tool window factory)
+Phase: 0 of 10 (Scaffolding) — COMPLETE
+Plan: 2 of 2 in current phase (00-01 and 00-02 complete)
+Status: Phase 0 Complete — Ready for Phase 1
+Last activity: 2026-03-12 — Completed 00-02 (CI workflow, JUnit 5 + BasePlatformTestCase tests, Phase 0 done)
 
-Progress: [█████░░░░░] 50%
+Progress: [██████████] 100% (Phase 0 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 52min
-- Total execution time: 0.87 hours
+- Total plans completed: 2
+- Average duration: 34min
+- Total execution time: 1.14 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 00-scaffolding | 1 completed | 52min | 52min |
+| 00-scaffolding | 2 completed | 68min | 34min |
 | Phase 00-scaffolding P01 | 52min | 3 tasks | 13 files |
+| Phase 00-scaffolding P02 | 16min | 2 tasks | 6 files |
 
 **Recent Trend:**
-- Last 5 plans: 52min
-- Trend: -
+- Last 5 plans: 52min, 16min
+- Trend: Faster (task complexity reduced)
 
 *Updated after each plan completion*
 
@@ -67,6 +68,10 @@ Recent decisions affecting current work:
 - [Phase 00-scaffolding]: Gradle 9.4.0 required for IntelliJ Platform Gradle Plugin 2.12.0 (not 8.x as STACK.md stated)
 - [Phase 00-scaffolding]: instrumentationTools() removed in plugin 2.12.0 — instrumentation now automatic
 - [Phase 00-scaffolding]: Use JAVA_HOME=/Applications/WebStorm.app/Contents/jbr/Contents/Home for all Gradle — Kotlin 2.1.21 fails on Java 25 version strings
+- [Phase 00-scaffolding P02]: junit:junit must be testImplementation (not testRuntimeOnly) — BasePlatformTestCase extends TestCase at compile time
+- [Phase 00-scaffolding P02]: Gradle 9 requires junit-platform-launcher explicitly on testRuntimeClasspath
+- [Phase 00-scaffolding P02]: junit-vintage-engine required to run JUnit 4 (BasePlatformTestCase) tests via useJUnitPlatform()
+- [Phase 00-scaffolding P02]: Exclude kotlinx-coroutines from MockK deps — IntelliJ Platform 2025.3 bundles patched coroutines with IntelliJ-specific methods not in Maven Central
 
 ### Pending Todos
 
@@ -80,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-12T21:03:26.180Z
-Stopped at: Completed 00-scaffolding/00-01-PLAN.md
+Last session: 2026-03-12T21:22:11Z
+Stopped at: Completed 00-scaffolding/00-02-PLAN.md
 Resume file: None

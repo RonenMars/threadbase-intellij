@@ -6,7 +6,7 @@ This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11
 
 ## Phases
 
-- [ ] **Phase 0: Scaffolding** - Build infrastructure, CI, and test framework verified
+- [x] **Phase 0: Scaffolding** - Build infrastructure, CI, and test framework verified
 - [ ] **Phase 1: Core Layer** - Pure-Kotlin models, scanner, profiles, export, and filters — zero IDE deps
 - [ ] **Phase 2: Search Engine** - Lucene 9.x in-memory indexer with classloader-safe initialization
 - [ ] **Phase 3: Service Layer** - HistoryService, persistent settings, startup activity wired into IntelliJ DI
@@ -37,8 +37,8 @@ This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11
   - Version corrections vs playbook: Kotlin 2.1.21 (not 1.9.25), Lucene 9.12.3 (not 9.12.1), coroutines must NOT be `implementation` (platform bundles them)
 **Plans**: 2 plans
 Plans:
-- [ ] 00-01-PLAN.md — Gradle build, directory structure, plugin.xml, tool window factory stub (INFR-01, INFR-02, INFR-03)
-- [ ] 00-02-PLAN.md — GitHub Actions CI + JUnit 5 unit test + BasePlatformTestCase integration test (INFR-04, INFR-05)
+- [x] 00-01-PLAN.md — Gradle build, directory structure, plugin.xml, tool window factory stub (INFR-01, INFR-02, INFR-03)
+- [x] 00-02-PLAN.md — GitHub Actions CI + JUnit 5 unit test + BasePlatformTestCase integration test (INFR-04, INFR-05)
 
 ### Phase 1: Core Layer
 **Goal**: All pure-Kotlin domain types, the JSONL scanner, profile manager, export formatters, and conversation filters — with zero `com.intellij` imports, enforced by CI
@@ -207,7 +207,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Scaffolding | 1/2 | In Progress|  |
+| 0. Scaffolding | 2/2 | Complete | 2026-03-12 |
 | 1. Core Layer | 0/? | Not started | - |
 | 2. Search Engine | 0/? | Not started | - |
 | 3. Service Layer | 0/? | Not started | - |
