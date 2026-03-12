@@ -207,7 +207,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Scaffolding | 0/2 | Not started | - |
+| 0. Scaffolding | 1/2 | In Progress|  |
 | 1. Core Layer | 0/? | Not started | - |
 | 2. Search Engine | 0/? | Not started | - |
 | 3. Service Layer | 0/? | Not started | - |

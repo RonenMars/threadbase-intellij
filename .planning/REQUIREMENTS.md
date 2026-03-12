@@ -1,0 +1,231 @@
+# Requirements: Claude History — IntelliJ Plugin
+
+**Defined:** 2026-03-12
+**Core Value:** Developers using Claude Code in JetBrains IDEs can instantly find, view, and resume any past conversation without leaving their IDE.
+
+## v1 Requirements
+
+### Infrastructure
+
+- [x] **INFR-01**: Plugin builds with `./gradlew build` using IntelliJ Platform Gradle Plugin 2.12+, Kotlin 2.1.x, JVM 21
+- [x] **INFR-02**: Plugin loads in WebStorm 2025.3+ via `./gradlew runIde` with tool window visible
+- [x] **INFR-03**: Plugin loads in IntelliJ IDEA 2025.3+ (cross-IDE compatibility via `com.intellij.modules.platform`)
+- [ ] **INFR-04**: CI pipeline builds, tests, and verifies plugin on push/PR
+- [ ] **INFR-05**: At least 1 unit test and 1 integration test pass via `./gradlew test`
+
+### Data Layer
+
+- [ ] **DATA-01**: Scanner reads JSONL conversation files from `~/.claude/projects/` directories
+- [ ] **DATA-02**: Scanner extracts ConversationMeta (id, projectPath, firstHumanMessage, lastModified, messageCount, model, sessionId, account) from JSONL files
+- [ ] **DATA-03**: Scanner parses full Conversation with all Message objects and ContentBlock variants (text, tool_use, tool_result)
+- [ ] **DATA-04**: Scanner handles malformed JSONL gracefully (skip bad files, don't crash)
+- [ ] **DATA-05**: Scanner uses LRU cache for metadata (100 entries) and full conversations (5 entries)
+- [ ] **DATA-06**: Multi-profile support: ProfileManager loads config dirs from profiles.json, creates defaults if missing
+- [ ] **DATA-07**: Core layer has zero `com.intellij` imports (enforced by CI check)
+
+### Search
+
+- [ ] **SRCH-01**: Lucene 9.x in-memory index (ByteBuffersDirectory) indexes all ConversationMeta fields
+- [ ] **SRCH-02**: Multi-field search across firstMessage, projectPath, model, sessionId
+- [ ] **SRCH-03**: Prefix matching works (typing "claud" matches "claude")
+- [ ] **SRCH-04**: Empty query returns empty list (not all documents)
+- [ ] **SRCH-05**: Index is thread-safe for concurrent reads during writes
+- [ ] **SRCH-06**: Lucene IndexWriter construction uses context classloader switch to avoid ServiceLoader failure
+- [ ] **SRCH-07**: Index and all Lucene resources are properly disposed on project close
+
+### Services
+
+- [ ] **SVCL-01**: HistoryService is a project-level service that orchestrates scanner, indexer, and profile manager
+- [ ] **SVCL-02**: HistoryService injects CoroutineScope via constructor (no GlobalScope, no project.coroutineScope)
+- [ ] **SVCL-03**: HistorySettings persists sort, date range, last search query, and default profile across IDE restarts
+- [ ] **SVCL-04**: StartupActivity only pre-warms ProfileManager (no JSONL scanning at startup)
+- [ ] **SVCL-05**: Full JSONL indexing deferred to first tool window open
+- [ ] **SVCL-06**: Plugin startup adds <50ms to IDE launch time
+
+### Tree UI
+
+- [ ] **TREE-01**: Sidebar tool window ("Claude History") appears in IDE with custom icon
+- [ ] **TREE-02**: Conversations displayed in tree grouped by project path segments
+- [ ] **TREE-03**: Single-child path chains collapse (e.g., Users/ronen/project → one node)
+- [ ] **TREE-04**: Conversation nodes show title (first 60 chars of first human message) and relative date
+- [ ] **TREE-05**: Folder nodes show conversation count
+- [ ] **TREE-06**: Double-click on conversation node opens conversation viewer
+- [ ] **TREE-07**: Speed search (typing in focused tree jumps to matching node)
+- [ ] **TREE-08**: Right-click context menu with relevant actions per node type
+- [ ] **TREE-09**: Toolbar with search, refresh, and filter controls
+- [ ] **TREE-10**: Empty state shows helpful message when no conversations found
+- [ ] **TREE-11**: Refresh button re-scans and updates tree
+- [ ] **TREE-12**: Sort by last modified date (default) or message count
+- [ ] **TREE-13**: Filter by date range (preset ranges: today, this week, this month)
+- [ ] **TREE-14**: Tree renders 500+ conversations without visible lag
+
+### Conversation Viewer
+
+- [ ] **VIEW-01**: Conversation opens in JCEF webview panel (editor tab or tool window)
+- [ ] **VIEW-02**: React webview renders full conversation with human/assistant turns
+- [ ] **VIEW-03**: Markdown content rendered with syntax highlighting
+- [ ] **VIEW-04**: Tool calls (bash, read_file, write_file, str_replace) displayed as structured cards
+- [ ] **VIEW-05**: Tool results collapsed by default with expand toggle
+- [ ] **VIEW-06**: Bridge adapter: `window.pluginBridge` replaces `acquireVsCodeApi()` for IntelliJ
+- [ ] **VIEW-07**: Copy message content to clipboard works via bridge
+- [ ] **VIEW-08**: Export from viewer triggers file save dialog
+- [ ] **VIEW-09**: "Open External" links open in system browser
+- [ ] **VIEW-10**: "Resume" action from viewer creates terminal session
+- [ ] **VIEW-11**: Webview respects IDE dark/light theme
+- [ ] **VIEW-12**: JCEF browser disposed properly when panel closes (no leaked processes)
+- [ ] **VIEW-13**: Graceful fallback panel shown when JCEF is unavailable with export option
+
+### Terminal
+
+- [ ] **TERM-01**: "Resume in Terminal" action creates new terminal tab with descriptive name
+- [ ] **TERM-02**: Terminal sends correct `claude --resume <session-id>` command
+- [ ] **TERM-03**: Terminal opens in correct project working directory
+- [ ] **TERM-04**: Account flag included when available (`--account <account>`)
+- [ ] **TERM-05**: Active sessions tracked across the plugin
+
+### Actions & Keybindings
+
+- [ ] **ACTN-01**: `Ctrl+Shift+H` opens search from anywhere in IDE
+- [ ] **ACTN-02**: Context menu: Open Conversation (on conversation nodes)
+- [ ] **ACTN-03**: Context menu: Browse Folder (on folder nodes)
+- [ ] **ACTN-04**: Context menu: Resume in Terminal (on conversation nodes)
+- [ ] **ACTN-05**: Context menu: Export (Markdown/JSON/text) with file save dialog
+- [ ] **ACTN-06**: Context menu: Copy Session ID
+- [ ] **ACTN-07**: All actions enable/disable based on selected node type
+- [ ] **ACTN-08**: All AnAction.getActionUpdateThread() returns BGT
+
+### Export
+
+- [ ] **EXPT-01**: Export conversation to Markdown format
+- [ ] **EXPT-02**: Export conversation to JSON format
+- [ ] **EXPT-03**: Export conversation to plain text format
+- [ ] **EXPT-04**: Export includes all messages with role labels
+- [ ] **EXPT-05**: Suggested filename includes conversation title or session ID
+
+### Quality
+
+- [ ] **QUAL-01**: Core layer unit test coverage ≥90% (Kover)
+- [ ] **QUAL-02**: Integration tests pass using BasePlatformTestCase
+- [ ] **QUAL-03**: Edge cases handled: malformed JSONL, empty files, Unicode content, very long messages
+- [ ] **QUAL-04**: Plugin passes `./gradlew verifyPlugin` with no deprecated API warnings
+- [ ] **QUAL-05**: Plugin ZIP is signed with valid certificate
+
+## v2 Requirements
+
+### Folder List Panel
+
+- **FLDR-01**: Second JCEF panel for browsing conversations within a specific folder
+- **FLDR-02**: Folder list supports sort and date range filtering
+- **FLDR-03**: Active terminal sessions highlighted in folder list
+
+### Enhanced Browsing
+
+- **EBRS-01**: Worktree branch name displayed alongside conversation entries
+- **EBRS-02**: Auto-scope tree to current open project on tool window open
+- **EBRS-03**: Full-text search within a single conversation (highlight matches)
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Real-time conversation sync | Read-only file browser; polling/file watchers add complexity and battery cost |
+| Token cost analytics | Separate analytics product; out of scope for history browser |
+| Conversation editing/annotation | Modifying JSONL breaks Claude Code's session resume capability |
+| Built-in AI chat | History browser, not chat client; market saturated (Continue.dev, ProxyAI, Cody) |
+| Cloud backup/sync | Privacy risk (conversations contain code); users expect local-only |
+| Diff view/code change tracking | Requires git history cross-reference; large surface area |
+| Credential/PII scrubbing | High false-positive risk; warn in export dialog instead |
+| Session sharing/publishing | Converts local tool into network feature; zero user demand |
+| Custom theme engine | IDE theme inherited via JCEF/Swing; no need to duplicate |
+| Android Studio support | JCEF unavailable; show fallback message only |
+| Lucene 10.x | Panama FFI conflicts with IntelliJ classloader restrictions |
+| Node.js subprocess architecture | Core is only ~2K LOC; direct Kotlin port avoids subprocess complexity |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| INFR-01 | Phase 0 | Complete |
+| INFR-02 | Phase 0 | Complete |
+| INFR-03 | Phase 0 | Complete |
+| INFR-04 | Phase 0 | Pending |
+| INFR-05 | Phase 0 | Pending |
+| DATA-01 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Pending |
+| DATA-05 | Phase 1 | Pending |
+| DATA-06 | Phase 1 | Pending |
+| DATA-07 | Phase 1 | Pending |
+| SRCH-01 | Phase 2 | Pending |
+| SRCH-02 | Phase 2 | Pending |
+| SRCH-03 | Phase 2 | Pending |
+| SRCH-04 | Phase 2 | Pending |
+| SRCH-05 | Phase 2 | Pending |
+| SRCH-06 | Phase 2 | Pending |
+| SRCH-07 | Phase 2 | Pending |
+| SVCL-01 | Phase 3 | Pending |
+| SVCL-02 | Phase 3 | Pending |
+| SVCL-03 | Phase 3 | Pending |
+| SVCL-04 | Phase 3 | Pending |
+| SVCL-05 | Phase 3 | Pending |
+| SVCL-06 | Phase 3 | Pending |
+| TREE-01 | Phase 4 | Pending |
+| TREE-02 | Phase 4 | Pending |
+| TREE-03 | Phase 4 | Pending |
+| TREE-04 | Phase 4 | Pending |
+| TREE-05 | Phase 4 | Pending |
+| TREE-06 | Phase 4 | Pending |
+| TREE-07 | Phase 4 | Pending |
+| TREE-08 | Phase 4 | Pending |
+| TREE-09 | Phase 4 | Pending |
+| TREE-10 | Phase 4 | Pending |
+| TREE-11 | Phase 4 | Pending |
+| TREE-12 | Phase 4 | Pending |
+| TREE-13 | Phase 4 | Pending |
+| TREE-14 | Phase 4 | Pending |
+| VIEW-01 | Phase 5 | Pending |
+| VIEW-02 | Phase 5 | Pending |
+| VIEW-03 | Phase 5 | Pending |
+| VIEW-04 | Phase 5 | Pending |
+| VIEW-05 | Phase 5 | Pending |
+| VIEW-06 | Phase 5 | Pending |
+| VIEW-07 | Phase 5 | Pending |
+| VIEW-08 | Phase 5 | Pending |
+| VIEW-09 | Phase 5 | Pending |
+| VIEW-10 | Phase 5 | Pending |
+| VIEW-11 | Phase 5 | Pending |
+| VIEW-12 | Phase 5 | Pending |
+| VIEW-13 | Phase 5 | Pending |
+| TERM-01 | Phase 7 | Pending |
+| TERM-02 | Phase 7 | Pending |
+| TERM-03 | Phase 7 | Pending |
+| TERM-04 | Phase 7 | Pending |
+| TERM-05 | Phase 7 | Pending |
+| ACTN-01 | Phase 8 | Pending |
+| ACTN-02 | Phase 8 | Pending |
+| ACTN-03 | Phase 8 | Pending |
+| ACTN-04 | Phase 8 | Pending |
+| ACTN-05 | Phase 8 | Pending |
+| ACTN-06 | Phase 8 | Pending |
+| ACTN-07 | Phase 8 | Pending |
+| ACTN-08 | Phase 8 | Pending |
+| EXPT-01 | Phase 8 | Pending |
+| EXPT-02 | Phase 8 | Pending |
+| EXPT-03 | Phase 8 | Pending |
+| EXPT-04 | Phase 8 | Pending |
+| EXPT-05 | Phase 8 | Pending |
+| QUAL-01 | Phase 9 | Pending |
+| QUAL-02 | Phase 9 | Pending |
+| QUAL-03 | Phase 9 | Pending |
+| QUAL-04 | Phase 10 | Pending |
+| QUAL-05 | Phase 10 | Pending |
+
+**Coverage:**
+- v1 requirements: 72 total
+- Mapped to phases: 72
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-03-12*
+*Last updated: 2026-03-12 after initial definition*
