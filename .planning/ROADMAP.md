@@ -35,7 +35,10 @@ This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11
   - Pitfall 12: Add `opentest4j:1.3.0` + `junit:4.13.2` to `testRuntimeOnly` or all JUnit5 tests fail with `NoClassDefFoundError`
   - Pitfall 14: Verify `com.intellij.platform.images` availability; use optional `<depends>` if not confirmed present in all target IDEs
   - Version corrections vs playbook: Kotlin 2.1.21 (not 1.9.25), Lucene 9.12.3 (not 9.12.1), coroutines must NOT be `implementation` (platform bundles them)
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 00-01-PLAN.md — Gradle build, directory structure, plugin.xml, tool window factory stub (INFR-01, INFR-02, INFR-03)
+- [ ] 00-02-PLAN.md — GitHub Actions CI + JUnit 5 unit test + BasePlatformTestCase integration test (INFR-04, INFR-05)
 
 ### Phase 1: Core Layer
 **Goal**: All pure-Kotlin domain types, the JSONL scanner, profile manager, export formatters, and conversation filters — with zero `com.intellij` imports, enforced by CI
@@ -204,7 +207,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 0. Scaffolding | 0/? | Not started | - |
+| 0. Scaffolding | 0/2 | Not started | - |
 | 1. Core Layer | 0/? | Not started | - |
 | 2. Search Engine | 0/? | Not started | - |
 | 3. Service Layer | 0/? | Not started | - |
