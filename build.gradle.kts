@@ -38,10 +38,18 @@ dependencies {
 
     // Testing
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
-    testImplementation("io.mockk:mockk:1.14.9")
+    testImplementation("io.mockk:mockk:1.14.9") {
+        // Exclude coroutines — platform bundles its own patched version; adding it causes NoSuchMethodError
+        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
+        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-bom")
+    }
     // Required by IntelliJ Platform test framework — NOT included transitively (IJPL-157292)
     testRuntimeOnly("org.opentest4j:opentest4j:1.3.0")
-    testRuntimeOnly("junit:junit:4.13.2")
+    testImplementation("junit:junit:4.13.2")
+    // Required by Gradle 9 when using useJUnitPlatform() — not included transitively
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+    // Required to run JUnit 4 (BasePlatformTestCase) tests via useJUnitPlatform()
+    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.11.4")
 }
 
 kotlin {

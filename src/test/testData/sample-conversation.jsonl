@@ -1,0 +1,2 @@
+{"type":"say","role":"human","message":[{"type":"text","text":"Hello Claude, can you help me?"}],"timestamp":"2025-01-01T10:00:00.000Z","uuid":"msg-001","sessionId":"sess-abc123","cwd":"/Users/test/myproject"}
+{"type":"say","role":"assistant","message":[{"type":"text","text":"Of course! How can I help?"}],"timestamp":"2025-01-01T10:00:05.000Z","uuid":"msg-002","sessionId":"sess-abc123","cwd":"/Users/test/myproject"}
