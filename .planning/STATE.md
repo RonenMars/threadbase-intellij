@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
-status: completed
-stopped_at: Completed 00-scaffolding/00-02-PLAN.md
-last_updated: "2026-03-12T21:32:09.781Z"
-last_activity: 2026-03-12 — Completed 00-02 (CI workflow, JUnit 5 + BasePlatformTestCase tests, Phase 0 done)
+status: in_progress
+stopped_at: Completed 01-core-layer/01-01-PLAN.md
+last_updated: "2026-03-13T06:28:19Z"
+last_activity: 2026-03-13 — Completed 01-01 (domain data classes, ModelTest serialization round-trips, Phase 1 Plan 1 done)
 progress:
   total_phases: 11
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
-  percent: 100
+  total_plans: 3
+  completed_plans: 3
+  percent: 27
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-03-12)
 
 ## Current Position
 
-Phase: 0 of 10 (Scaffolding) — COMPLETE
-Plan: 2 of 2 in current phase (00-01 and 00-02 complete)
-Status: Phase 0 Complete — Ready for Phase 1
-Last activity: 2026-03-12 — Completed 00-02 (CI workflow, JUnit 5 + BasePlatformTestCase tests, Phase 0 done)
+Phase: 1 of 10 (Core Layer) — IN PROGRESS
+Plan: 1 of 3 in current phase (01-01 complete)
+Status: Phase 1 In Progress — Plan 01-01 complete, ready for 01-02
+Last activity: 2026-03-13 — Completed 01-01 (domain data classes, ModelTest serialization round-trips)
 
-Progress: [██████████] 100% (Phase 0 complete)
+Progress: [█░░░░░░░░░] 27% (Phase 0 complete + Phase 1 Plan 1 complete)
 
 ## Performance Metrics
 
@@ -46,9 +46,10 @@ Progress: [██████████] 100% (Phase 0 complete)
 | 00-scaffolding | 2 completed | 68min | 34min |
 | Phase 00-scaffolding P01 | 52min | 3 tasks | 13 files |
 | Phase 00-scaffolding P02 | 16min | 2 tasks | 6 files |
+| Phase 01-core-layer P01 | 2min | 2 tasks | 2 files |
 
 **Recent Trend:**
-- Last 5 plans: 52min, 16min
+- Last 5 plans: 52min, 16min, 2min
 - Trend: Faster (task complexity reduced)
 
 *Updated after each plan completion*
@@ -72,6 +73,8 @@ Recent decisions affecting current work:
 - [Phase 00-scaffolding P02]: Gradle 9 requires junit-platform-launcher explicitly on testRuntimeClasspath
 - [Phase 00-scaffolding P02]: junit-vintage-engine required to run JUnit 4 (BasePlatformTestCase) tests via useJUnitPlatform()
 - [Phase 00-scaffolding P02]: Exclude kotlinx-coroutines from MockK deps — IntelliJ Platform 2025.3 bundles patched coroutines with IntelliJ-specific methods not in Maven Central
+- [Phase 01-core-layer P01]: ContentBlock sealed class uses @SerialName on each subclass for JSONL type discriminator ("text", "tool_use", "tool_result")
+- [Phase 01-core-layer P01]: MessageRole enum values are lowercase (user/assistant) with @SerialName to match JSONL format
 
 ### Pending Todos
 
@@ -85,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-12T21:22:11Z
-Stopped at: Completed 00-scaffolding/00-02-PLAN.md
+Last session: 2026-03-13T06:28:19Z
+Stopped at: Completed 01-core-layer/01-01-PLAN.md
 Resume file: None

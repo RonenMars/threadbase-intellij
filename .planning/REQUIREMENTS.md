@@ -16,8 +16,8 @@
 ### Data Layer
 
 - [ ] **DATA-01**: Scanner reads JSONL conversation files from `~/.claude/projects/` directories
-- [ ] **DATA-02**: Scanner extracts ConversationMeta (id, projectPath, firstHumanMessage, lastModified, messageCount, model, sessionId, account) from JSONL files
-- [ ] **DATA-03**: Scanner parses full Conversation with all Message objects and ContentBlock variants (text, tool_use, tool_result)
+- [x] **DATA-02**: Scanner extracts ConversationMeta (id, projectPath, firstHumanMessage, lastModified, messageCount, model, sessionId, account) from JSONL files
+- [x] **DATA-03**: Scanner parses full Conversation with all Message objects and ContentBlock variants (text, tool_use, tool_result)
 - [ ] **DATA-04**: Scanner handles malformed JSONL gracefully (skip bad files, don't crash)
 - [ ] **DATA-05**: Scanner uses LRU cache for metadata (100 entries) and full conversations (5 entries)
 - [ ] **DATA-06**: Multi-profile support: ProfileManager loads config dirs from profiles.json, creates defaults if missing
@@ -151,8 +151,8 @@
 | INFR-04 | Phase 0 | Pending |
 | INFR-05 | Phase 0 | Pending |
 | DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| DATA-03 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Complete |
+| DATA-03 | Phase 1 | Complete |
 | DATA-04 | Phase 1 | Pending |
 | DATA-05 | Phase 1 | Pending |
 | DATA-06 | Phase 1 | Pending |
