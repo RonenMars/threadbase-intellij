@@ -30,6 +30,14 @@ jobs:
       - name: Run tests
         run: ./gradlew test
 
+      - name: Verify zero com.intellij imports in core layer (DATA-07)
+        run: |
+          if grep -r "import com.intellij" src/main/kotlin/com/claudehistory/core/; then
+            echo "ERROR: Found com.intellij imports in core layer. Core must be pure Kotlin."
+            exit 1
+          fi
+          echo "OK: No com.intellij imports found in core layer."
+
       - name: Verify plugin descriptor
         run: ./gradlew verifyPlugin
 
