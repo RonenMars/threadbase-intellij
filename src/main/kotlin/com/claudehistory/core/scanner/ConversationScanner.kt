@@ -159,6 +159,7 @@ class ConversationScanner {
         var snippetLength = 0
         val SNIPPET_MAX = 5000
         val PREVIEW_MAX = 200
+        var model: String? = null
 
         Files.newBufferedReader(filePath).use { reader ->
             reader.lineSequence().forEach { line ->
@@ -181,6 +182,13 @@ class ConversationScanner {
                 }
                 entry["timestamp"]?.jsonPrimitive?.contentOrNull?.let { ts ->
                     if (ts > latestTimestamp) latestTimestamp = ts
+                }
+
+                if (model == null) {
+                    val entryModel = entry["message"]?.jsonObject?.get("model")?.jsonPrimitive?.contentOrNull
+                    if (entryModel != null) {
+                        model = entryModel
+                    }
                 }
 
                 val type = entry["type"]?.jsonPrimitive?.contentOrNull
@@ -234,7 +242,8 @@ class ConversationScanner {
             preview = preview,
             contentSnippet = snippetParts.joinToString(" "),
             lastMessageSender = lastSender,
-            account = account
+            account = account,
+            model = model
         )
     }
 

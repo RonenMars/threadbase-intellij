@@ -14,7 +14,7 @@ enum class MessageRole {
     assistant
 }
 
-// 2. ConversationMeta — 12 fields matching VSCode types.ts
+// 2. ConversationMeta — 13 fields matching VSCode types.ts
 @Serializable
 data class ConversationMeta(
     val id: String,
@@ -28,7 +28,8 @@ data class ConversationMeta(
     val preview: String,
     val contentSnippet: String,
     val lastMessageSender: MessageRole,
-    val account: String
+    val account: String,
+    val model: String? = null    // LLM model from first assistant message metadata
 )
 
 // 3. ContentBlock sealed class with type discriminator
