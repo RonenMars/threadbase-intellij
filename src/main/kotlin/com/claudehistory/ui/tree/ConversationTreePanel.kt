@@ -16,6 +16,7 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
 import com.intellij.ui.ScrollPaneFactory
+import com.intellij.ui.SearchTextField
 import com.intellij.ui.SimpleTextAttributes
 import com.intellij.ui.TreeSpeedSearch
 import com.intellij.ui.PopupHandler
@@ -29,6 +30,9 @@ import java.awt.BorderLayout
 import java.awt.event.MouseAdapter
 import java.awt.event.MouseEvent
 import javax.swing.JPanel
+import javax.swing.Timer
+import javax.swing.event.DocumentEvent
+import javax.swing.event.DocumentListener
 import javax.swing.tree.TreePath
 
 /**
@@ -88,7 +92,33 @@ class ConversationTreePanel(
         val actionGroup = ConversationTreeActionGroup(tree)
         PopupHandler.installPopupMenu(tree, actionGroup, "ClaudeHistoryTreePopup")
 
-        // Main layout: scroll pane fills the panel
+        // Search field with 300ms debounce (TREE-09)
+        val searchField = SearchTextField(true)
+        searchField.textEditor.emptyText.text = "Search conversations..."
+        var debounceTimer: Timer? = null
+        searchField.addDocumentListener(object : DocumentListener {
+            override fun insertUpdate(e: DocumentEvent) = onTextChanged()
+            override fun removeUpdate(e: DocumentEvent) = onTextChanged()
+            override fun changedUpdate(e: DocumentEvent) = onTextChanged()
+            private fun onTextChanged() {
+                debounceTimer?.stop()
+                debounceTimer = Timer(300) {
+                    setSearchQuery(searchField.text)
+                }.also { t ->
+                    t.isRepeats = false
+                    t.start()
+                }
+            }
+        })
+
+        // Toolbar (Refresh, Sort, DateFilter)
+        val toolbar = createTreeToolbar(project, this)
+        val toolbarAndSearch = JPanel(BorderLayout())
+        toolbarAndSearch.add(searchField, BorderLayout.CENTER)
+        toolbarAndSearch.add(toolbar.component, BorderLayout.EAST)
+
+        // Main layout: search+toolbar at top, tree below
+        add(toolbarAndSearch, BorderLayout.NORTH)
         add(ScrollPaneFactory.createScrollPane(tree), BorderLayout.CENTER)
     }
 
