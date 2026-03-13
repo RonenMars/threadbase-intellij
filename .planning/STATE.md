@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-tree-ui/04-01-PLAN.md
-last_updated: "2026-03-13T22:37:40.672Z"
+stopped_at: Completed 04-tree-ui/04-02-PLAN.md
+last_updated: "2026-03-13T22:47:59.064Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
   percent: 89
 ---
 
@@ -60,6 +60,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 03-service-layer P01 | 2 | 3 tasks | 4 files |
 | Phase 03-service-layer P02 | 3min | 2 tasks | 1 files |
 | Phase 04-tree-ui P01 | 13min | 2 tasks | 5 files |
+| Phase 04-tree-ui P02 | 6 | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -102,6 +103,9 @@ Recent decisions affecting current work:
 - [Phase 04-tree-ui]: PresentationData from com.intellij.ide.projectView; tooltip set via Kotlin property (presentation.tooltip = ...)
 - [Phase 04-tree-ui]: PathSegmentNode.getChildNodes() added as public accessor since buildChildren() is protected — used by ConversationTreeStructure.compactTree()
 - [Phase 04-tree-ui]: TreeStructureTest uses BasePlatformTestCase because CachingSimpleNode constructor requires IntelliJ platform initialization
+- [Phase 04-tree-ui]: PopupHandler is in com.intellij.ui.PopupHandler (not com.intellij.ui.popup.PopupHandler)
+- [Phase 04-tree-ui]: Kotlin val property generates JVM getter (getTree()); explicit fun getTree() causes JVM signature clash — rename method to avoid
+- [Phase 04-tree-ui]: SearchTextField used as Swing component (not AnAction) for inline search in BorderLayout.NORTH with 300ms debounce Timer
 
 ### Pending Todos
 
@@ -115,6 +119,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-13T22:37:40.669Z
-Stopped at: Completed 04-tree-ui/04-01-PLAN.md
+Last session: 2026-03-13T22:47:59.062Z
+Stopped at: Completed 04-tree-ui/04-02-PLAN.md
 Resume file: None
