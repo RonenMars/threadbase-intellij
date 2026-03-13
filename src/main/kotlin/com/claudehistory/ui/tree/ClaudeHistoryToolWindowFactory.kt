@@ -1,26 +1,26 @@
 package com.claudehistory.ui.tree
 
+import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.wm.ToolWindow
 import com.intellij.openapi.wm.ToolWindowFactory
-import com.intellij.ui.content.ContentFactory
-import javax.swing.JLabel
-import javax.swing.JPanel
-import java.awt.BorderLayout
 
 /**
- * Tool window factory stub for Phase 0 scaffolding.
- * Registers the "Claude History" tool window so it appears in the IDE sidebar.
- * Phase 4 will replace the stub panel with the full AsyncTreeModel-backed conversation tree.
+ * Tool window factory for the "Claude History" sidebar.
+ *
+ * Implements DumbAware so the panel is visible and usable even while the IDE is indexing.
+ * Creates a ConversationTreePanel backed by AsyncTreeModel and triggers initial data load.
  */
-class ClaudeHistoryToolWindowFactory : ToolWindowFactory {
+class ClaudeHistoryToolWindowFactory : ToolWindowFactory, DumbAware {
 
     override fun createToolWindowContent(project: Project, toolWindow: ToolWindow) {
-        val panel = JPanel(BorderLayout())
-        panel.add(JLabel("Claude History — loading..."), BorderLayout.CENTER)
+        val panel = ConversationTreePanel(project, toolWindow.disposable)
 
-        val content = ContentFactory.getInstance()
-            .createContent(panel, "", false)
+        val content = toolWindow.contentManager.factory.createContent(panel, "", false)
+        content.isCloseable = false
         toolWindow.contentManager.addContent(content)
+
+        // Kick off background data load after the content is wired into the tool window
+        panel.loadData()
     }
 }
