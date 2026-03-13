@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
-status: in-progress
-stopped_at: Completed 02-search-engine/02-01-PLAN.md
-last_updated: "2026-03-13T07:09:10Z"
+status: executing
+stopped_at: Completed 02-search-engine/02-02-PLAN.md
+last_updated: "2026-03-13T07:14:38.846Z"
 last_activity: 2026-03-13 — Completed 02-01 (ConversationIndexer Lucene search engine, SearchResult, model field on ConversationMeta)
 progress:
   total_phases: 11
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 7
-  completed_plans: 6
+  completed_plans: 7
   percent: 50
 ---
 
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-03-12)
 
 ## Current Position
 
-Phase: 2 of 10 (Search Engine) — IN PROGRESS
-Plan: 1 of 2 in current phase (02-01 complete, 02-02 remaining)
-Status: Phase 2 In Progress — 02-01 done (ConversationIndexer + SearchResult), 02-02 (integration tests) remaining
-Last activity: 2026-03-13 — Completed 02-01 (ConversationIndexer Lucene search engine, SearchResult, model field on ConversationMeta)
+Phase: 2 of 10 (Search Engine) — COMPLETE
+Plan: 2 of 2 in current phase (02-01 complete, 02-02 complete)
+Status: Phase 2 Complete — ConversationIndexer + SearchResult + 13-test JUnit 5 suite covering SRCH-01 through SRCH-07
+Last activity: 2026-03-13 — Completed 02-02 (ConversationIndexerTest: 13 JUnit 5 tests covering all SRCH-* requirements)
 
-Progress: [█████░░░░░] 50% (Phase 0 complete + Phase 1 complete + Phase 2 Plan 1 complete)
+Progress: [██████████] 100% (Phase 0 complete + Phase 1 complete + Phase 2 complete)
 
 ## Performance Metrics
 
@@ -50,9 +50,10 @@ Progress: [█████░░░░░] 50% (Phase 0 complete + Phase 1 compl
 | Phase 01-core-layer P02 | 3min | 3 tasks | 3 files |
 | Phase 01-core-layer P03 | 4min | 3 tasks | 7 files |
 | Phase 02-search-engine P01 | 2min | 2 tasks | 4 files |
+| Phase 02-search-engine P02 | 2min | 2 tasks | 1 files |
 
 **Recent Trend:**
-- Last 5 plans: 16min, 2min, 3min, 4min, 2min
+- Last 5 plans: 2min, 3min, 4min, 2min, 2min
 - Trend: Consistent fast execution on pure-Kotlin core tasks
 
 *Updated after each plan completion*
@@ -87,6 +88,8 @@ Recent decisions affecting current work:
 - [Phase 02-search-engine P01]: Context classloader switch (Thread.currentThread().contextClassLoader = this::class.java.classLoader) wraps IndexWriter construction — required because Lucene 9.x ServiceLoader.load(Codec.class) fails under IntelliJ's plugin classloader
 - [Phase 02-search-engine P01]: Empty query returns emptyList() immediately in search() — blank input shows nothing, not all documents (SRCH-04)
 - [Phase 02-search-engine P01]: model field on ConversationMeta is String? = null with default — backward compatible, populated from first assistant message JSONL entry
+- [Phase 02-search-engine]: StandardAnalyzer tokenizes hyphenated strings — use single-word unique test terms in Lucene field tests
+- [Phase 02-search-engine]: SRCH-06 classloader switch tested implicitly via initialize() not throwing; full plugin classloader test deferred to Phase 9 BasePlatformTestCase
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-13T07:09:10Z
-Stopped at: Completed 02-search-engine/02-01-PLAN.md
+Last session: 2026-03-13T07:14:38.844Z
+Stopped at: Completed 02-search-engine/02-02-PLAN.md
 Resume file: None
