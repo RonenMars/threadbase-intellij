@@ -9,7 +9,7 @@ This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11
 - [x] **Phase 0: Scaffolding** - Build infrastructure, CI, and test framework verified
 - [x] **Phase 1: Core Layer** - Pure-Kotlin models, scanner, profiles, export, and filters — zero IDE deps
 - [x] **Phase 2: Search Engine** - Lucene 9.x in-memory indexer with classloader-safe initialization (completed 2026-03-13)
-- [ ] **Phase 3: Service Layer** - HistoryService, persistent settings, startup activity wired into IntelliJ DI
+- [x] **Phase 3: Service Layer** - HistoryService, persistent settings, startup activity wired into IntelliJ DI (completed 2026-03-13)
 - [ ] **Phase 4: Tree UI** - Native Swing sidebar tree: grouped, sortable, filterable, speed-searchable
 - [ ] **Phase 5: Conversation Viewer** - JCEF + React webview with JS↔Kotlin bridge and JCEF fallback
 - [ ] **Phase 6: Folder List Panel (v1.1)** - Second JCEF panel for folder-scoped conversation browsing
@@ -220,7 +220,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 0. Scaffolding | 2/2 | Complete | 2026-03-12 |
 | 1. Core Layer | 3/3 | Complete | 2026-03-13 |
 | 2. Search Engine | 2/2 | Complete   | 2026-03-13 |
-| 3. Service Layer | 1/2 | In Progress|  |
+| 3. Service Layer | 2/2 | Complete   | 2026-03-13 |
 | 4. Tree UI | 0/? | Not started | - |
 | 5. Conversation Viewer | 0/? | Not started | - |
 | 6. Folder List Panel (v1.1) | 0/? | Deferred | - |
