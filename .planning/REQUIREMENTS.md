@@ -35,12 +35,12 @@
 
 ### Services
 
-- [ ] **SVCL-01**: HistoryService is a project-level service that orchestrates scanner, indexer, and profile manager
-- [ ] **SVCL-02**: HistoryService injects CoroutineScope via constructor (no GlobalScope, no project.coroutineScope)
-- [ ] **SVCL-03**: HistorySettings persists sort, date range, last search query, and default profile across IDE restarts
-- [ ] **SVCL-04**: StartupActivity only pre-warms ProfileManager (no JSONL scanning at startup)
-- [ ] **SVCL-05**: Full JSONL indexing deferred to first tool window open
-- [ ] **SVCL-06**: Plugin startup adds <50ms to IDE launch time
+- [x] **SVCL-01**: HistoryService is a project-level service that orchestrates scanner, indexer, and profile manager
+- [x] **SVCL-02**: HistoryService injects CoroutineScope via constructor (no GlobalScope, no project.coroutineScope)
+- [x] **SVCL-03**: HistorySettings persists sort, date range, last search query, and default profile across IDE restarts
+- [x] **SVCL-04**: StartupActivity only pre-warms ProfileManager (no JSONL scanning at startup)
+- [x] **SVCL-05**: Full JSONL indexing deferred to first tool window open
+- [x] **SVCL-06**: Plugin startup adds <50ms to IDE launch time
 
 ### Tree UI
 
@@ -164,12 +164,12 @@
 | SRCH-05 | Phase 2 | Complete |
 | SRCH-06 | Phase 2 | Complete |
 | SRCH-07 | Phase 2 | Complete |
-| SVCL-01 | Phase 3 | Pending |
-| SVCL-02 | Phase 3 | Pending |
-| SVCL-03 | Phase 3 | Pending |
-| SVCL-04 | Phase 3 | Pending |
-| SVCL-05 | Phase 3 | Pending |
-| SVCL-06 | Phase 3 | Pending |
+| SVCL-01 | Phase 3 | Complete |
+| SVCL-02 | Phase 3 | Complete |
+| SVCL-03 | Phase 3 | Complete |
+| SVCL-04 | Phase 3 | Complete |
+| SVCL-05 | Phase 3 | Complete |
+| SVCL-06 | Phase 3 | Complete |
 | TREE-01 | Phase 4 | Pending |
 | TREE-02 | Phase 4 | Pending |
 | TREE-03 | Phase 4 | Pending |

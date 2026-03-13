@@ -220,7 +220,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 0. Scaffolding | 2/2 | Complete | 2026-03-12 |
 | 1. Core Layer | 3/3 | Complete | 2026-03-13 |
 | 2. Search Engine | 2/2 | Complete   | 2026-03-13 |
-| 3. Service Layer | 0/2 | Not started | - |
+| 3. Service Layer | 1/2 | In Progress|  |
 | 4. Tree UI | 0/? | Not started | - |
 | 5. Conversation Viewer | 0/? | Not started | - |
 | 6. Folder List Panel (v1.1) | 0/? | Deferred | - |

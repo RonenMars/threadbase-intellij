@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: completed
-stopped_at: Completed 02-search-engine/02-02-PLAN.md
-last_updated: "2026-03-13T07:17:52.462Z"
-last_activity: "2026-03-13 — Completed 02-02 (ConversationIndexerTest: 13 JUnit 5 tests covering all SRCH-* requirements)"
+stopped_at: Completed 03-service-layer/03-01-PLAN.md
+last_updated: "2026-03-13T20:59:45.439Z"
+last_activity: "2026-03-13 — Completed 03-01 (Service layer: HistorySettings + HistoryService + HistoryStartupActivity + plugin.xml registrations)"
 progress:
   total_phases: 11
   completed_phases: 3
-  total_plans: 7
-  completed_plans: 7
+  total_plans: 9
+  completed_plans: 8
   percent: 100
 ---
 
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-03-12)
 
 ## Current Position
 
-Phase: 2 of 10 (Search Engine) — COMPLETE
-Plan: 2 of 2 in current phase (02-01 complete, 02-02 complete)
-Status: Phase 2 Complete — ConversationIndexer + SearchResult + 13-test JUnit 5 suite covering SRCH-01 through SRCH-07
-Last activity: 2026-03-13 — Completed 02-02 (ConversationIndexerTest: 13 JUnit 5 tests covering all SRCH-* requirements)
+Phase: 3 of 10 (Service Layer) — Plan 1 of 2 complete
+Plan: 1 of 2 in current phase (03-01 complete)
+Status: Phase 3 In Progress — HistorySettings + HistoryService + HistoryStartupActivity wired into IntelliJ DI (SVCL-01..SVCL-06)
+Last activity: 2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)
 
-Progress: [██████████] 100% (Phase 0 complete + Phase 1 complete + Phase 2 complete)
+Progress: [█████████░] 89% (Phase 0 complete + Phase 1 complete + Phase 2 complete + Phase 3 Plan 1 complete)
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Progress: [██████████] 100% (Phase 0 complete + Phase 1 comp
 - Trend: Consistent fast execution on pure-Kotlin core tasks
 
 *Updated after each plan completion*
+| Phase 03-service-layer P01 | 2 | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -90,6 +91,9 @@ Recent decisions affecting current work:
 - [Phase 02-search-engine P01]: model field on ConversationMeta is String? = null with default — backward compatible, populated from first assistant message JSONL entry
 - [Phase 02-search-engine]: StandardAnalyzer tokenizes hyphenated strings — use single-word unique test terms in Lucene field tests
 - [Phase 02-search-engine]: SRCH-06 classloader switch tested implicitly via initialize() not throwing; full plugin classloader test deferred to Phase 9 BasePlatformTestCase
+- [Phase 03-service-layer]: HistoryService constructor takes (Project, CoroutineScope) — IntelliJ 2025.3 auto-injects CoroutineScope for project services
+- [Phase 03-service-layer]: ensureInitialized() uses Mutex not @Synchronized — coroutine-safe, non-blocking, works with suspend functions
+- [Phase 03-service-layer]: HistoryStartupActivity uses ProjectActivity (suspend-based) not deprecated StartupActivity — runs in background coroutine by platform
 
 ### Pending Todos
 
@@ -103,6 +107,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-13T07:14:38.844Z
-Stopped at: Completed 02-search-engine/02-02-PLAN.md
+Last session: 2026-03-13T20:59:45.437Z
+Stopped at: Completed 03-service-layer/03-01-PLAN.md
 Resume file: None
