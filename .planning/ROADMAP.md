@@ -97,8 +97,8 @@ Plans:
   - Pitfall 6: Use `ApplicationManager.getApplication().invokeLater()` not `SwingUtilities.invokeLater` for any EDT operations
 **Plans**: 2 plans
 Plans:
-- [ ] 03-01-PLAN.md — HistorySettings + HistoryService + HistoryStartupActivity + plugin.xml registration (SVCL-01, SVCL-02, SVCL-03, SVCL-04, SVCL-05, SVCL-06)
-- [ ] 03-02-PLAN.md — BasePlatformTestCase integration tests for all SVCL-* requirements + full suite regression check (SVCL-01, SVCL-02, SVCL-03, SVCL-04, SVCL-05, SVCL-06)
+- [x] 03-01-PLAN.md — HistorySettings + HistoryService + HistoryStartupActivity + plugin.xml registration (SVCL-01, SVCL-02, SVCL-03, SVCL-04, SVCL-05, SVCL-06)
+- [x] 03-02-PLAN.md — BasePlatformTestCase integration tests for all SVCL-* requirements + full suite regression check (SVCL-01, SVCL-02, SVCL-03, SVCL-04, SVCL-05, SVCL-06)
 
 ### Phase 4: Tree UI
 **Goal**: A native Swing sidebar tool window that displays conversations grouped by project path, with sort/filter controls, speed search, context menu stubs, and an empty state — all backed by live HistoryService data
@@ -116,7 +116,10 @@ Plans:
 **Key risks**:
   - Pitfall 4: `StructureTreeModel.invalidate()` must be called from `Dispatchers.Default`, not from EDT — violating this causes `IllegalStateException`
   - Pitfall 16: Capture `ModalityState.current().asContextElement()` when launching coroutines that later update the tree
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 04-01-PLAN.md — Tree node types (ClaudeTreeNode, PathSegmentNode, ConversationNode) + ConversationTreeStructure with path grouping and single-child compaction + unit tests (TREE-02, TREE-03, TREE-04, TREE-05)
+- [ ] 04-02-PLAN.md — ToolWindowFactory rewrite with AsyncTreeModel, toolbar (search/sort/filter/refresh), speed search, double-click, context menu stubs, empty state (TREE-01, TREE-06, TREE-07, TREE-08, TREE-09, TREE-10, TREE-11, TREE-12, TREE-13, TREE-14)
 
 ### Phase 5: Conversation Viewer
 **Goal**: Clicking a conversation opens a JCEF panel rendering the full React webview with human/assistant turns, markdown, syntax highlighting, tool call cards, and a working JS↔Kotlin bridge — with graceful fallback when JCEF is unavailable
@@ -221,7 +224,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 1. Core Layer | 3/3 | Complete | 2026-03-13 |
 | 2. Search Engine | 2/2 | Complete   | 2026-03-13 |
 | 3. Service Layer | 2/2 | Complete   | 2026-03-13 |
-| 4. Tree UI | 0/? | Not started | - |
+| 4. Tree UI | 0/2 | Not started | - |
 | 5. Conversation Viewer | 0/? | Not started | - |
 | 6. Folder List Panel (v1.1) | 0/? | Deferred | - |
 | 7. Terminal Integration | 0/? | Not started | - |
