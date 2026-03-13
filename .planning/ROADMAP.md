@@ -76,8 +76,8 @@ Plans:
   - Lucene 9.12.3 (not 9.12.1 as in playbook) — use correct artifact version
 **Plans**: 2 plans
 Plans:
-- [ ] 02-01-PLAN.md — SearchResult data class + ConversationIndexer implementation with classloader switch, multi-field search, prefix matching, thread safety, dispose (SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, SRCH-06, SRCH-07)
-- [ ] 02-02-PLAN.md — ConversationIndexerTest with 10+ tests covering all SRCH-* requirements + full test suite regression check (SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, SRCH-06, SRCH-07)
+- [x] 02-01-PLAN.md — SearchResult data class + ConversationIndexer implementation with classloader switch, multi-field search, prefix matching, thread safety, dispose (SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, SRCH-06, SRCH-07)
+- [x] 02-02-PLAN.md — ConversationIndexerTest with 10+ tests covering all SRCH-* requirements + full test suite regression check (SRCH-01, SRCH-02, SRCH-03, SRCH-04, SRCH-05, SRCH-06, SRCH-07)
 
 ### Phase 3: Service Layer
 **Goal**: HistoryService, HistorySettings, and HistoryStartupActivity wired into IntelliJ's DI and lifecycle — with coroutine scopes correctly injected and startup overhead under 50ms
@@ -95,7 +95,10 @@ Plans:
   - Pitfall 13: `HistoryStartupActivity.execute()` must not scan JSONL files; defer to first `createToolWindowContent()` call
   - Pitfall 17: Use `@State(storages = [Storage(...)])` nested form — top-level `@Storage` is rejected on 2025.3+
   - Pitfall 6: Use `ApplicationManager.getApplication().invokeLater()` not `SwingUtilities.invokeLater` for any EDT operations
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 03-01-PLAN.md — HistorySettings + HistoryService + HistoryStartupActivity + plugin.xml registration (SVCL-01, SVCL-02, SVCL-03, SVCL-04, SVCL-05, SVCL-06)
+- [ ] 03-02-PLAN.md — BasePlatformTestCase integration tests for all SVCL-* requirements + full suite regression check (SVCL-01, SVCL-02, SVCL-03, SVCL-04, SVCL-05, SVCL-06)
 
 ### Phase 4: Tree UI
 **Goal**: A native Swing sidebar tool window that displays conversations grouped by project path, with sort/filter controls, speed search, context menu stubs, and an empty state — all backed by live HistoryService data
@@ -217,7 +220,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 0. Scaffolding | 2/2 | Complete | 2026-03-12 |
 | 1. Core Layer | 3/3 | Complete | 2026-03-13 |
 | 2. Search Engine | 2/2 | Complete   | 2026-03-13 |
-| 3. Service Layer | 0/? | Not started | - |
+| 3. Service Layer | 0/2 | Not started | - |
 | 4. Tree UI | 0/? | Not started | - |
 | 5. Conversation Viewer | 0/? | Not started | - |
 | 6. Folder List Panel (v1.1) | 0/? | Deferred | - |
