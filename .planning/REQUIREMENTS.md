@@ -44,20 +44,20 @@
 
 ### Tree UI
 
-- [ ] **TREE-01**: Sidebar tool window ("Claude History") appears in IDE with custom icon
+- [x] **TREE-01**: Sidebar tool window ("Claude History") appears in IDE with custom icon
 - [x] **TREE-02**: Conversations displayed in tree grouped by project path segments
 - [x] **TREE-03**: Single-child path chains collapse (e.g., Users/ronen/project → one node)
 - [x] **TREE-04**: Conversation nodes show title (first 60 chars of first human message) and relative date
 - [x] **TREE-05**: Folder nodes show conversation count
-- [ ] **TREE-06**: Double-click on conversation node opens conversation viewer
-- [ ] **TREE-07**: Speed search (typing in focused tree jumps to matching node)
-- [ ] **TREE-08**: Right-click context menu with relevant actions per node type
-- [ ] **TREE-09**: Toolbar with search, refresh, and filter controls
-- [ ] **TREE-10**: Empty state shows helpful message when no conversations found
-- [ ] **TREE-11**: Refresh button re-scans and updates tree
-- [ ] **TREE-12**: Sort by last modified date (default) or message count
-- [ ] **TREE-13**: Filter by date range (preset ranges: today, this week, this month)
-- [ ] **TREE-14**: Tree renders 500+ conversations without visible lag
+- [x] **TREE-06**: Double-click on conversation node opens conversation viewer
+- [x] **TREE-07**: Speed search (typing in focused tree jumps to matching node)
+- [x] **TREE-08**: Right-click context menu with relevant actions per node type
+- [x] **TREE-09**: Toolbar with search, refresh, and filter controls
+- [x] **TREE-10**: Empty state shows helpful message when no conversations found
+- [x] **TREE-11**: Refresh button re-scans and updates tree
+- [x] **TREE-12**: Sort by last modified date (default) or message count
+- [x] **TREE-13**: Filter by date range (preset ranges: today, this week, this month)
+- [x] **TREE-14**: Tree renders 500+ conversations without visible lag
 
 ### Conversation Viewer
 
@@ -170,20 +170,20 @@
 | SVCL-04 | Phase 3 | Complete |
 | SVCL-05 | Phase 3 | Complete |
 | SVCL-06 | Phase 3 | Complete |
-| TREE-01 | Phase 4 | Pending |
+| TREE-01 | Phase 4 | Complete |
 | TREE-02 | Phase 4 | Complete |
 | TREE-03 | Phase 4 | Complete |
 | TREE-04 | Phase 4 | Complete |
 | TREE-05 | Phase 4 | Complete |
-| TREE-06 | Phase 4 | Pending |
-| TREE-07 | Phase 4 | Pending |
-| TREE-08 | Phase 4 | Pending |
-| TREE-09 | Phase 4 | Pending |
-| TREE-10 | Phase 4 | Pending |
-| TREE-11 | Phase 4 | Pending |
-| TREE-12 | Phase 4 | Pending |
-| TREE-13 | Phase 4 | Pending |
-| TREE-14 | Phase 4 | Pending |
+| TREE-06 | Phase 4 | Complete |
+| TREE-07 | Phase 4 | Complete |
+| TREE-08 | Phase 4 | Complete |
+| TREE-09 | Phase 4 | Complete |
+| TREE-10 | Phase 4 | Complete |
+| TREE-11 | Phase 4 | Complete |
+| TREE-12 | Phase 4 | Complete |
+| TREE-13 | Phase 4 | Complete |
+| TREE-14 | Phase 4 | Complete |
 | VIEW-01 | Phase 5 | Pending |
 | VIEW-02 | Phase 5 | Pending |
 | VIEW-03 | Phase 5 | Pending |
