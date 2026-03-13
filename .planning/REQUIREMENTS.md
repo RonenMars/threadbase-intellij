@@ -45,10 +45,10 @@
 ### Tree UI
 
 - [ ] **TREE-01**: Sidebar tool window ("Claude History") appears in IDE with custom icon
-- [ ] **TREE-02**: Conversations displayed in tree grouped by project path segments
-- [ ] **TREE-03**: Single-child path chains collapse (e.g., Users/ronen/project → one node)
-- [ ] **TREE-04**: Conversation nodes show title (first 60 chars of first human message) and relative date
-- [ ] **TREE-05**: Folder nodes show conversation count
+- [x] **TREE-02**: Conversations displayed in tree grouped by project path segments
+- [x] **TREE-03**: Single-child path chains collapse (e.g., Users/ronen/project → one node)
+- [x] **TREE-04**: Conversation nodes show title (first 60 chars of first human message) and relative date
+- [x] **TREE-05**: Folder nodes show conversation count
 - [ ] **TREE-06**: Double-click on conversation node opens conversation viewer
 - [ ] **TREE-07**: Speed search (typing in focused tree jumps to matching node)
 - [ ] **TREE-08**: Right-click context menu with relevant actions per node type
@@ -171,10 +171,10 @@
 | SVCL-05 | Phase 3 | Complete |
 | SVCL-06 | Phase 3 | Complete |
 | TREE-01 | Phase 4 | Pending |
-| TREE-02 | Phase 4 | Pending |
-| TREE-03 | Phase 4 | Pending |
-| TREE-04 | Phase 4 | Pending |
-| TREE-05 | Phase 4 | Pending |
+| TREE-02 | Phase 4 | Complete |
+| TREE-03 | Phase 4 | Complete |
+| TREE-04 | Phase 4 | Complete |
+| TREE-05 | Phase 4 | Complete |
 | TREE-06 | Phase 4 | Pending |
 | TREE-07 | Phase 4 | Pending |
 | TREE-08 | Phase 4 | Pending |

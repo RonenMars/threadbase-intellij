@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-service-layer/03-02-PLAN.md
-last_updated: "2026-03-13T21:07:01.691Z"
+stopped_at: Completed 04-tree-ui/04-01-PLAN.md
+last_updated: "2026-03-13T22:37:40.672Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
   completed_phases: 4
-  total_plans: 9
-  completed_plans: 9
+  total_plans: 11
+  completed_plans: 10
   percent: 89
 ---
 
@@ -59,6 +59,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 *Updated after each plan completion*
 | Phase 03-service-layer P01 | 2 | 3 tasks | 4 files |
 | Phase 03-service-layer P02 | 3min | 2 tasks | 1 files |
+| Phase 04-tree-ui P01 | 13min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -97,6 +98,10 @@ Recent decisions affecting current work:
 - [Phase 03-service-layer]: HistoryStartupActivity uses ProjectActivity (suspend-based) not deprecated StartupActivity — runs in background coroutine by platform
 - [Phase 03-service-layer]: Tests verify laziness by calling getAllMeta() before ensureInitialized() — empty list proves JSONL scan is deferred
 - [Phase 03-service-layer]: HistorySettings state is reset to defaults after SVCL-03 test to avoid cross-test pollution in BasePlatformTestCase
+- [Phase 04-tree-ui]: CachingSimpleNode/SimpleNode/SimpleTreeStructure are in com.intellij.ui.treeStructure (not com.intellij.ide.util.treeView as the plan stated)
+- [Phase 04-tree-ui]: PresentationData from com.intellij.ide.projectView; tooltip set via Kotlin property (presentation.tooltip = ...)
+- [Phase 04-tree-ui]: PathSegmentNode.getChildNodes() added as public accessor since buildChildren() is protected — used by ConversationTreeStructure.compactTree()
+- [Phase 04-tree-ui]: TreeStructureTest uses BasePlatformTestCase because CachingSimpleNode constructor requires IntelliJ platform initialization
 
 ### Pending Todos
 
@@ -110,6 +115,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-13T21:03:16.507Z
-Stopped at: Completed 03-service-layer/03-02-PLAN.md
+Last session: 2026-03-13T22:37:40.669Z
+Stopped at: Completed 04-tree-ui/04-01-PLAN.md
 Resume file: None

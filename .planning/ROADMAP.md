@@ -224,7 +224,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 1. Core Layer | 3/3 | Complete | 2026-03-13 |
 | 2. Search Engine | 2/2 | Complete   | 2026-03-13 |
 | 3. Service Layer | 2/2 | Complete   | 2026-03-13 |
-| 4. Tree UI | 0/2 | Not started | - |
+| 4. Tree UI | 1/2 | In Progress|  |
 | 5. Conversation Viewer | 0/? | Not started | - |
 | 6. Folder List Panel (v1.1) | 0/? | Deferred | - |
 | 7. Terminal Integration | 0/? | Not started | - |
