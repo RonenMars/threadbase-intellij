@@ -25,13 +25,13 @@
 
 ### Search
 
-- [ ] **SRCH-01**: Lucene 9.x in-memory index (ByteBuffersDirectory) indexes all ConversationMeta fields
-- [ ] **SRCH-02**: Multi-field search across firstMessage, projectPath, model, sessionId
-- [ ] **SRCH-03**: Prefix matching works (typing "claud" matches "claude")
-- [ ] **SRCH-04**: Empty query returns empty list (not all documents)
-- [ ] **SRCH-05**: Index is thread-safe for concurrent reads during writes
-- [ ] **SRCH-06**: Lucene IndexWriter construction uses context classloader switch to avoid ServiceLoader failure
-- [ ] **SRCH-07**: Index and all Lucene resources are properly disposed on project close
+- [x] **SRCH-01**: Lucene 9.x in-memory index (ByteBuffersDirectory) indexes all ConversationMeta fields
+- [x] **SRCH-02**: Multi-field search across firstMessage, projectPath, model, sessionId
+- [x] **SRCH-03**: Prefix matching works (typing "claud" matches "claude")
+- [x] **SRCH-04**: Empty query returns empty list (not all documents)
+- [x] **SRCH-05**: Index is thread-safe for concurrent reads during writes
+- [x] **SRCH-06**: Lucene IndexWriter construction uses context classloader switch to avoid ServiceLoader failure
+- [x] **SRCH-07**: Index and all Lucene resources are properly disposed on project close
 
 ### Services
 
@@ -157,13 +157,13 @@
 | DATA-05 | Phase 1 | Pending |
 | DATA-06 | Phase 1 | Pending |
 | DATA-07 | Phase 1 | Pending |
-| SRCH-01 | Phase 2 | Pending |
-| SRCH-02 | Phase 2 | Pending |
-| SRCH-03 | Phase 2 | Pending |
-| SRCH-04 | Phase 2 | Pending |
-| SRCH-05 | Phase 2 | Pending |
-| SRCH-06 | Phase 2 | Pending |
-| SRCH-07 | Phase 2 | Pending |
+| SRCH-01 | Phase 2 | Complete |
+| SRCH-02 | Phase 2 | Complete |
+| SRCH-03 | Phase 2 | Complete |
+| SRCH-04 | Phase 2 | Complete |
+| SRCH-05 | Phase 2 | Complete |
+| SRCH-06 | Phase 2 | Complete |
+| SRCH-07 | Phase 2 | Complete |
 | SVCL-01 | Phase 3 | Pending |
 | SVCL-02 | Phase 3 | Pending |
 | SVCL-03 | Phase 3 | Pending |
