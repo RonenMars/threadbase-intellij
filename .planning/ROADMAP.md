@@ -7,7 +7,7 @@ This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11
 ## Phases
 
 - [x] **Phase 0: Scaffolding** - Build infrastructure, CI, and test framework verified
-- [ ] **Phase 1: Core Layer** - Pure-Kotlin models, scanner, profiles, export, and filters — zero IDE deps
+- [x] **Phase 1: Core Layer** - Pure-Kotlin models, scanner, profiles, export, and filters — zero IDE deps
 - [ ] **Phase 2: Search Engine** - Lucene 9.x in-memory indexer with classloader-safe initialization
 - [ ] **Phase 3: Service Layer** - HistoryService, persistent settings, startup activity wired into IntelliJ DI
 - [ ] **Phase 4: Tree UI** - Native Swing sidebar tree: grouped, sortable, filterable, speed-searchable
@@ -58,7 +58,7 @@ Plans:
 Plans:
 - [x] 01-01-PLAN.md — Domain data classes (ConversationMeta, Conversation, ContentBlock, Profile, enums) + ModelTest (DATA-02, DATA-03)
 - [x] 01-02-PLAN.md — ConversationScanner with LRU caches, JSONL streaming, malformed-line tolerance + tests (DATA-01, DATA-02, DATA-03, DATA-04, DATA-05)
-- [ ] 01-03-PLAN.md — ProfileManager + ExportFormatter + ConversationFilters + CI grep check + tests (DATA-06, DATA-07)
+- [x] 01-03-PLAN.md — ProfileManager + ExportFormatter + ConversationFilters + CI grep check + tests (DATA-06, DATA-07)
 
 ### Phase 2: Search Engine
 **Goal**: A Lucene 9.x in-memory full-text index that indexes ConversationMeta fields and survives plugin classloader isolation
@@ -212,7 +212,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Scaffolding | 2/2 | Complete | 2026-03-12 |
-| 1. Core Layer | 2/3 | In Progress | - |
+| 1. Core Layer | 3/3 | Complete | 2026-03-13 |
 | 2. Search Engine | 0/? | Not started | - |
 | 3. Service Layer | 0/? | Not started | - |
 | 4. Tree UI | 0/? | Not started | - |

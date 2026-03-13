@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: in_progress
-stopped_at: Completed 01-core-layer/01-02-PLAN.md
-last_updated: "2026-03-13T06:34:42Z"
-last_activity: 2026-03-13 — Completed 01-02 (ConversationScanner JSONL streaming parser, LRU caches, 11 unit tests)
+stopped_at: Completed 01-core-layer/01-03-PLAN.md
+last_updated: "2026-03-13T06:35:50Z"
+last_activity: 2026-03-13 — Completed 01-03 (ProfileManager, ExportFormatter, ConversationFilters, DATA-07 CI check, 27 unit tests)
 progress:
   total_phases: 11
   completed_phases: 1
   total_plans: 3
-  completed_plans: 4
-  percent: 36
+  completed_plans: 5
+  percent: 45
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-03-12)
 
 ## Current Position
 
-Phase: 1 of 10 (Core Layer) — IN PROGRESS
-Plan: 2 of 3 in current phase (01-01, 01-02 complete)
-Status: Phase 1 In Progress — Plans 01-01 and 01-02 complete, ready for 01-03
-Last activity: 2026-03-13 — Completed 01-02 (ConversationScanner JSONL streaming parser, LRU caches, 11 unit tests)
+Phase: 1 of 10 (Core Layer) — COMPLETE
+Plan: 3 of 3 in current phase (01-01, 01-02, 01-03 complete)
+Status: Phase 1 Complete — All 3 plans done, ready for Phase 2 (Search Engine)
+Last activity: 2026-03-13 — Completed 01-03 (ProfileManager, ExportFormatter, ConversationFilters, DATA-07 CI check, 27 unit tests)
 
-Progress: [███░░░░░░░] 36% (Phase 0 complete + Phase 1 Plans 1-2 complete)
+Progress: [████░░░░░░] 45% (Phase 0 complete + Phase 1 complete)
 
 ## Performance Metrics
 
@@ -48,10 +48,11 @@ Progress: [███░░░░░░░] 36% (Phase 0 complete + Phase 1 Plans
 | Phase 00-scaffolding P02 | 16min | 2 tasks | 6 files |
 | Phase 01-core-layer P01 | 2min | 2 tasks | 2 files |
 | Phase 01-core-layer P02 | 3min | 3 tasks | 3 files |
+| Phase 01-core-layer P03 | 4min | 3 tasks | 7 files |
 
 **Recent Trend:**
-- Last 5 plans: 52min, 16min, 2min
-- Trend: Faster (task complexity reduced)
+- Last 5 plans: 52min, 16min, 2min, 3min, 4min
+- Trend: Consistent fast execution on pure-Kotlin core tasks
 
 *Updated after each plan completion*
 
@@ -79,6 +80,9 @@ Recent decisions affecting current work:
 - [Phase 01-core-layer P02]: LRU cache via java.util.LinkedHashMap with removeEldestEntry — avoids IntelliJ utility classes per ADR-001
 - [Phase 01-core-layer P02]: decodeProjectName is public (not private) to enable direct unit testing without reflection
 - [Phase 01-core-layer P02]: scanAllMeta clears both caches at start of each scan to ensure consistent results
+- [Phase 01-core-layer P03]: DEFAULT_PROFILE is a top-level val (not inside the object) for easy test access and companion-free access
+- [Phase 01-core-layer P03]: ExportContent and FilterOptions defined in their respective packages (export/, filters/) not model/ — formatter/filter-specific types
+- [Phase 01-core-layer P03]: Timestamp sort for RECENT/OLDEST uses string comparison (ISO-8601 lexicographic order is correct, avoids Instant parsing overhead)
 
 ### Pending Todos
 
@@ -92,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-13T06:34:42Z
-Stopped at: Completed 01-core-layer/01-02-PLAN.md
+Last session: 2026-03-13T06:35:50Z
+Stopped at: Completed 01-core-layer/01-03-PLAN.md
 Resume file: None

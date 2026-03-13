@@ -20,8 +20,8 @@
 - [x] **DATA-03**: Scanner parses full Conversation with all Message objects and ContentBlock variants (text, tool_use, tool_result)
 - [x] **DATA-04**: Scanner handles malformed JSONL gracefully (skip bad files, don't crash)
 - [x] **DATA-05**: Scanner uses LRU cache for metadata (100 entries) and full conversations (5 entries)
-- [ ] **DATA-06**: Multi-profile support: ProfileManager loads config dirs from profiles.json, creates defaults if missing
-- [ ] **DATA-07**: Core layer has zero `com.intellij` imports (enforced by CI check)
+- [x] **DATA-06**: Multi-profile support: ProfileManager loads config dirs from profiles.json, creates defaults if missing
+- [x] **DATA-07**: Core layer has zero `com.intellij` imports (enforced by CI check)
 
 ### Search
 
