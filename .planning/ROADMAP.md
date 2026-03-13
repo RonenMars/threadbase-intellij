@@ -140,7 +140,12 @@ Plans:
   - Pitfall 2: JCEF browser and JS query objects must be registered with `Disposer.register()` — memory leak of ~100MB per forgotten instance
   - Bridge injection must happen in `CefLoadHandler.onLoadEnd()`, not before — race condition if injected earlier
   - Research flag: Verify IJPL-186252 status against 2025.3 specifically; keep workaround documented regardless
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 05-00-PLAN.md — Test stubs (Wave 0) + webview Vite/React scaffolding + Gradle buildWebview task (VIEW-01, VIEW-06, VIEW-07, VIEW-09, VIEW-10, VIEW-11, VIEW-12, VIEW-13)
+- [ ] 05-01-PLAN.md — Kotlin JCEF infrastructure: BaseWebViewPanel, ConversationWebViewPanel, ConversationFallbackPanel, FileEditor stack, TerminalManager stub, plugin.xml (VIEW-01, VIEW-06..VIEW-13)
+- [ ] 05-02-PLAN.md — React webview: bridge.ts, types.ts, ConversationView, MessageCard (markdown+syntax), ToolCallCard (collapsed results), CSS theme variables (VIEW-02, VIEW-03, VIEW-04, VIEW-05, VIEW-06, VIEW-11)
+- [ ] 05-03-PLAN.md — Tree integration wiring + ConversationEditorProviderTest + human smoke test checkpoint (VIEW-01, VIEW-02, VIEW-03, VIEW-04, VIEW-05)
 
 ### Phase 6: Folder List Panel (v1.1)
 **Goal**: A second JCEF panel for folder-scoped conversation browsing (deferred to v1.1 — low user demand; included in roadmap to preserve scope awareness)
@@ -225,7 +230,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 2. Search Engine | 2/2 | Complete   | 2026-03-13 |
 | 3. Service Layer | 2/2 | Complete   | 2026-03-13 |
 | 4. Tree UI | 2/2 | Complete   | 2026-03-13 |
-| 5. Conversation Viewer | 0/? | Not started | - |
+| 5. Conversation Viewer | 0/4 | Not started | - |
 | 6. Folder List Panel (v1.1) | 0/? | Deferred | - |
 | 7. Terminal Integration | 0/? | Not started | - |
 | 8. Actions, Menus, Export | 0/? | Not started | - |
