@@ -25,6 +25,14 @@
         <!-- Notifications -->
         <notificationGroup id="Claude History"
                            displayType="BALLOON"/>
+
+        <!-- Service Layer (Phase 3) -->
+        <applicationService
+            serviceImplementation="com.claudehistory.services.HistorySettings"/>
+        <projectService
+            serviceImplementation="com.claudehistory.services.HistoryService"/>
+        <postStartupActivity
+            implementation="com.claudehistory.services.HistoryStartupActivity"/>
     </extensions>
 
     <actions>
