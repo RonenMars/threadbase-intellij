@@ -108,6 +108,7 @@ abstract class BaseWebViewPanel : Disposable {
         browser.jbCefClient.addLoadHandler(object : CefLoadHandlerAdapter() {
             override fun onLoadEnd(browser: CefBrowser?, frame: CefFrame?, httpStatusCode: Int) {
                 if (frame?.isMain == true) {
+                    thisLogger().info("BaseWebViewPanel: onLoadEnd fired, injecting bridge")
                     injectBridge()
                 }
             }

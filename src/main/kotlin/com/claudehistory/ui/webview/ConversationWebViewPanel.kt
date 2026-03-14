@@ -42,6 +42,7 @@ class ConversationWebViewPanel(
      * Message format: { "type": "...", ... }
      */
     override fun handleWebviewMessage(messageJson: String) {
+        thisLogger().info("ConversationWebViewPanel: received message: $messageJson")
         try {
             val obj = json.parseToJsonElement(messageJson).jsonObject
             val type = obj["type"]?.jsonPrimitive?.content ?: return
@@ -78,10 +79,15 @@ class ConversationWebViewPanel(
      * Load conversation data from HistoryService and send it to the webview.
      */
     private fun loadConversationData() {
+        thisLogger().info("ConversationWebViewPanel: loadConversationData() called for $conversationId")
         project.getService(CoroutineScope::class.java).launch {
             try {
                 val conversation = HistoryService.getInstance(project).loadConversation(conversationId)
-                    ?: return@launch
+                    ?: run {
+                        thisLogger().warn("ConversationWebViewPanel: loadConversation returned null for $conversationId")
+                        return@launch
+                    }
+                thisLogger().info("ConversationWebViewPanel: conversation loaded, sending to webview")
                 val conversationJson = json.encodeToString(conversation)
                 ApplicationManager.getApplication().invokeLater {
                     sendToWebview("loadConversation", conversationJson)
