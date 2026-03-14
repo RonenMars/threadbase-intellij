@@ -31,6 +31,9 @@
             serviceImplementation="com.claudehistory.services.HistorySettings"/>
         <projectService
             serviceImplementation="com.claudehistory.services.HistoryService"/>
+        <!-- Terminal Manager (Phase 7) -->
+        <projectService
+            serviceImplementation="com.claudehistory.terminal.TerminalManager"/>
         <postStartupActivity
             implementation="com.claudehistory.services.HistoryStartupActivity"/>
 
