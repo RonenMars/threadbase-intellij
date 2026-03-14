@@ -1,0 +1,118 @@
+package com.claudehistory.ui.webview
+
+import com.claudehistory.core.export.ExportFormatter
+import com.claudehistory.core.model.ExportFormat
+import com.claudehistory.services.HistoryService
+import com.claudehistory.terminal.TerminalManager
+import com.intellij.ide.BrowserUtil
+import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.diagnostic.thisLogger
+import com.intellij.openapi.fileChooser.FileChooserFactory
+import com.intellij.openapi.fileChooser.FileSaverDescriptor
+import com.intellij.openapi.ide.CopyPasteManager
+import com.intellij.openapi.project.Project
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.awt.datatransfer.StringSelection
+import java.io.File
+
+/**
+ * Conversation-specific webview panel extending BaseWebViewPanel.
+ * Handles all 5 bridge message types dispatched from the React webview.
+ */
+class ConversationWebViewPanel(
+    private val project: Project,
+    private val conversationId: String
+) : BaseWebViewPanel() {
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    init {
+        // Load the webview entry point
+        browser.loadURL("file:///index.html")
+    }
+
+    /**
+     * Dispatch incoming webview messages to the appropriate handler.
+     * Message format: { "type": "...", ... }
+     */
+    override fun handleWebviewMessage(messageJson: String) {
+        try {
+            val obj = json.parseToJsonElement(messageJson).jsonObject
+            val type = obj["type"]?.jsonPrimitive?.content ?: return
+
+            when (type) {
+                "ready" -> loadConversationData()
+                "copyMessage" -> {
+                    val content = obj["content"]?.jsonPrimitive?.content ?: ""
+                    CopyPasteManager.getInstance().setContents(StringSelection(content))
+                }
+                "exportConversation" -> {
+                    val format = obj["format"]?.jsonPrimitive?.content ?: "MARKDOWN"
+                    exportConversation(ExportFormat.valueOf(format.uppercase()))
+                }
+                "openExternal" -> {
+                    val url = obj["url"]?.jsonPrimitive?.content ?: return
+                    BrowserUtil.browse(url)
+                }
+                "continueChat" -> {
+                    val sessionId = obj["sessionId"]?.jsonPrimitive?.content ?: return
+                    val projectPath = obj["projectPath"]?.jsonPrimitive?.content
+                    TerminalManager.getInstance(project).resumeSession(sessionId, projectPath)
+                }
+                else -> {
+                    thisLogger().debug("ConversationWebViewPanel: unknown message type '$type'")
+                }
+            }
+        } catch (e: Exception) {
+            thisLogger().warn("ConversationWebViewPanel: failed to handle message: $messageJson", e)
+        }
+    }
+
+    /**
+     * Load conversation data from HistoryService and send it to the webview.
+     */
+    private fun loadConversationData() {
+        project.getService(CoroutineScope::class.java).launch {
+            try {
+                val conversation = HistoryService.getInstance(project).loadConversation(conversationId)
+                    ?: return@launch
+                val conversationJson = json.encodeToString(conversation)
+                ApplicationManager.getApplication().invokeLater {
+                    sendToWebview("loadConversation", conversationJson)
+                }
+            } catch (e: Exception) {
+                thisLogger().warn("ConversationWebViewPanel: failed to load conversation $conversationId", e)
+            }
+        }
+    }
+
+    /**
+     * Export the conversation in the requested format, showing a file save dialog.
+     */
+    private fun exportConversation(format: ExportFormat) {
+        project.getService(CoroutineScope::class.java).launch {
+            try {
+                val conversation = HistoryService.getInstance(project).loadConversation(conversationId)
+                    ?: return@launch
+                val content = ExportFormatter.buildExportContent(conversation, format)
+                ApplicationManager.getApplication().invokeLater {
+                    val descriptor = FileSaverDescriptor(
+                        "Export Conversation",
+                        "Save conversation as ${format.name.lowercase()}",
+                        content.extension
+                    )
+                    val dialog = FileChooserFactory.getInstance().createSaveFileDialog(descriptor, project)
+                    val result = dialog.save(null as com.intellij.openapi.vfs.VirtualFile?, content.defaultFilename)
+                    result?.file?.let { File(it.path).writeText(content.content) }
+                }
+            } catch (e: Exception) {
+                thisLogger().warn("ConversationWebViewPanel: failed to export conversation $conversationId", e)
+            }
+        }
+    }
+}
