@@ -148,18 +148,24 @@ Plans:
 - [ ] 05-03-PLAN.md — Tree integration wiring + ConversationEditorProviderTest + human smoke test checkpoint (VIEW-01, VIEW-02, VIEW-03, VIEW-04, VIEW-05)
 
 ### Phase 6: Folder List Panel (v1.1)
-**Goal**: A second JCEF panel for folder-scoped conversation browsing (deferred to v1.1 — low user demand; included in roadmap to preserve scope awareness)
+**Goal**: A second JCEF panel for folder-scoped conversation browsing — "Browse Folder" opens a panel scoped to that folder's conversations, with sort/date filtering and isActive session highlighting stub
 **Depends on**: Phase 5
-**Requirements**: None (v2 requirements FLDR-01, FLDR-02, FLDR-03 map here)
-**Status**: Deferred to v1.1
-**Success Criteria** (what must be TRUE when implemented):
+**Requirements**: FLDR-01, FLDR-02, FLDR-03
+**Status**: In Planning
+**Success Criteria** (what must be TRUE):
   1. Right-clicking a folder node and selecting "Browse Folder" opens a second JCEF panel scoped to that folder's conversations
   2. The folder list panel supports the same sort and date range filtering as the main tree
   3. JCEF browser for the folder list panel is disposed on panel close (no leak)
 **Key risks**:
   - Same JCEF disposal pitfalls as Phase 5 (Pitfalls 1 and 2)
   - Reuses `BaseWebViewPanel` infrastructure from Phase 5; must not regress Phase 5 disposal behavior
-**Plans**: TBD
+  - `ConversationMeta.projectPath` has leading slash (`/Users/ronen/project`); `PathSegmentNode.fullPath` does not (`Users/ronen/project`) — filter predicate must normalize with `trimStart('/')`
+**Plans**: 4 plans
+Plans:
+- [ ] 06-00-PLAN.md — Wave 0 test stubs: FolderListWebViewPanelTest (filter predicate, isActive stub) + FolderListEditorProviderTest (virtual file keying) (FLDR-01, FLDR-02, FLDR-03)
+- [ ] 06-01-PLAN.md — Kotlin backend: FolderListFileType + FolderListWebViewPanel + FolderListFileEditor + FolderListEditorProvider + plugin.xml registration (FLDR-01, FLDR-02, FLDR-03)
+- [ ] 06-02-PLAN.md — React frontend: ConversationMeta/FolderListEntry types + App.tsx view routing + FolderListView component + buildWebview (FLDR-01, FLDR-02, FLDR-03)
+- [ ] 06-03-PLAN.md — Wiring: Browse Folder context menu action in ConversationTreePanel + human smoke test checkpoint (FLDR-01, FLDR-02, FLDR-03)
 
 ### Phase 7: Terminal Integration
 **Goal**: "Resume in Terminal" creates a new terminal tab, sends `claude --resume <session-id>` in the correct working directory, with optional `--account` flag — using only the `TerminalWidget` interface
@@ -231,7 +237,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 3. Service Layer | 2/2 | Complete   | 2026-03-13 |
 | 4. Tree UI | 2/2 | Complete   | 2026-03-13 |
 | 5. Conversation Viewer | 3/4 | In Progress|  |
-| 6. Folder List Panel (v1.1) | 0/? | Deferred | - |
+| 6. Folder List Panel (v1.1) | 0/4 | In Planning | - |
 | 7. Terminal Integration | 0/? | Not started | - |
 | 8. Actions, Menus, Export | 0/? | Not started | - |
 | 9. Testing | 0/? | Not started | - |
