@@ -104,6 +104,7 @@ class ConversationScanner {
                         if (meta != null) {
                             results.add(meta)
                             metaCache[meta.id] = meta
+                            metaCache[meta.sessionId] = meta
                         }
                     } catch (_: Exception) {
                         // Skip files that fail to parse entirely
