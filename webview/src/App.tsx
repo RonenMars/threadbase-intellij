@@ -2,9 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { bridge } from './bridge';
 import { Conversation } from './types';
 import { ConversationView } from './components/ConversationView';
+import { FolderListView } from './components/FolderListView';
 import './index.css';
 
+function getViewParam(): string {
+    return new URLSearchParams(window.location.search).get('view') ?? 'conversation';
+}
+
 export default function App() {
+    const view = getViewParam();
     const [conversation, setConversation] = useState<Conversation | null>(null);
     const [error, setError] = useState<string | null>(null);
 
@@ -12,7 +18,6 @@ export default function App() {
         bridge.onMessage((message) => {
             if (message.type === 'loadConversation') {
                 try {
-                    // message.data is a JSON string (Kotlin encodes Conversation as string)
                     const conv: Conversation = JSON.parse(message.data as string);
                     setConversation(conv);
                 } catch (e) {
@@ -20,12 +25,19 @@ export default function App() {
                     console.error('[App] loadConversation parse error:', e);
                 }
             }
+            // loadFolderList is handled inside FolderListView component directly
         });
 
-        // Signal to Kotlin that React app is ready; Kotlin will send loadConversation
-        // Called after onMessage so the callback is registered before Kotlin can respond
-        bridge.postMessage('ready');
+        // For conversation view: send ready to trigger Kotlin to send loadConversation
+        // For folder-list view: FolderListView sends ready after its own onMessage is set up
+        if (view !== 'folder-list') {
+            bridge.postMessage('ready');
+        }
     }, []);
+
+    if (view === 'folder-list') {
+        return <FolderListView />;
+    }
 
     if (error) {
         return (

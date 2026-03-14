@@ -1,29 +1,54 @@
-export type MessageRole = 'human' | 'assistant';
+export type MessageRole = 'user' | 'assistant';
 
-export interface ConversationMeta {
-    id: string;
-    projectPath: string;
-    firstHumanMessage: string | null;
-    lastModified: number;       // epoch ms
-    messageCount: number;
+export interface MessageMetadata {
     model: string | null;
-    sessionId: string;
-    account: string | null;
+    stopReason: string | null;
+    inputTokens: number | null;
+    outputTokens: number | null;
+    cacheReadTokens: number | null;
+    cacheCreationTokens: number | null;
+    gitBranch: string | null;
+    version: string | null;
+    toolUses: string[] | null;
 }
 
-// ContentBlock variants — match Kotlin sealed class @SerialName values
-export type ContentBlock =
-    | { type: 'text'; text: string }
-    | { type: 'tool_use'; id: string; name: string; input: Record<string, unknown> }
-    | { type: 'tool_result'; toolUseId: string; content: string | null; isError: boolean };
-
 export interface ConversationMessage {
-    role: MessageRole;
-    content: ContentBlock[];
-    timestamp: number | null;
+    type: MessageRole;
+    content: string;
+    timestamp: string;
+    uuid: string | null;
+    isToolResult: boolean | null;
+    metadata: MessageMetadata | null;
 }
 
 export interface Conversation {
-    meta: ConversationMeta;
+    id: string;
+    filePath: string;
+    projectPath: string;
+    projectName: string;
+    sessionId: string;
+    sessionName: string;
     messages: ConversationMessage[];
+    fullText: string;
+    timestamp: string;
+    messageCount: number;
+    account: string;
+}
+
+// Added for Phase 6 folder list panel
+export interface ConversationMeta {
+    id: string;
+    sessionId: string;
+    projectPath: string;
+    projectName: string;
+    preview: string;
+    timestamp: string;
+    messageCount: number;
+    account: string;
+    model: string | null;
+}
+
+export interface FolderListEntry {
+    meta: ConversationMeta;
+    isActive: boolean;
 }
