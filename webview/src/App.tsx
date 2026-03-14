@@ -1,19 +1,46 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { bridge } from './bridge';
+import { Conversation } from './types';
+import { ConversationView } from './components/ConversationView';
+import './index.css';
 
 export default function App() {
+    const [conversation, setConversation] = useState<Conversation | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
     useEffect(() => {
-        bridge.onMessage((message) => {
-            console.log('[App] received message:', message.type);
-        });
-        // Send 'ready' after registering the callback so Kotlin knows
-        // window.__pluginMessageCallback is set before it sends loadConversation
+        // Signal to Kotlin that React app is ready; Kotlin will send loadConversation
         bridge.postMessage('ready');
+
+        bridge.onMessage((message) => {
+            if (message.type === 'loadConversation') {
+                try {
+                    // message.data is a JSON string (Kotlin encodes Conversation as string)
+                    const conv: Conversation = JSON.parse(message.data as string);
+                    setConversation(conv);
+                } catch (e) {
+                    setError('Failed to parse conversation data');
+                    console.error('[App] loadConversation parse error:', e);
+                }
+            }
+        });
     }, []);
 
-    return (
-        <div style={{ padding: '16px', fontFamily: 'sans-serif' }}>
-            <p>Claude Conversation Viewer — loading...</p>
-        </div>
-    );
+    if (error) {
+        return (
+            <div style={{ padding: '16px', color: 'red' }}>
+                <p>Error: {error}</p>
+            </div>
+        );
+    }
+
+    if (!conversation) {
+        return (
+            <div style={{ padding: '16px', color: 'var(--text-secondary)' }}>
+                <p>Loading conversation...</p>
+            </div>
+        );
+    }
+
+    return <ConversationView conversation={conversation} />;
 }
