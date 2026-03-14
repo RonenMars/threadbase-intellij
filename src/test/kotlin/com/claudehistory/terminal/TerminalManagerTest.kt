@@ -17,39 +17,21 @@ import java.util.concurrent.ConcurrentHashMap
 class TerminalManagerTest {
 
     /**
-     * Local helper that mirrors the production command-building logic Wave 1 will implement
-     * in TerminalManager.buildResumeCommand(). Tests against this spec are green in Wave 0.
+     * Local helper that mirrors the production command-building logic in
+     * TerminalManager.buildResumeCommand().
      */
-    private fun buildCmd(sessionId: String, account: String?): String {
-        val parts = mutableListOf("claude", "--resume", sessionId)
-        if (!account.isNullOrBlank()) {
-            parts.addAll(listOf("--account", account))
-        }
-        return parts.joinToString(" ")
-    }
+    private fun buildCmd(sessionId: String): String = "claude --resume $sessionId"
 
-    // ---- TERM-02: command building without account ----
+    // ---- TERM-02: command building ----
 
     @Test
-    fun `TERM-02 command without account`() {
-        assertEquals("claude --resume abc12345", buildCmd("abc12345", null))
+    fun `TERM-02 command format`() {
+        assertEquals("claude --resume abc12345", buildCmd("abc12345"))
     }
 
     @Test
-    fun `TERM-02 command with blank account omitted`() {
-        assertEquals("claude --resume abc12345", buildCmd("abc12345", ""))
-    }
-
-    // ---- TERM-04: command building with account ----
-
-    @Test
-    fun `TERM-04 command with account`() {
-        assertEquals("claude --resume abc12345 --account myaccount", buildCmd("abc12345", "myaccount"))
-    }
-
-    @Test
-    fun `TERM-04 whitespace account omitted`() {
-        assertEquals("claude --resume abc12345", buildCmd("abc12345", "   "))
+    fun `TERM-02 full uuid preserved`() {
+        assertEquals("claude --resume c96e07b8-e7fa-43d8-ba5d-16844de988b6", buildCmd("c96e07b8-e7fa-43d8-ba5d-16844de988b6"))
     }
 
     // ---- TERM-05: session-active tracking via ConcurrentHashMap ----

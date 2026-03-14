@@ -78,13 +78,7 @@ class ConversationWebViewPanel(
                 "continueChat" -> {
                     val sessionId = obj["sessionId"]?.jsonPrimitive?.content ?: return
                     val projectPath = obj["projectPath"]?.jsonPrimitive?.content
-                    scope.launch {
-                        val account = HistoryService.getInstance(project).getAllMeta()
-                            .find { it.sessionId == sessionId }
-                            ?.account
-                            ?.takeIf { it.isNotBlank() }
-                        TerminalManager.getInstance(project).resumeSession(sessionId, projectPath, account)
-                    }
+                    TerminalManager.getInstance(project).resumeSession(sessionId, projectPath)
                 }
                 else -> {
                     thisLogger().debug("ConversationWebViewPanel: unknown message type '$type'")

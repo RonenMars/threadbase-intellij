@@ -338,8 +338,7 @@ class ConversationTreePanel(
                             val project = e.project ?: return
                             TerminalManager.getInstance(project).resumeSession(
                                 node.meta.sessionId,
-                                node.meta.projectPath,
-                                node.meta.account.takeIf { it.isNotBlank() }
+                                node.meta.projectPath
                             )
                         }
                     },

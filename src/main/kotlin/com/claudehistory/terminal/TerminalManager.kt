@@ -25,7 +25,7 @@ class TerminalManager(
 
     private val activeSessions = ConcurrentHashMap<String, String>()  // sessionId -> tabName
 
-    fun resumeSession(sessionId: String, projectPath: String?, account: String? = null) {
+    fun resumeSession(sessionId: String, projectPath: String?) {
         cs.launch(Dispatchers.EDT) {
             val tabName = "Claude: ${sessionId.take(8)}"
             val workingDir = projectPath?.takeIf { it.isNotBlank() } ?: project.basePath
@@ -36,13 +36,13 @@ class TerminalManager(
 
                 delay(500)
 
-                val command = buildResumeCommand(sessionId, account)
+                val command = buildResumeCommand(sessionId)
                 widget.sendCommandToExecute(command)
 
                 activeSessions[sessionId] = tabName
             } catch (e: Exception) {
                 thisLogger().warn("TerminalManager: failed to create terminal, falling back to clipboard", e)
-                val command = buildResumeCommand(sessionId, account)
+                val command = buildResumeCommand(sessionId)
                 ApplicationManager.getApplication().invokeLater {
                     CopyPasteManager.getInstance().setContents(StringSelection(command))
                     Messages.showInfoMessage(
@@ -55,12 +55,8 @@ class TerminalManager(
         }
     }
 
-    internal fun buildResumeCommand(sessionId: String, account: String?): String {
-        val parts = mutableListOf("claude", "--resume", sessionId)
-        if (!account.isNullOrBlank()) {
-            parts.addAll(listOf("--account", account))
-        }
-        return parts.joinToString(" ")
+    internal fun buildResumeCommand(sessionId: String): String {
+        return "claude --resume $sessionId"
     }
 
     fun isSessionActive(sessionId: String): Boolean = activeSessions.containsKey(sessionId)
