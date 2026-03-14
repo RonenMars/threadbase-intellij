@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-folder-panel/06-02-PLAN.md
-last_updated: "2026-03-14T13:13:43.177Z"
+stopped_at: Completed 06-folder-panel/06-01-PLAN.md
+last_updated: "2026-03-14T13:13:56.012Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
@@ -124,6 +124,10 @@ Recent decisions affecting current work:
 - [Phase 06-folder-panel]: FolderListEditorProviderTest uses PlainTextFileType.INSTANCE as placeholder for FolderListFileType; Wave 1 tests will swap in real type
 - [Phase 06-folder-panel]: FolderListView sends bridge.postMessage('ready') itself (not App.tsx) to avoid race condition where Kotlin responds before the component's onMessage handler is registered
 - [Phase 06-folder-panel]: URL-param routing via getViewParam() in App.tsx keeps single Vite bundle with zero config changes needed
+- [Phase 06-folder-panel]: FolderListFileEditor created in Task 1 commit — required for FolderListEditorProvider.createEditor() to compile
+- [Phase 06-folder-panel]: TerminalManager.isSessionActive() stub added returning false — FolderListWebViewPanel FLDR-03 dependency; Phase 7 will implement
+- [Phase 06-folder-panel]: FolderListEntry wrapper @Serializable data class adds isActive: Boolean to JSON payload without modifying ConversationMeta
+- [Phase 06-folder-panel]: LightVirtualFile content stores folderPath string — read back in createEditor() via (file as? LightVirtualFile)?.content
 
 ### Pending Todos
 
@@ -137,6 +141,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T13:13:32.068Z
-Stopped at: Completed 06-folder-panel/06-02-PLAN.md
+Last session: 2026-03-14T13:13:56.010Z
+Stopped at: Completed 06-folder-panel/06-01-PLAN.md
 Resume file: None
