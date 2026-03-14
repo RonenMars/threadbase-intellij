@@ -11,8 +11,12 @@ import com.intellij.openapi.fileChooser.FileChooserFactory
 import com.intellij.openapi.fileChooser.FileSaverDescriptor
 import com.intellij.openapi.ide.CopyPasteManager
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.util.Disposer
 import com.intellij.ui.JBColor
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -31,8 +35,10 @@ class ConversationWebViewPanel(
 ) : BaseWebViewPanel() {
 
     private val json = Json { ignoreUnknownKeys = true }
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     init {
+        Disposer.register(this) { scope.cancel() }
         val theme = if (JBColor.isBright()) "light" else "dark"
         browser.loadURL("http://localhost/index.html?theme=$theme")
     }
@@ -80,7 +86,7 @@ class ConversationWebViewPanel(
      */
     private fun loadConversationData() {
         thisLogger().info("ConversationWebViewPanel: loadConversationData() called for $conversationId")
-        project.getService(CoroutineScope::class.java).launch {
+        scope.launch {
             try {
                 val conversation = HistoryService.getInstance(project).loadConversation(conversationId)
                     ?: run {
@@ -102,7 +108,7 @@ class ConversationWebViewPanel(
      * Export the conversation in the requested format, showing a file save dialog.
      */
     private fun exportConversation(format: ExportFormat) {
-        project.getService(CoroutineScope::class.java).launch {
+        scope.launch {
             try {
                 val conversation = HistoryService.getInstance(project).loadConversation(conversationId)
                     ?: return@launch
