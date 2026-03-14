@@ -81,8 +81,8 @@ abstract class BaseWebViewPanel : Disposable {
                         Pair("/webview/index.html", "text/html")
                     urlPath.contains("/assets/main.js") ->
                         Pair("/webview/assets/main.js", "application/javascript")
-                    urlPath.contains("/assets/main.css") ->
-                        Pair("/webview/assets/main.css", "text/css")
+                    urlPath.contains("/assets/index.css") ->
+                        Pair("/webview/assets/index.css", "text/css")
                     else -> return null
                 }
                 val stream = BaseWebViewPanel::class.java.getResourceAsStream(path) ?: return null
@@ -136,6 +136,7 @@ abstract class BaseWebViewPanel : Disposable {
             };
             window.__sendToKotlin = function(json) { ${toPluginQuery.inject("json")} };
             document.documentElement.setAttribute('data-theme', '$theme');
+            window.__sendToKotlin('{"type":"ready"}');
         """.trimIndent()
         browser.cefBrowser.executeJavaScript(js, browser.cefBrowser.url, 0)
     }
