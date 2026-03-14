@@ -33,6 +33,10 @@
             serviceImplementation="com.claudehistory.services.HistoryService"/>
         <postStartupActivity
             implementation="com.claudehistory.services.HistoryStartupActivity"/>
+
+        <!-- File Editor: JCEF conversation viewer (Phase 5) -->
+        <fileEditorProvider
+            implementation="com.claudehistory.ui.webview.ConversationEditorProvider"/>
     </extensions>
 
     <actions>
