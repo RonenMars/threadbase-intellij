@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: "Checkpoint 07-02 Task 3: awaiting human smoke test"
-last_updated: "2026-03-14T16:44:38.704Z"
+stopped_at: Completed 07-02-PLAN.md
+last_updated: "2026-03-14T16:55:07.288Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
@@ -70,6 +70,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 07-terminal P00 | 1 | 1 tasks | 1 files |
 | Phase 07-terminal P01 | 11 | 2 tasks | 2 files |
 | Phase 07-terminal P02 | 4 | 2 tasks | 2 files |
+| Phase 07-terminal P02 | 15 | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -137,6 +138,8 @@ Recent decisions affecting current work:
 - [Phase 07-terminal]: activeSessions ConcurrentHashMap updated after sendCommandToExecute to reflect actual successful command delivery
 - [Phase 07-terminal]: node.meta.account.takeIf { it.isNotBlank() } converts non-nullable String to String? for resumeSession account param
 - [Phase 07-terminal]: continueChat wraps TerminalManager call in scope.launch because getAllMeta() is suspend
+- [Phase 07-terminal]: --account flag removed from buildResumeCommand: not a valid claude CLI option (discovered in smoke test)
+- [Phase 07-terminal]: continueChat wraps TerminalManager call in scope.launch because getAllMeta() is suspend
 
 ### Pending Todos
 
@@ -150,6 +153,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T16:44:38.702Z
-Stopped at: Checkpoint 07-02 Task 3: awaiting human smoke test
+Last session: 2026-03-14T16:55:07.286Z
+Stopped at: Completed 07-02-PLAN.md
 Resume file: None
