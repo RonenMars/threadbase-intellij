@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-folder-panel/06-01-PLAN.md
-last_updated: "2026-03-14T13:13:56.012Z"
+stopped_at: Completed 07-terminal/07-00-PLAN.md
+last_updated: "2026-03-14T16:15:44.761Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
-  completed_phases: 6
-  total_plans: 19
-  completed_plans: 18
+  completed_phases: 7
+  total_plans: 22
+  completed_plans: 20
   percent: 89
 ---
 
@@ -67,6 +67,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 06-folder-panel P00 | 2 | 2 tasks | 2 files |
 | Phase 06-folder-panel P02 | 4 | 2 tasks | 4 files |
 | Phase 06-folder-panel P01 | 4 | 2 tasks | 8 files |
+| Phase 07-terminal P00 | 1 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -128,6 +129,7 @@ Recent decisions affecting current work:
 - [Phase 06-folder-panel]: TerminalManager.isSessionActive() stub added returning false — FolderListWebViewPanel FLDR-03 dependency; Phase 7 will implement
 - [Phase 06-folder-panel]: FolderListEntry wrapper @Serializable data class adds isActive: Boolean to JSON payload without modifying ConversationMeta
 - [Phase 06-folder-panel]: LightVirtualFile content stores folderPath string — read back in createEditor() via (file as? LightVirtualFile)?.content
+- [Phase 07-terminal]: Wave 0 uses local buildCmd helper (not TerminalManager directly) so TERM-02/04 tests compile and pass before Wave 1 adds buildResumeCommand
 
 ### Pending Todos
 
@@ -141,6 +143,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T13:13:56.010Z
-Stopped at: Completed 06-folder-panel/06-01-PLAN.md
+Last session: 2026-03-14T16:15:44.758Z
+Stopped at: Completed 07-terminal/07-00-PLAN.md
 Resume file: None

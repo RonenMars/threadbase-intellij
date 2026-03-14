@@ -77,11 +77,11 @@
 
 ### Terminal
 
-- [ ] **TERM-01**: "Resume in Terminal" action creates new terminal tab with descriptive name
-- [ ] **TERM-02**: Terminal sends correct `claude --resume <session-id>` command
-- [ ] **TERM-03**: Terminal opens in correct project working directory
-- [ ] **TERM-04**: Account flag included when available (`--account <account>`)
-- [ ] **TERM-05**: Active sessions tracked across the plugin
+- [x] **TERM-01**: "Resume in Terminal" action creates new terminal tab with descriptive name
+- [x] **TERM-02**: Terminal sends correct `claude --resume <session-id>` command
+- [x] **TERM-03**: Terminal opens in correct project working directory
+- [x] **TERM-04**: Account flag included when available (`--account <account>`)
+- [x] **TERM-05**: Active sessions tracked across the plugin
 
 ### Actions & Keybindings
 
@@ -197,11 +197,11 @@
 | VIEW-11 | Phase 5 | Complete |
 | VIEW-12 | Phase 5 | Complete |
 | VIEW-13 | Phase 5 | Complete |
-| TERM-01 | Phase 7 | Pending |
-| TERM-02 | Phase 7 | Pending |
-| TERM-03 | Phase 7 | Pending |
-| TERM-04 | Phase 7 | Pending |
-| TERM-05 | Phase 7 | Pending |
+| TERM-01 | Phase 7 | Complete |
+| TERM-02 | Phase 7 | Complete |
+| TERM-03 | Phase 7 | Complete |
+| TERM-04 | Phase 7 | Complete |
+| TERM-05 | Phase 7 | Complete |
 | ACTN-01 | Phase 8 | Pending |
 | ACTN-02 | Phase 8 | Pending |
 | ACTN-03 | Phase 8 | Pending |
