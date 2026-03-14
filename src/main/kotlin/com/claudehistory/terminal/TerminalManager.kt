@@ -36,13 +36,13 @@ class TerminalManager(
 
                 delay(500)
 
-                val command = buildResumeCommand(sessionId)
+                val command = buildResumeCommand(sessionId, workingDir)
                 widget.sendCommandToExecute(command)
 
                 activeSessions[sessionId] = tabName
             } catch (e: Exception) {
                 thisLogger().warn("TerminalManager: failed to create terminal, falling back to clipboard", e)
-                val command = buildResumeCommand(sessionId)
+                val command = buildResumeCommand(sessionId, workingDir)
                 ApplicationManager.getApplication().invokeLater {
                     CopyPasteManager.getInstance().setContents(StringSelection(command))
                     Messages.showInfoMessage(
@@ -55,8 +55,10 @@ class TerminalManager(
         }
     }
 
-    internal fun buildResumeCommand(sessionId: String): String {
-        return "claude --resume $sessionId"
+    internal fun buildResumeCommand(sessionId: String, projectPath: String?): String {
+        val resume = "claude --resume $sessionId"
+        val dir = projectPath?.takeIf { it.isNotBlank() } ?: return resume
+        return "cd \"$dir\" && $resume"
     }
 
     fun isSessionActive(sessionId: String): Boolean = activeSessions.containsKey(sessionId)

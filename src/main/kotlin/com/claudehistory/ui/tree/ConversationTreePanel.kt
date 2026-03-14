@@ -158,7 +158,7 @@ class ConversationTreePanel(
         // Double-click handler (TREE-06)
         tree.addMouseListener(object : MouseAdapter() {
             override fun mouseClicked(e: MouseEvent) {
-                if (e.clickCount == 2) {
+                if (e.clickCount == 2 && javax.swing.SwingUtilities.isLeftMouseButton(e)) {
                     val path = tree.getPathForLocation(e.x, e.y) ?: return
                     val node = TreeUtil.getUserObject(path.lastPathComponent)
                     if (node is ConversationNode) {

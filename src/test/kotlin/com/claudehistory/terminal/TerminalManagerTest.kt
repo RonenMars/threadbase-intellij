@@ -21,18 +21,27 @@ class TerminalManagerTest {
      * Local helper that mirrors the production command-building logic in
      * TerminalManager.buildResumeCommand().
      */
-    private fun buildCmd(sessionId: String): String = "claude --resume $sessionId"
+    private fun buildCmd(sessionId: String, projectPath: String? = null): String {
+        val resume = "claude --resume $sessionId"
+        val dir = projectPath?.takeIf { it.isNotBlank() } ?: return resume
+        return "cd \"$dir\" && $resume"
+    }
 
     // ---- TERM-02: command building ----
 
     @Test
-    fun `TERM-02 command format`() {
+    fun `TERM-02 command without project path`() {
         assertEquals("claude --resume abc12345", buildCmd("abc12345"))
     }
 
     @Test
-    fun `TERM-02 full uuid preserved`() {
-        assertEquals("claude --resume c96e07b8-e7fa-43d8-ba5d-16844de988b6", buildCmd("c96e07b8-e7fa-43d8-ba5d-16844de988b6"))
+    fun `TERM-02 command with project path prefixes cd`() {
+        assertEquals("cd \"/Users/ronen/myproject\" && claude --resume abc12345", buildCmd("abc12345", "/Users/ronen/myproject"))
+    }
+
+    @Test
+    fun `TERM-02 blank project path omitted`() {
+        assertEquals("claude --resume abc12345", buildCmd("abc12345", ""))
     }
 
     // ---- TERM-05: session-active tracking via ConcurrentHashMap ----
