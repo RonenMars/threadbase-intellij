@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-tree-ui/04-02-PLAN.md
-last_updated: "2026-03-13T22:52:32.863Z"
+stopped_at: Completed 05-jcef-viewer/05-00-PLAN.md
+last_updated: "2026-03-14T05:37:49.520Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
   completed_phases: 5
-  total_plans: 11
-  completed_plans: 11
+  total_plans: 15
+  completed_plans: 12
   percent: 89
 ---
 
@@ -61,6 +61,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 03-service-layer P02 | 3min | 2 tasks | 1 files |
 | Phase 04-tree-ui P01 | 13min | 2 tasks | 5 files |
 | Phase 04-tree-ui P02 | 6 | 3 tasks | 3 files |
+| Phase 05-jcef-viewer P00 | 10 | 2 tasks | 14 files |
 
 ## Accumulated Context
 
@@ -106,6 +107,9 @@ Recent decisions affecting current work:
 - [Phase 04-tree-ui]: PopupHandler is in com.intellij.ui.PopupHandler (not com.intellij.ui.popup.PopupHandler)
 - [Phase 04-tree-ui]: Kotlin val property generates JVM getter (getTree()); explicit fun getTree() causes JVM signature clash — rename method to avoid
 - [Phase 04-tree-ui]: SearchTextField used as Swing component (not AnAction) for inline search in BorderLayout.NORTH with 300ms debounce Timer
+- [Phase 05-jcef-viewer]: Lazy pluginBridge adapter: window.pluginBridge read at call time (not module load) — Kotlin injects it in onLoadEnd() after React mounts, so eager capture always sees undefined
+- [Phase 05-jcef-viewer]: window.__pluginMessageCallback registration in bridge.onMessage() — Kotlin calls this directly after onLoadEnd injection; eliminates second postMessage round-trip for Kotlin-to-React messaging
+- [Phase 05-jcef-viewer]: Vite fixed output names (assets/main.js) required for Kotlin resource handler — dynamic hashed names would break path registration in Plan 05-01
 
 ### Pending Todos
 
@@ -119,6 +123,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-13T22:47:59.062Z
-Stopped at: Completed 04-tree-ui/04-02-PLAN.md
+Last session: 2026-03-14T05:37:49.517Z
+Stopped at: Completed 05-jcef-viewer/05-00-PLAN.md
 Resume file: None
