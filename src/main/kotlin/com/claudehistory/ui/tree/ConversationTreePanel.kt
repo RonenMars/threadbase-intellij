@@ -14,12 +14,15 @@ import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.DefaultActionGroup
 import com.claudehistory.ui.webview.ConversationEditorProvider
+import com.claudehistory.ui.webview.FolderListEditorProvider
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
+import com.intellij.ui.AnimatedIcon
 import com.intellij.ui.ScrollPaneFactory
 import com.intellij.ui.SearchTextField
+import com.intellij.util.ui.UIUtil
 import com.intellij.ui.SimpleTextAttributes
 import com.intellij.ui.TreeSpeedSearch
 import com.intellij.ui.PopupHandler
@@ -32,10 +35,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.awt.AlphaComposite
 import java.awt.BorderLayout
+import java.awt.Dimension
+import java.awt.Graphics
+import java.awt.Graphics2D
 import java.awt.event.MouseAdapter
 import java.awt.event.MouseEvent
+import javax.swing.Box
+import javax.swing.BoxLayout
+import javax.swing.JComponent
+import javax.swing.JLabel
+import javax.swing.JLayeredPane
 import javax.swing.JPanel
+import javax.swing.SwingConstants
 import javax.swing.Timer
 import javax.swing.event.DocumentEvent
 import javax.swing.event.DocumentListener
@@ -58,6 +71,64 @@ class ConversationTreePanel(
     private val structureModel = StructureTreeModel(treeStructure, disposable)
     private val asyncModel = AsyncTreeModel(structureModel, false, disposable)
     val tree = Tree(asyncModel)
+
+    private val treeScrollPane = ScrollPaneFactory.createScrollPane(tree)
+    private val loadingOverlay = object : JPanel() {
+        init { isOpaque = false }
+        override fun paintComponent(g: Graphics) {
+            val g2 = g.create() as Graphics2D
+            try {
+                g2.composite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.5f)
+                g2.color = UIUtil.getPanelBackground()
+                g2.fillRect(0, 0, width, height)
+            } finally {
+                g2.dispose()
+            }
+        }
+    }
+    private val spinnerComponent: JPanel = run {
+        val scale = 1.5
+        val baseIcon = AnimatedIcon.Default()
+        val iconComp = object : JComponent() {
+            override fun paintComponent(g: Graphics) {
+                val g2 = g.create() as Graphics2D
+                try {
+                    g2.scale(scale, scale)
+                    baseIcon.paintIcon(this, g2, 0, 0)
+                } finally {
+                    g2.dispose()
+                }
+            }
+            override fun getPreferredSize() = Dimension(
+                (baseIcon.iconWidth * scale).toInt(),
+                (baseIcon.iconHeight * scale).toInt()
+            )
+            override fun getMinimumSize() = preferredSize
+            override fun getMaximumSize() = preferredSize
+        }.also { it.alignmentX = 0.5f }
+        val label = JLabel("Loading...", SwingConstants.CENTER).also { it.alignmentX = 0.5f }
+        JPanel().apply {
+            isOpaque = false
+            layout = BoxLayout(this, BoxLayout.Y_AXIS)
+            add(iconComp)
+            add(Box.createVerticalStrut(8))
+            add(label)
+        }
+    }
+    private val treeContainer = object : JLayeredPane() {
+        override fun doLayout() {
+            val w = width; val h = height
+            for (comp in components) {
+                if (comp === spinnerComponent) {
+                    val sw = spinnerComponent.preferredSize.width
+                    val sh = spinnerComponent.preferredSize.height
+                    comp.setBounds((w - sw) / 2, (h - sh) / 2, sw, sh)
+                } else {
+                    comp.setBounds(0, 0, w, h)
+                }
+            }
+        }
+    }
 
     // Cached flat list for search and rebuild operations
     private var cachedMeta: List<ConversationMeta> = emptyList()
@@ -88,9 +159,8 @@ class ConversationTreePanel(
         tree.addMouseListener(object : MouseAdapter() {
             override fun mouseClicked(e: MouseEvent) {
                 if (e.clickCount == 2) {
-                    val path: TreePath? = tree.selectionPath
-                    val last = path?.lastPathComponent ?: return
-                    val node = TreeUtil.getUserObject(last)
+                    val path = tree.getPathForLocation(e.x, e.y) ?: return
+                    val node = TreeUtil.getUserObject(path.lastPathComponent)
                     if (node is ConversationNode) {
                         openConversation(project, node.meta)
                     }
@@ -128,17 +198,40 @@ class ConversationTreePanel(
         toolbarAndSearch.add(toolbar.component, BorderLayout.EAST)
 
         // Main layout: search+toolbar at top, tree below
+        treeContainer.add(treeScrollPane)
+        treeContainer.setLayer(treeScrollPane, JLayeredPane.DEFAULT_LAYER)
         add(toolbarAndSearch, BorderLayout.NORTH)
-        add(ScrollPaneFactory.createScrollPane(tree), BorderLayout.CENTER)
+        add(treeContainer, BorderLayout.CENTER)
     }
 
     /**
      * Triggers initial data load: initializes HistoryService, applies filters, rebuilds tree.
      * Must be called from any thread — uses project CoroutineScope for background execution.
      */
+    internal fun startLoading() {
+        tree.emptyText.clear()
+        treeContainer.add(loadingOverlay)
+        treeContainer.setLayer(loadingOverlay, JLayeredPane.PALETTE_LAYER)
+        treeContainer.add(spinnerComponent)
+        treeContainer.setLayer(spinnerComponent, JLayeredPane.POPUP_LAYER)
+        treeContainer.revalidate()
+        treeContainer.repaint()
+    }
+
+    private fun stopLoading() {
+        treeContainer.remove(loadingOverlay)
+        treeContainer.remove(spinnerComponent)
+        treeContainer.revalidate()
+        treeContainer.repaint()
+        tree.emptyText.text = "No conversations found"
+        tree.emptyText.appendSecondaryText(
+            "Start a Claude Code conversation to see it here",
+            SimpleTextAttributes.GRAYED_ATTRIBUTES,
+            null
+        )
+    }
+
     fun loadData() {
-        treeStructure.showLoading()
-        structureModel.invalidateAsync()
         cs.launch {
             val service = HistoryService.getInstance(project)
             service.ensureInitialized()
@@ -148,6 +241,7 @@ class ConversationTreePanel(
             withContext(Dispatchers.Main) {
                 treeStructure.rebuild(metas, settings.sortOption)
                 structureModel.invalidateAsync()
+                stopLoading()
             }
         }
     }
@@ -219,7 +313,16 @@ class ConversationTreePanel(
                     copySessionIdAction(node.meta.sessionId)
                 )
                 is PathSegmentNode -> arrayOf(
-                    stubAction("Browse Folder", AllIcons.Nodes.Folder, "Coming in Phase 6")
+                    object : AnAction("Browse Folder", "Browse folder conversations", AllIcons.Nodes.Folder) {
+                        override fun getActionUpdateThread() = ActionUpdateThread.BGT
+                        override fun actionPerformed(e: AnActionEvent) {
+                            val proj = e.project ?: return
+                            val virtualFile = FolderListEditorProvider.getOrCreateVirtualFile(node.fullPath)
+                            ApplicationManager.getApplication().invokeLater {
+                                FileEditorManager.getInstance(proj).openFile(virtualFile, true)
+                            }
+                        }
+                    }
                 )
                 else -> emptyArray()
             }
