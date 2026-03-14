@@ -31,6 +31,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.awt.BorderLayout
 import java.awt.event.MouseAdapter
 import java.awt.event.MouseEvent
@@ -136,14 +137,18 @@ class ConversationTreePanel(
      * Must be called from any thread — uses project CoroutineScope for background execution.
      */
     fun loadData() {
+        treeStructure.showLoading()
+        structureModel.invalidateAsync()
         cs.launch {
             val service = HistoryService.getInstance(project)
             service.ensureInitialized()
             val settings = HistorySettings.getInstance()
             cachedMeta = service.getAllMeta()
             val metas = service.getFilteredMeta(FilterOptions(dateRange = settings.dateRange, sortBy = settings.sortOption))
-            treeStructure.rebuild(metas, settings.sortOption)
-            structureModel.invalidateAsync()
+            withContext(Dispatchers.Main) {
+                treeStructure.rebuild(metas, settings.sortOption)
+                structureModel.invalidateAsync()
+            }
         }
     }
 
