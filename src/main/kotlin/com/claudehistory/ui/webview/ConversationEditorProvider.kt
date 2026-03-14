@@ -14,7 +14,7 @@ class ConversationEditorProvider : FileEditorProvider, DumbAware {
 
     companion object {
         // Cache LightVirtualFile instances by conversation ID to prevent duplicate tabs (Pitfall 6)
-        private val virtualFileCache = ConcurrentHashMap<String, LightVirtualFile>()
+        internal val virtualFileCache = ConcurrentHashMap<String, LightVirtualFile>()
 
         fun getOrCreateVirtualFile(meta: ConversationMeta): LightVirtualFile {
             return virtualFileCache.getOrPut(meta.sessionId) {

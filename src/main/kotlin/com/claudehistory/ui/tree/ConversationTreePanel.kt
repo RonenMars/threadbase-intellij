@@ -8,11 +8,14 @@ import com.claudehistory.ui.tree.nodes.ConversationNode
 import com.claudehistory.ui.tree.nodes.PathSegmentNode
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.Disposable
+import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.DefaultActionGroup
+import com.claudehistory.ui.webview.ConversationEditorProvider
 import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
 import com.intellij.ui.ScrollPaneFactory
@@ -25,6 +28,8 @@ import com.intellij.ui.tree.StructureTreeModel
 import com.intellij.ui.treeStructure.Tree
 import com.intellij.util.ui.tree.TreeUtil
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.awt.BorderLayout
 import java.awt.event.MouseAdapter
@@ -46,6 +51,8 @@ class ConversationTreePanel(
     private val disposable: Disposable
 ) : JPanel(BorderLayout()) {
 
+    private val supervisorJob = SupervisorJob()
+    internal val cs = CoroutineScope(supervisorJob + Dispatchers.Default)
     private val treeStructure = ConversationTreeStructure(project)
     private val structureModel = StructureTreeModel(treeStructure, disposable)
     private val asyncModel = AsyncTreeModel(structureModel, false, disposable)
@@ -55,6 +62,8 @@ class ConversationTreePanel(
     private var cachedMeta: List<ConversationMeta> = emptyList()
 
     init {
+        Disposer.register(disposable) { supervisorJob.cancel() }
+
         // Tree appearance
         tree.isRootVisible = false
         tree.emptyText.text = "No conversations found"
@@ -82,7 +91,7 @@ class ConversationTreePanel(
                     val last = path?.lastPathComponent ?: return
                     val node = TreeUtil.getUserObject(last)
                     if (node is ConversationNode) {
-                        openConversationStub(project, node.meta)
+                        openConversation(project, node.meta)
                     }
                 }
             }
@@ -127,7 +136,6 @@ class ConversationTreePanel(
      * Must be called from any thread — uses project CoroutineScope for background execution.
      */
     fun loadData() {
-        val cs = project.getService(CoroutineScope::class.java)
         cs.launch {
             val service = HistoryService.getInstance(project)
             service.ensureInitialized()
@@ -174,18 +182,10 @@ class ConversationTreePanel(
     /** Returns the underlying Tree component for use as toolbar target component. */
     fun treeComponent(): Tree = tree
 
-    /** Shows a stub info dialog with conversation metadata (real viewer comes in Phase 5). */
-    private fun openConversationStub(project: Project, meta: ConversationMeta) {
-        val message = buildString {
-            appendLine("Session ID: ${meta.sessionId}")
-            appendLine("Project: ${meta.projectPath}")
-            appendLine("Messages: ${meta.messageCount}")
-            appendLine()
-            appendLine("Preview:")
-            append(meta.preview.take(200))
-        }
+    private fun openConversation(project: Project, meta: ConversationMeta) {
+        val virtualFile = ConversationEditorProvider.getOrCreateVirtualFile(meta)
         ApplicationManager.getApplication().invokeLater {
-            Messages.showInfoMessage(project, message, "Conversation — ${meta.preview.take(40)}")
+            FileEditorManager.getInstance(project).openFile(virtualFile, true)
         }
     }
 
