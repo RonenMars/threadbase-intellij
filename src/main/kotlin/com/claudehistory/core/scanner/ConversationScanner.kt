@@ -32,6 +32,8 @@ class ConversationScanner {
 
     private val metaCache: MutableMap<String, ConversationMeta> = lruMap(100)
     private val conversationCache: MutableMap<String, Conversation> = lruMap(5)
+    // Full index by sessionId — not LRU-limited, holds all scanned metas
+    private val sessionIdIndex: MutableMap<String, ConversationMeta> = mutableMapOf()
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -77,6 +79,7 @@ class ConversationScanner {
     ): List<ConversationMeta> = withContext(Dispatchers.IO) {
         metaCache.clear()
         conversationCache.clear()
+        sessionIdIndex.clear()
 
         val results = mutableListOf<ConversationMeta>()
         var scanned = 0
@@ -104,7 +107,7 @@ class ConversationScanner {
                         if (meta != null) {
                             results.add(meta)
                             metaCache[meta.id] = meta
-                            metaCache[meta.sessionId] = meta
+                            sessionIdIndex[meta.sessionId] = meta
                         }
                     } catch (_: Exception) {
                         // Skip files that fail to parse entirely
@@ -303,7 +306,7 @@ class ConversationScanner {
     suspend fun loadConversation(id: String): Conversation? {
         conversationCache[id]?.let { return it }
 
-        val meta = metaCache[id] ?: return null
+        val meta = metaCache[id] ?: sessionIdIndex[id] ?: return null
 
         val conversation = parseConversation(
             filePath = Path.of(meta.filePath),
