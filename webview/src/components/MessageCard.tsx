@@ -2,30 +2,19 @@ import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { ConversationMessage, ContentBlock } from '../types';
-import { ToolCallCard } from './ToolCallCard';
+import { ConversationMessage } from '../types';
 
 interface Props {
     message: ConversationMessage;
 }
 
 export function MessageCard({ message }: Props) {
-    const roleLabel = message.role === 'human' ? 'You' : 'Claude';
+    const roleLabel = message.type === 'user' ? 'You' : 'Claude';
 
     return (
-        <div className="message-card" data-role={message.role}>
+        <div className="message-card" data-role={message.type}>
             <div className="message-role-label">{roleLabel}</div>
-            {message.content.map((block, i) => (
-                <ContentBlockView key={i} block={block} />
-            ))}
-        </div>
-    );
-}
-
-function ContentBlockView({ block }: { block: ContentBlock }) {
-    switch (block.type) {
-        case 'text':
-            return (
+            {message.content ? (
                 <ReactMarkdown
                     components={{
                         code({ node, className, children, ...props }: any) {
@@ -44,13 +33,9 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
                         }
                     }}
                 >
-                    {block.text}
+                    {message.content}
                 </ReactMarkdown>
-            );
-        case 'tool_use':
-        case 'tool_result':
-            return <ToolCallCard block={block} />;
-        default:
-            return null;
-    }
+            ) : null}
+        </div>
+    );
 }

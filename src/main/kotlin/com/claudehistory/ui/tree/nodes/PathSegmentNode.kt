@@ -24,12 +24,9 @@ class PathSegmentNode(
     fun getChildNodes(): List<SimpleNode> = children
 
     override fun buildChildren(): Array<SimpleNode> {
-        val sorted = children.sortedWith(Comparator { a, b ->
-            val keyA = (a as? ClaudeTreeNode)?.sortKey ?: ""
-            val keyB = (b as? ClaudeTreeNode)?.sortKey ?: ""
-            keyA.compareTo(keyB)
-        })
-        return sorted.toTypedArray()
+        val folders = children.filterIsInstance<PathSegmentNode>().sortedBy { it.pathSegment.lowercase() }
+        val files = children.filterIsInstance<ConversationNode>().sortedBy { it.meta.preview.lowercase() }
+        return (folders + files).toTypedArray()
     }
 
     override fun update(presentation: PresentationData) {

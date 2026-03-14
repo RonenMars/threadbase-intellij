@@ -34,21 +34,3 @@ export interface Conversation {
     messageCount: number;
     account: string;
 }
-
-// Added for Phase 6 folder list panel
-export interface ConversationMeta {
-    id: string;
-    sessionId: string;
-    projectPath: string;
-    projectName: string;
-    preview: string;
-    timestamp: string;
-    messageCount: number;
-    account: string;
-    model: string | null;
-}
-
-export interface FolderListEntry {
-    meta: ConversationMeta;
-    isActive: boolean;
-}

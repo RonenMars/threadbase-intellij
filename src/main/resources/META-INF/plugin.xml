@@ -38,9 +38,7 @@
         <fileEditorProvider
             implementation="com.claudehistory.ui.webview.ConversationEditorProvider"/>
 
-        <!-- File Editor: JCEF folder list panel (Phase 6) -->
-        <fileEditorProvider
-            implementation="com.claudehistory.ui.webview.FolderListEditorProvider"/>
+
     </extensions>
 
     <actions>

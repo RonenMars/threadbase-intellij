@@ -31,11 +31,6 @@ class ConversationTreeStructure(private val project: Project) : SimpleTreeStruct
      * @param conversations The flat list of all conversations to display.
      * @param sortOption    How to order conversations within each folder.
      */
-    fun showLoading() {
-        rootNode.setTopLevelChildren(listOf(LoadingNode()))
-        rootNode.cleanUpCache()
-    }
-
     fun rebuild(conversations: List<ConversationMeta>, sortOption: SortOption = SortOption.RECENT) {
         val grouped = conversations.groupBy { it.projectPath }
         val sortedGrouped = grouped.mapValues { (_, list) ->
@@ -95,13 +90,21 @@ class ConversationTreeStructure(private val project: Project) : SimpleTreeStruct
             }
         }
 
-        // Assign children to each PathSegmentNode
+        // Assign children to each PathSegmentNode: directories first (alphabetical), then files (alphabetical)
         for ((path, node) in nodeMap) {
             val children = childrenMap[path] ?: emptyList()
-            node.setChildren(children)
+            val sorted = children.sortedWith(compareBy(
+                { if (it is PathSegmentNode) 0 else 1 },
+                { when (it) {
+                    is PathSegmentNode -> it.pathSegment.lowercase()
+                    is ConversationNode -> it.meta.preview.lowercase()
+                    else -> ""
+                }}
+            ))
+            node.setChildren(sorted)
         }
 
-        return topLevel
+        return topLevel.sortedBy { it.pathSegment.lowercase() }
     }
 
     /**
@@ -141,13 +144,6 @@ class ConversationTreeStructure(private val project: Project) : SimpleTreeStruct
      * Internal root node with no meaningful presentation.
      * Holds top-level path segment nodes as children.
      */
-    private inner class LoadingNode : CachingSimpleNode(null as SimpleNode?) {
-        override fun buildChildren(): Array<SimpleNode> = emptyArray()
-        override fun update(presentation: PresentationData) {
-            presentation.setPresentableText("Loading…")
-        }
-    }
-
     private inner class RootNode : CachingSimpleNode(null as SimpleNode?) {
         private var topLevelChildren: List<SimpleNode> = emptyList()
 

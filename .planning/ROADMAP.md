@@ -2,7 +2,7 @@
 
 ## Overview
 
-This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11 phases (0–10). The first four phases establish a strictly sequential foundation: Gradle scaffolding → pure-Kotlin core → Lucene indexer → IntelliJ service layer. Phase 4 delivers the first visible UI (Swing tree), Phase 5 completes the core read path (JCEF conversation viewer). Phases 6–8 are partially parallelizable after Phase 5; Phase 6 (folder list panel) is deferred to v1.1. Phases 9–10 run concurrent with late phases to avoid a testing crunch at the end.
+This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11 phases (0–10, plus Phase 11). The first four phases establish a strictly sequential foundation: Gradle scaffolding → pure-Kotlin core → Lucene indexer → IntelliJ service layer. Phase 4 delivers the first visible UI (Swing tree), Phase 5 completes the core read path (JCEF conversation viewer), Phase 6 polishes tree UX. Phases 7–8 are partially parallelizable after Phase 5/6. Phase 11 (folder dashboard) is a future enrichment phase. Phases 9–10 run concurrent with late phases to avoid a testing crunch at the end.
 
 ## Phases
 
@@ -11,8 +11,8 @@ This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11
 - [x] **Phase 2: Search Engine** - Lucene 9.x in-memory indexer with classloader-safe initialization (completed 2026-03-13)
 - [x] **Phase 3: Service Layer** - HistoryService, persistent settings, startup activity wired into IntelliJ DI (completed 2026-03-13)
 - [x] **Phase 4: Tree UI** - Native Swing sidebar tree: grouped, sortable, filterable, speed-searchable (completed 2026-03-13)
-- [ ] **Phase 5: Conversation Viewer** - JCEF + React webview with JS↔Kotlin bridge and JCEF fallback
-- [ ] **Phase 6: Folder List Panel (v1.1)** - Second JCEF panel for folder-scoped conversation browsing
+- [x] **Phase 5: Conversation Viewer** - JCEF + React webview with JS↔Kotlin bridge and JCEF fallback (completed 2026-03-14)
+- [x] **Phase 6: Tree UX Polish** - Sort, loading progress, context menu fix, auto-expand; folder panel deferred to Phase 11 (completed 2026-03-14)
 - [ ] **Phase 7: Terminal Integration** - "Resume in Terminal" via TerminalWidget interface
 - [ ] **Phase 8: Actions, Menus, Export** - All AnActions, context menu, Ctrl+Shift+H, export dialog
 - [ ] **Phase 9: Testing** - Core unit tests ≥90% Kover coverage; service integration tests
@@ -147,25 +147,24 @@ Plans:
 - [ ] 05-02-PLAN.md — React webview: bridge.ts, types.ts, ConversationView, MessageCard (markdown+syntax), ToolCallCard (collapsed results), CSS theme variables (VIEW-02, VIEW-03, VIEW-04, VIEW-05, VIEW-06, VIEW-11)
 - [ ] 05-03-PLAN.md — Tree integration wiring + ConversationEditorProviderTest + human smoke test checkpoint (VIEW-01, VIEW-02, VIEW-03, VIEW-04, VIEW-05)
 
-### Phase 6: Folder List Panel (v1.1)
-**Goal**: A second JCEF panel for folder-scoped conversation browsing — "Browse Folder" opens a panel scoped to that folder's conversations, with sort/date filtering and isActive session highlighting stub
+### Phase 6: Tree UX Polish
+**Goal**: Improve the tree display and interaction quality; evaluate and defer folder panel to Phase 11
 **Depends on**: Phase 5
 **Requirements**: FLDR-01, FLDR-02, FLDR-03
-**Status**: In Planning
-**Success Criteria** (what must be TRUE):
-  1. Right-clicking a folder node and selecting "Browse Folder" opens a second JCEF panel scoped to that folder's conversations
-  2. The folder list panel supports the same sort and date range filtering as the main tree
-  3. JCEF browser for the folder list panel is disposed on panel close (no leak)
-**Key risks**:
-  - Same JCEF disposal pitfalls as Phase 5 (Pitfalls 1 and 2)
-  - Reuses `BaseWebViewPanel` infrastructure from Phase 5; must not regress Phase 5 disposal behavior
-  - `ConversationMeta.projectPath` has leading slash (`/Users/ronen/project`); `PathSegmentNode.fullPath` does not (`Users/ronen/project`) — filter predicate must normalize with `trimStart('/')`
+**Status**: Complete
+**Completed**: 2026-03-14
+**Success Criteria** (all met):
+  1. Tree shows directories before files (alphabetical) within each node
+  2. First level auto-expands on load and refresh
+  3. Loading progress counter shown during startup and refresh
+  4. No popup on folder node right-click
+  5. Folder list panel removed as redundant; Phase 11 created for richer dashboard
 **Plans**: 4 plans
 Plans:
-- [ ] 06-00-PLAN.md — Wave 0 test stubs: FolderListWebViewPanelTest (filter predicate, isActive stub) + FolderListEditorProviderTest (virtual file keying) (FLDR-01, FLDR-02, FLDR-03)
-- [ ] 06-01-PLAN.md — Kotlin backend: FolderListFileType + FolderListWebViewPanel + FolderListFileEditor + FolderListEditorProvider + plugin.xml registration (FLDR-01, FLDR-02, FLDR-03)
-- [ ] 06-02-PLAN.md — React frontend: ConversationMeta/FolderListEntry types + App.tsx view routing + FolderListView component + buildWebview (FLDR-01, FLDR-02, FLDR-03)
-- [ ] 06-03-PLAN.md — Wiring: Browse Folder context menu action in ConversationTreePanel + human smoke test checkpoint (FLDR-01, FLDR-02, FLDR-03)
+- [x] 06-00-PLAN.md — Wave 0 test stubs for folder panel (subsequently deleted with feature removal)
+- [x] 06-01-PLAN.md — Kotlin backend: FolderList* classes (subsequently deleted with feature removal)
+- [x] 06-02-PLAN.md — React frontend: FolderListView (subsequently deleted with feature removal)
+- [x] 06-03-PLAN.md — Tree UX fixes + folder panel evaluation + removal + Phase 11 context
 
 ### Phase 7: Terminal Integration
 **Goal**: "Resume in Terminal" creates a new terminal tab, sends `claude --resume <session-id>` in the correct working directory, with optional `--account` flag — using only the `TerminalWidget` interface
@@ -236,8 +235,8 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 2. Search Engine | 2/2 | Complete   | 2026-03-13 |
 | 3. Service Layer | 2/2 | Complete   | 2026-03-13 |
 | 4. Tree UI | 2/2 | Complete   | 2026-03-13 |
-| 5. Conversation Viewer | 3/4 | In Progress|  |
-| 6. Folder List Panel (v1.1) | 3/4 | In Progress|  |
+| 5. Conversation Viewer | 4/4 | Complete   | 2026-03-14 |
+| 6. Tree UX Polish | 4/4 | Complete   | 2026-03-14 |
 | 7. Terminal Integration | 0/? | Not started | - |
 | 8. Actions, Menus, Export | 0/? | Not started | - |
 | 9. Testing | 0/? | Not started | - |

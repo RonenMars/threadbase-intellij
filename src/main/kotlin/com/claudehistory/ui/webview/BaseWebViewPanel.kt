@@ -34,7 +34,7 @@ abstract class BaseWebViewPanel : Disposable {
     protected val browser: JBCefBrowser = JBCefBrowser()
     protected val toPluginQuery: JBCefJSQuery
 
-    val component: JComponent get() = browser.component
+    open val component: JComponent get() = browser.component
 
     init {
         // Create JSQuery wrapped in try/catch for IJPL-186252: NPE in out-of-process JCEF
@@ -146,7 +146,10 @@ abstract class BaseWebViewPanel : Disposable {
      * Calls window.pluginBridge.postMessage(type, data) in the browser.
      */
     fun sendToWebview(type: String, data: String) {
-        val escapedData = data.replace("\\", "\\\\").replace("`", "\\`")
+        val escapedData = data
+            .replace("\\", "\\\\")
+            .replace("`", "\\`")
+            .replace("\${", "\\\${")   // prevent JS template-literal interpolation
         val js = "window.pluginBridge && window.pluginBridge.postMessage('$type', `$escapedData`);"
         browser.cefBrowser.executeJavaScript(js, browser.cefBrowser.url, 0)
     }

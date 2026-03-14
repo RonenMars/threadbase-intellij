@@ -50,10 +50,10 @@ class RefreshAction(
     override fun getActionUpdateThread() = ActionUpdateThread.BGT
 
     override fun actionPerformed(e: AnActionEvent) {
-        val cs = project.getService(CoroutineScope::class.java)
-        cs.launch {
+        panel.startLoading()
+        panel.cs.launch {
             val service = HistoryService.getInstance(project)
-            service.refresh()
+            service.refresh { count -> panel.updateLoadingProgress(count) }
             panel.loadData()
         }
     }

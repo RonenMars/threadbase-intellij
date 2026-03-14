@@ -21,6 +21,7 @@ class ClaudeHistoryToolWindowFactory : ToolWindowFactory, DumbAware {
         toolWindow.contentManager.addContent(content)
 
         // Kick off background data load after the content is wired into the tool window
+        panel.startLoading()
         panel.loadData()
     }
 }

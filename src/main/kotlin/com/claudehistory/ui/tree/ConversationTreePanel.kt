@@ -14,7 +14,6 @@ import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.DefaultActionGroup
 import com.claudehistory.ui.webview.ConversationEditorProvider
-import com.claudehistory.ui.webview.FolderListEditorProvider
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.project.Project
@@ -86,6 +85,7 @@ class ConversationTreePanel(
             }
         }
     }
+    private val loadingLabel = JLabel("Loading...", SwingConstants.CENTER).also { it.alignmentX = 0.5f }
     private val spinnerComponent: JPanel = run {
         val scale = 1.5
         val baseIcon = AnimatedIcon.Default()
@@ -106,13 +106,12 @@ class ConversationTreePanel(
             override fun getMinimumSize() = preferredSize
             override fun getMaximumSize() = preferredSize
         }.also { it.alignmentX = 0.5f }
-        val label = JLabel("Loading...", SwingConstants.CENTER).also { it.alignmentX = 0.5f }
         JPanel().apply {
             isOpaque = false
             layout = BoxLayout(this, BoxLayout.Y_AXIS)
             add(iconComp)
             add(Box.createVerticalStrut(8))
-            add(label)
+            add(loadingLabel)
         }
     }
     private val treeContainer = object : JLayeredPane() {
@@ -168,9 +167,18 @@ class ConversationTreePanel(
             }
         })
 
-        // Context menu stubs (TREE-08)
+        // Context menu (TREE-08) — only show popup for ConversationNode; suppress entirely for folder nodes
         val actionGroup = ConversationTreeActionGroup(tree)
-        PopupHandler.installPopupMenu(tree, actionGroup, "ClaudeHistoryTreePopup")
+        tree.addMouseListener(object : PopupHandler() {
+            override fun invokePopup(comp: java.awt.Component, x: Int, y: Int) {
+                val path = tree.getPathForLocation(x, y) ?: return
+                val node = TreeUtil.getUserObject(path.lastPathComponent)
+                if (node !is ConversationNode) return
+                com.intellij.openapi.actionSystem.ActionManager.getInstance()
+                    .createActionPopupMenu("ClaudeHistoryTreePopup", actionGroup)
+                    .component.show(comp, x, y)
+            }
+        })
 
         // Search field with 300ms debounce (TREE-09)
         val searchField = SearchTextField(true)
@@ -208,7 +216,14 @@ class ConversationTreePanel(
      * Triggers initial data load: initializes HistoryService, applies filters, rebuilds tree.
      * Must be called from any thread — uses project CoroutineScope for background execution.
      */
+    internal fun updateLoadingProgress(count: Int) {
+        javax.swing.SwingUtilities.invokeLater {
+            loadingLabel.text = "Loading... ($count scanned)"
+        }
+    }
+
     internal fun startLoading() {
+        loadingLabel.text = "Loading..."
         tree.emptyText.clear()
         treeContainer.add(loadingOverlay)
         treeContainer.setLayer(loadingOverlay, JLayeredPane.PALETTE_LAYER)
@@ -234,13 +249,17 @@ class ConversationTreePanel(
     fun loadData() {
         cs.launch {
             val service = HistoryService.getInstance(project)
-            service.ensureInitialized()
+            service.ensureInitialized { count -> updateLoadingProgress(count) }
             val settings = HistorySettings.getInstance()
             cachedMeta = service.getAllMeta()
             val metas = service.getFilteredMeta(FilterOptions(dateRange = settings.dateRange, sortBy = settings.sortOption))
             withContext(Dispatchers.Main) {
                 treeStructure.rebuild(metas, settings.sortOption)
-                structureModel.invalidateAsync()
+                structureModel.invalidateAsync().thenRun {
+                    ApplicationManager.getApplication().invokeLater {
+                        TreeUtil.promiseExpand(tree, 2)
+                    }
+                }
                 stopLoading()
             }
         }
@@ -256,7 +275,11 @@ class ConversationTreePanel(
         cachedMeta = service.getAllMeta()
         val metas = service.getFilteredMeta(FilterOptions(dateRange = settings.dateRange, sortBy = settings.sortOption))
         treeStructure.rebuild(metas, settings.sortOption)
-        structureModel.invalidateAsync()
+        structureModel.invalidateAsync().thenRun {
+            ApplicationManager.getApplication().invokeLater {
+                TreeUtil.promiseExpand(tree, 2)
+            }
+        }
     }
 
     /**
@@ -312,18 +335,7 @@ class ConversationTreePanel(
                     stubAction("Export", AllIcons.ToolbarDecorator.Export, "Coming in Phase 8"),
                     copySessionIdAction(node.meta.sessionId)
                 )
-                is PathSegmentNode -> arrayOf(
-                    object : AnAction("Browse Folder", "Browse folder conversations", AllIcons.Nodes.Folder) {
-                        override fun getActionUpdateThread() = ActionUpdateThread.BGT
-                        override fun actionPerformed(e: AnActionEvent) {
-                            val proj = e.project ?: return
-                            val virtualFile = FolderListEditorProvider.getOrCreateVirtualFile(node.fullPath)
-                            ApplicationManager.getApplication().invokeLater {
-                                FileEditorManager.getInstance(proj).openFile(virtualFile, true)
-                            }
-                        }
-                    }
-                )
+                is PathSegmentNode -> emptyArray()
                 else -> emptyArray()
             }
         }

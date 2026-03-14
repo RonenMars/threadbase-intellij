@@ -6,6 +6,7 @@ import com.claudehistory.services.HistoryService
 import com.claudehistory.terminal.TerminalManager
 import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.application.ApplicationManager
+import com.intellij.ui.components.JBLoadingPanel
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.fileChooser.FileChooserFactory
 import com.intellij.openapi.fileChooser.FileSaverDescriptor
@@ -22,7 +23,9 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import java.awt.BorderLayout
 import java.awt.datatransfer.StringSelection
+import javax.swing.JComponent
 import java.io.File
 
 /**
@@ -36,9 +39,14 @@ class ConversationWebViewPanel(
 
     private val json = Json { ignoreUnknownKeys = true }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val loadingPanel = JBLoadingPanel(BorderLayout(), this)
+
+    override val component: JComponent get() = loadingPanel
 
     init {
         Disposer.register(this) { scope.cancel() }
+        loadingPanel.add(browser.component, BorderLayout.CENTER)
+        loadingPanel.startLoading()
         val theme = if (JBColor.isBright()) "light" else "dark"
         browser.loadURL("http://localhost/index.html?theme=$theme")
     }
@@ -96,6 +104,7 @@ class ConversationWebViewPanel(
                 thisLogger().info("ConversationWebViewPanel: conversation loaded, sending to webview")
                 val conversationJson = json.encodeToString(conversation)
                 ApplicationManager.getApplication().invokeLater {
+                    loadingPanel.stopLoading()
                     sendToWebview("loadConversation", conversationJson)
                 }
             } catch (e: Exception) {

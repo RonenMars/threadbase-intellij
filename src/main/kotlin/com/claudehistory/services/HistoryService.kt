@@ -29,14 +29,14 @@ class HistoryService(private val project: Project, private val cs: CoroutineScop
         }
     }
 
-    suspend fun ensureInitialized() {
+    suspend fun ensureInitialized(onProgress: (Int) -> Unit = {}) {
         initMutex.withLock {
             if (initialized) return
             val storageDir = getStorageDir()
             val profilesConfig = ProfileManager.loadProfiles(storageDir)
             val configDirs = ProfileManager.getConfigDirs(profilesConfig)
             indexer.initialize()
-            val results = scanner.scanAllMeta(configDirs)
+            val results = scanner.scanAllMeta(configDirs, onProgress = { scanned, _ -> onProgress(scanned) })
             indexer.addDocuments(results)
             allMeta = results
             initialized = true
@@ -49,7 +49,7 @@ class HistoryService(private val project: Project, private val cs: CoroutineScop
 
     fun search(query: String): List<SearchResult> = indexer.search(query)
 
-    suspend fun refresh() {
+    suspend fun refresh(onProgress: (Int) -> Unit = {}) {
         initMutex.withLock {
             initialized = false
             indexer.clear()
@@ -57,7 +57,7 @@ class HistoryService(private val project: Project, private val cs: CoroutineScop
             val profilesConfig = ProfileManager.loadProfiles(storageDir)
             val configDirs = ProfileManager.getConfigDirs(profilesConfig)
             indexer.initialize()
-            val results = scanner.scanAllMeta(configDirs)
+            val results = scanner.scanAllMeta(configDirs, onProgress = { scanned, _ -> onProgress(scanned) })
             indexer.addDocuments(results)
             allMeta = results
             initialized = true
