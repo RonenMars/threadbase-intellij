@@ -241,7 +241,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 4. Tree UI | 2/2 | Complete   | 2026-03-13 |
 | 5. Conversation Viewer | 4/4 | Complete   | 2026-03-14 |
 | 6. Tree UX Polish | 4/4 | Complete   | 2026-03-14 |
-| 7. Terminal Integration | 0/3 | Not started | - |
+| 7. Terminal Integration | 2/3 | In Progress|  |
 | 8. Actions, Menus, Export | 0/? | Not started | - |
 | 9. Testing | 0/? | Not started | - |
 | 10. Build, Signing, Release | 0/? | Not started | - |

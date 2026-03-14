@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 07-terminal/07-00-PLAN.md
-last_updated: "2026-03-14T16:15:44.761Z"
+stopped_at: Completed 07-terminal/07-01-PLAN.md
+last_updated: "2026-03-14T16:36:06.964Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
   completed_phases: 7
   total_plans: 22
-  completed_plans: 20
+  completed_plans: 21
   percent: 89
 ---
 
@@ -68,6 +68,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 06-folder-panel P02 | 4 | 2 tasks | 4 files |
 | Phase 06-folder-panel P01 | 4 | 2 tasks | 8 files |
 | Phase 07-terminal P00 | 1 | 1 tasks | 1 files |
+| Phase 07-terminal P01 | 11 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -130,6 +131,9 @@ Recent decisions affecting current work:
 - [Phase 06-folder-panel]: FolderListEntry wrapper @Serializable data class adds isActive: Boolean to JSON payload without modifying ConversationMeta
 - [Phase 06-folder-panel]: LightVirtualFile content stores folderPath string — read back in createEditor() via (file as? LightVirtualFile)?.content
 - [Phase 07-terminal]: Wave 0 uses local buildCmd helper (not TerminalManager directly) so TERM-02/04 tests compile and pass before Wave 1 adds buildResumeCommand
+- [Phase 07-terminal]: Dispatchers.EDT requires import com.intellij.openapi.application.EDT — confirmed available in IntelliJ 2025.3
+- [Phase 07-terminal]: buildResumeCommand is internal (not private) so tests can call it directly from same module
+- [Phase 07-terminal]: activeSessions ConcurrentHashMap updated after sendCommandToExecute to reflect actual successful command delivery
 
 ### Pending Todos
 
@@ -143,6 +147,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T16:15:44.758Z
-Stopped at: Completed 07-terminal/07-00-PLAN.md
+Last session: 2026-03-14T16:36:06.961Z
+Stopped at: Completed 07-terminal/07-01-PLAN.md
 Resume file: None
