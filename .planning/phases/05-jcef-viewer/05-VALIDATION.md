@@ -41,15 +41,20 @@ created: 2026-03-14
 | 5-01 | 01 | 0 | VIEW-01 | integration (BasePlatformTestCase) | `./gradlew test --tests "*.ConversationEditorProviderTest"` | ❌ Wave 0 | ⬜ pending |
 | 5-02 | 01 | 0 | VIEW-06 | unit (Vitest) | `cd webview && npm test` | ❌ Wave 0 | ⬜ pending |
 | 5-03 | 01 | 0 | VIEW-07 | unit (mock) | `./gradlew test --tests "*.ConversationWebViewPanelTest"` | ❌ Wave 0 | ⬜ pending |
-| 5-04 | 01 | 0 | VIEW-09 | unit (mock BrowserUtil) | `./gradlew test --tests "*.WebViewPanelTest"` | ❌ Wave 0 | ⬜ pending |
-| 5-05 | 01 | 0 | VIEW-10 | unit | `./gradlew test --tests "*.BridgeHandlerTest"` | ❌ Wave 0 | ⬜ pending |
-| 5-06 | 01 | 0 | VIEW-11 | unit | `./gradlew test --tests "*.ThemeInjectionTest"` | ❌ Wave 0 | ⬜ pending |
+| 5-04 | 01 | 0 | VIEW-09 | unit (mock BrowserUtil) | `./gradlew test --tests "*.ConversationWebViewPanelTest"` | ❌ Wave 0 | ⬜ pending |
+| 5-05 | 01 | 0 | VIEW-10 | unit | `./gradlew test --tests "*.ConversationWebViewPanelTest"` | ❌ Wave 0 | ⬜ pending |
+| 5-06 | 01 | 0 | VIEW-11 | unit | `./gradlew test --tests "*.ConversationWebViewPanelTest"` | ❌ Wave 0 | ⬜ pending |
 | 5-07 | 01 | 0 | VIEW-12 | unit | `./gradlew test --tests "*.DisposalTest"` | ❌ Wave 0 | ⬜ pending |
 | 5-08 | 01 | 0 | VIEW-13 | unit (mock JBCefApp) | `./gradlew test --tests "*.FallbackPanelTest"` | ❌ Wave 0 | ⬜ pending |
 | 5-09 | 01 | 1 | VIEW-02,03,04,05 | manual | `./gradlew runIde` | N/A — manual | ⬜ pending |
 | 5-10 | 01 | 1 | VIEW-08 | manual | `./gradlew runIde` | N/A — manual | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
+
+> **Note:** VIEW-10 (continueChat handler) and VIEW-11 (theme injection) tests live in
+> `ConversationWebViewPanelTest.kt` — not in separate BridgeHandlerTest or ThemeInjectionTest
+> files. All four handler stubs (VIEW-07, VIEW-09, VIEW-10, VIEW-11) are consolidated in that
+> one file.
 
 > **Note:** JCEF tests requiring `JBCefBrowser` construction MUST use `BasePlatformTestCase` (not pure JUnit 5) because the JCEF subsystem requires the IntelliJ platform to be initialized. Mock JCEF availability with system property `ide.browser.jcef.enabled=false` to test fallback path without platform.
 
