@@ -10,9 +10,10 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * Wave 0 test scaffold for Phase 7 terminal integration.
  *
- * Pure-logic tests (TERM-02, TERM-04, TERM-05) run green immediately using local helpers
+ * Pure-logic tests (TERM-02, TERM-05) run green immediately using local helpers
  * or standard JDK types. TERM-01 and TERM-03 stubs are @Disabled until Wave 1 implements
  * TerminalManager.buildResumeCommand (internal) and the terminal tab creation logic.
+ * TERM-04 (--account flag) was removed — not a valid claude CLI option.
  */
 class TerminalManagerTest {
 

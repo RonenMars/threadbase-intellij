@@ -80,7 +80,7 @@
 - [x] **TERM-01**: "Resume in Terminal" action creates new terminal tab with descriptive name
 - [x] **TERM-02**: Terminal sends correct `claude --resume <session-id>` command
 - [x] **TERM-03**: Terminal opens in correct project working directory
-- [x] **TERM-04**: Account flag included when available (`--account <account>`)
+- [x] **TERM-04**: ~~Account flag included when available (`--account <account>`)~~ — removed: `--account` is not a valid claude CLI option (confirmed via smoke test)
 - [x] **TERM-05**: Active sessions tracked across the plugin
 
 ### Actions & Keybindings
