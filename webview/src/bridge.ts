@@ -7,16 +7,20 @@
 
 export const bridge = {
     postMessage: (type: string, data?: unknown) => {
-        const b = (window as any).pluginBridge;
-        if (b) {
-            b.postMessage(type, data);
-        } else if ((window as any).acquireVsCodeApi) {
-            // VSCode environment — backward compatibility
-            const vscode = (window as any).acquireVsCodeApi();
-            vscode.postMessage({ type, ...(typeof data === 'object' ? data : { data }) });
-        } else {
-            console.log('[bridge] postMessage:', type, data);
-        }
+        const tryPost = () => {
+            const b = (window as any).pluginBridge;
+            if (b) {
+                b.postMessage(type, data);
+            } else if ((window as any).acquireVsCodeApi) {
+                // VSCode environment — backward compatibility
+                const vscode = (window as any).acquireVsCodeApi();
+                vscode.postMessage({ type, ...(typeof data === 'object' ? data : { data }) });
+            } else {
+                // Bridge not yet injected by Kotlin's onLoadEnd — retry in 50ms
+                setTimeout(tryPost, 50);
+            }
+        };
+        tryPost();
     },
     onMessage: (callback: (message: { type: string; [key: string]: unknown }) => void) => {
         // Register the callback as window.__pluginMessageCallback so Kotlin can call it

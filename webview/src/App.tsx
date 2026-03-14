@@ -9,9 +9,6 @@ export default function App() {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        // Signal to Kotlin that React app is ready; Kotlin will send loadConversation
-        bridge.postMessage('ready');
-
         bridge.onMessage((message) => {
             if (message.type === 'loadConversation') {
                 try {
@@ -24,6 +21,10 @@ export default function App() {
                 }
             }
         });
+
+        // Signal to Kotlin that React app is ready; Kotlin will send loadConversation
+        // Called after onMessage so the callback is registered before Kotlin can respond
+        bridge.postMessage('ready');
     }, []);
 
     if (error) {
