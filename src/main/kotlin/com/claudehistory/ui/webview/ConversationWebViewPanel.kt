@@ -33,7 +33,7 @@ class ConversationWebViewPanel(
 
     init {
         // Load the webview entry point
-        browser.loadURL("file:///index.html")
+        browser.loadURL("http://localhost/index.html")
     }
 
     /**
