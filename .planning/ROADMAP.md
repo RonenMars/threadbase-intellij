@@ -13,7 +13,7 @@ This roadmap ports a ~4,800 LOC VSCode extension to a JetBrains IDE plugin in 11
 - [x] **Phase 4: Tree UI** - Native Swing sidebar tree: grouped, sortable, filterable, speed-searchable (completed 2026-03-13)
 - [x] **Phase 5: Conversation Viewer** - JCEF + React webview with JS↔Kotlin bridge and JCEF fallback (completed 2026-03-14)
 - [x] **Phase 6: Tree UX Polish** - Sort, loading progress, context menu fix, auto-expand; folder panel deferred to Phase 11 (completed 2026-03-14)
-- [ ] **Phase 7: Terminal Integration** - "Resume in Terminal" via TerminalWidget interface
+- [x] **Phase 7: Terminal Integration** - "Resume in Terminal" via TerminalWidget interface (completed 2026-03-14)
 - [ ] **Phase 8: Actions, Menus, Export** - All AnActions, context menu, Ctrl+Shift+H, export dialog
 - [ ] **Phase 9: Testing** - Core unit tests ≥90% Kover coverage; service integration tests
 - [ ] **Phase 10: Build, Signing, Release** - Plugin signing, Marketplace publishing, verifyPlugin clean
@@ -241,7 +241,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 4. Tree UI | 2/2 | Complete   | 2026-03-13 |
 | 5. Conversation Viewer | 4/4 | Complete   | 2026-03-14 |
 | 6. Tree UX Polish | 4/4 | Complete   | 2026-03-14 |
-| 7. Terminal Integration | 2/3 | In Progress|  |
+| 7. Terminal Integration | 3/3 | Complete   | 2026-03-14 |
 | 8. Actions, Menus, Export | 0/? | Not started | - |
 | 9. Testing | 0/? | Not started | - |
 | 10. Build, Signing, Release | 0/? | Not started | - |

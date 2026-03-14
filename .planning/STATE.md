@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 07-terminal/07-01-PLAN.md
-last_updated: "2026-03-14T16:36:06.964Z"
+stopped_at: "Checkpoint 07-02 Task 3: awaiting human smoke test"
+last_updated: "2026-03-14T16:44:38.704Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
-  completed_phases: 7
+  completed_phases: 8
   total_plans: 22
-  completed_plans: 21
+  completed_plans: 22
   percent: 89
 ---
 
@@ -69,6 +69,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 06-folder-panel P01 | 4 | 2 tasks | 8 files |
 | Phase 07-terminal P00 | 1 | 1 tasks | 1 files |
 | Phase 07-terminal P01 | 11 | 2 tasks | 2 files |
+| Phase 07-terminal P02 | 4 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -134,6 +135,8 @@ Recent decisions affecting current work:
 - [Phase 07-terminal]: Dispatchers.EDT requires import com.intellij.openapi.application.EDT — confirmed available in IntelliJ 2025.3
 - [Phase 07-terminal]: buildResumeCommand is internal (not private) so tests can call it directly from same module
 - [Phase 07-terminal]: activeSessions ConcurrentHashMap updated after sendCommandToExecute to reflect actual successful command delivery
+- [Phase 07-terminal]: node.meta.account.takeIf { it.isNotBlank() } converts non-nullable String to String? for resumeSession account param
+- [Phase 07-terminal]: continueChat wraps TerminalManager call in scope.launch because getAllMeta() is suspend
 
 ### Pending Todos
 
@@ -147,6 +150,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T16:36:06.961Z
-Stopped at: Completed 07-terminal/07-01-PLAN.md
+Last session: 2026-03-14T16:44:38.702Z
+Stopped at: Checkpoint 07-02 Task 3: awaiting human smoke test
 Resume file: None
