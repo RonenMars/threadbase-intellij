@@ -75,12 +75,13 @@ abstract class BaseWebViewPanel : Disposable {
                 disableDefaultHandling: org.cef.misc.BoolRef?
             ): CefResourceRequestHandler? {
                 val url = request?.url ?: return null
+                val urlPath = url.substringBefore("?")
                 val (path, mimeType) = when {
-                    url.endsWith("/index.html") || url.endsWith("/") ->
+                    urlPath.endsWith("/index.html") || urlPath.endsWith("/") ->
                         Pair("/webview/index.html", "text/html")
-                    url.contains("/assets/main.js") ->
+                    urlPath.contains("/assets/main.js") ->
                         Pair("/webview/assets/main.js", "application/javascript")
-                    url.contains("/assets/main.css") ->
+                    urlPath.contains("/assets/main.css") ->
                         Pair("/webview/assets/main.css", "text/css")
                     else -> return null
                 }

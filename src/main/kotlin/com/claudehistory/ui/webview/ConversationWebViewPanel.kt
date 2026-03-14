@@ -11,6 +11,7 @@ import com.intellij.openapi.fileChooser.FileChooserFactory
 import com.intellij.openapi.fileChooser.FileSaverDescriptor
 import com.intellij.openapi.ide.CopyPasteManager
 import com.intellij.openapi.project.Project
+import com.intellij.ui.JBColor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
@@ -32,8 +33,8 @@ class ConversationWebViewPanel(
     private val json = Json { ignoreUnknownKeys = true }
 
     init {
-        // Load the webview entry point
-        browser.loadURL("http://localhost/index.html")
+        val theme = if (JBColor.isBright()) "light" else "dark"
+        browser.loadURL("http://localhost/index.html?theme=$theme")
     }
 
     /**
