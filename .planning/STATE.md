@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 05-jcef-viewer/05-01-PLAN.md
-last_updated: "2026-03-14T05:53:20.966Z"
+stopped_at: Completed 06-folder-panel/06-00-PLAN.md
+last_updated: "2026-03-14T13:06:46.135Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
-  completed_phases: 5
-  total_plans: 15
-  completed_plans: 14
+  completed_phases: 6
+  total_plans: 19
+  completed_plans: 16
   percent: 89
 ---
 
@@ -64,6 +64,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 05-jcef-viewer P00 | 10 | 2 tasks | 14 files |
 | Phase 05-jcef-viewer P02 | 4 | 2 tasks | 8 files |
 | Phase 05-jcef-viewer P01 | 20 | 2 tasks | 9 files |
+| Phase 06-folder-panel P00 | 2 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -117,6 +118,8 @@ Recent decisions affecting current work:
 - [Phase 05-jcef-viewer]: Vite extracts CSS to assets/index.css separately from main.js — Kotlin resource handler serves assets/ directory so both are served correctly
 - [Phase 05-jcef-viewer]: JBCefStreamResourceHandler wraps in CefResourceRequestHandlerAdapter: implements CefResourceHandler (not CefResourceRequestHandler) — return from getResourceHandler() inside adapter
 - [Phase 05-jcef-viewer]: ConversationFileEditor extends UserDataHolderBase to satisfy FileEditor's UserDataHolder contract without manual getUserData/putUserData implementation
+- [Phase 06-folder-panel]: Test stubs reference no production classes — inline helper functions replicate predicates so tests compile before Wave 1 implementation exists
+- [Phase 06-folder-panel]: FolderListEditorProviderTest uses PlainTextFileType.INSTANCE as placeholder for FolderListFileType; Wave 1 tests will swap in real type
 
 ### Pending Todos
 
@@ -130,6 +133,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T05:53:20.964Z
-Stopped at: Completed 05-jcef-viewer/05-01-PLAN.md
+Last session: 2026-03-14T13:06:46.129Z
+Stopped at: Completed 06-folder-panel/06-00-PLAN.md
 Resume file: None

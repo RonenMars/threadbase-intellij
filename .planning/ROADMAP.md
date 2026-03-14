@@ -237,7 +237,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 3. Service Layer | 2/2 | Complete   | 2026-03-13 |
 | 4. Tree UI | 2/2 | Complete   | 2026-03-13 |
 | 5. Conversation Viewer | 3/4 | In Progress|  |
-| 6. Folder List Panel (v1.1) | 0/4 | In Planning | - |
+| 6. Folder List Panel (v1.1) | 1/4 | In Progress|  |
 | 7. Terminal Integration | 0/? | Not started | - |
 | 8. Actions, Menus, Export | 0/? | Not started | - |
 | 9. Testing | 0/? | Not started | - |
