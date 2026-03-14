@@ -68,7 +68,7 @@
 - [x] **VIEW-05**: Tool results collapsed by default with expand toggle
 - [x] **VIEW-06**: Bridge adapter: `window.pluginBridge` replaces `acquireVsCodeApi()` for IntelliJ
 - [x] **VIEW-07**: Copy message content to clipboard works via bridge
-- [ ] **VIEW-08**: Export from viewer triggers file save dialog
+- [x] **VIEW-08**: Export from viewer triggers file save dialog
 - [x] **VIEW-09**: "Open External" links open in system browser
 - [x] **VIEW-10**: "Resume" action from viewer creates terminal session
 - [x] **VIEW-11**: Webview respects IDE dark/light theme
@@ -191,7 +191,7 @@
 | VIEW-05 | Phase 5 | Complete |
 | VIEW-06 | Phase 5 | Complete |
 | VIEW-07 | Phase 5 | Complete |
-| VIEW-08 | Phase 5 | Pending |
+| VIEW-08 | Phase 5 | Complete |
 | VIEW-09 | Phase 5 | Complete |
 | VIEW-10 | Phase 5 | Complete |
 | VIEW-11 | Phase 5 | Complete |

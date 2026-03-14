@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 05-jcef-viewer/05-02-PLAN.md
-last_updated: "2026-03-14T05:45:52.985Z"
+stopped_at: Completed 05-jcef-viewer/05-01-PLAN.md
+last_updated: "2026-03-14T05:53:20.966Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
   completed_phases: 5
   total_plans: 15
-  completed_plans: 13
+  completed_plans: 14
   percent: 89
 ---
 
@@ -63,6 +63,7 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 04-tree-ui P02 | 6 | 3 tasks | 3 files |
 | Phase 05-jcef-viewer P00 | 10 | 2 tasks | 14 files |
 | Phase 05-jcef-viewer P02 | 4 | 2 tasks | 8 files |
+| Phase 05-jcef-viewer P01 | 20 | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -114,6 +115,8 @@ Recent decisions affecting current work:
 - [Phase 05-jcef-viewer]: ToolCallCard created in Task 1 commit (not Task 2) — MessageCard imports it; plan task split was logical grouping not hard dependency boundary
 - [Phase 05-jcef-viewer]: index.css imported in App.tsx (not main.tsx) — equivalent effect, avoids double import
 - [Phase 05-jcef-viewer]: Vite extracts CSS to assets/index.css separately from main.js — Kotlin resource handler serves assets/ directory so both are served correctly
+- [Phase 05-jcef-viewer]: JBCefStreamResourceHandler wraps in CefResourceRequestHandlerAdapter: implements CefResourceHandler (not CefResourceRequestHandler) — return from getResourceHandler() inside adapter
+- [Phase 05-jcef-viewer]: ConversationFileEditor extends UserDataHolderBase to satisfy FileEditor's UserDataHolder contract without manual getUserData/putUserData implementation
 
 ### Pending Todos
 
@@ -127,6 +130,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T05:45:52.983Z
-Stopped at: Completed 05-jcef-viewer/05-02-PLAN.md
+Last session: 2026-03-14T05:53:20.964Z
+Stopped at: Completed 05-jcef-viewer/05-01-PLAN.md
 Resume file: None
