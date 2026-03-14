@@ -199,7 +199,16 @@ class ConversationTreePanel(
             val node = TreeUtil.getUserObject(path.lastPathComponent)
             return when (node) {
                 is ConversationNode -> arrayOf(
-                    stubAction("Open Conversation", AllIcons.Actions.Preview, "Coming in Phase 5"),
+                    object : AnAction("Open Conversation", "Open conversation in editor tab", AllIcons.Actions.Preview) {
+                        override fun getActionUpdateThread() = ActionUpdateThread.BGT
+                        override fun actionPerformed(e: AnActionEvent) {
+                            val project = e.project ?: return
+                            val virtualFile = ConversationEditorProvider.getOrCreateVirtualFile(node.meta)
+                            ApplicationManager.getApplication().invokeLater {
+                                FileEditorManager.getInstance(project).openFile(virtualFile, true)
+                            }
+                        }
+                    },
                     stubAction("Resume in Terminal", AllIcons.Debugger.Console, "Coming in Phase 7"),
                     stubAction("Export", AllIcons.ToolbarDecorator.Export, "Coming in Phase 8"),
                     copySessionIdAction(node.meta.sessionId)
