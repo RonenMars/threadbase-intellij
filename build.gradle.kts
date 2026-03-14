@@ -25,11 +25,6 @@ dependencies {
         testFramework(TestFrameworkType.Platform)
     }
 
-    // Search — Lucene 9.x (NOT 10.x — Panama FFI conflicts with plugin classloader)
-    implementation("org.apache.lucene:lucene-core:9.12.3")
-    implementation("org.apache.lucene:lucene-queryparser:9.12.3")
-    implementation("org.apache.lucene:lucene-analysis-common:9.12.3")
-
     // Serialization — NOT bundled by platform
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
@@ -86,5 +81,20 @@ intellijPlatform {
 tasks {
     test {
         useJUnitPlatform()
+    }
+
+    val buildWebview by registering(Exec::class) {
+        description = "Build React webview assets into src/main/resources/webview/"
+        group = "build"
+        workingDir = file("webview")
+        commandLine("npm", "run", "build")
+        inputs.dir("webview/src")
+        inputs.file("webview/package.json")
+        inputs.file("webview/vite.config.ts")
+        outputs.dir("src/main/resources/webview")
+    }
+
+    processResources {
+        dependsOn(buildWebview)
     }
 }
