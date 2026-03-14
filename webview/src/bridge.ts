@@ -1,16 +1,16 @@
-// Bridge initialization race condition: Kotlin injects window.pluginBridge only in
-// onLoadEnd(), which fires after React modules have already loaded. Reading
-// window.pluginBridge at module load time always sees undefined. Instead, read it
-// lazily at call time so that when App.tsx calls bridge.onMessage() on mount it
-// registers window.__pluginMessageCallback directly (which Kotlin calls after injection),
-// and bridge.postMessage('ready') works after onLoadEnd fires.
+// Two-channel bridge:
+//   React → Kotlin: window.__sendToKotlin(json)  — injected by Kotlin in onLoadEnd()
+//   Kotlin → React: window.pluginBridge.postMessage(type, data) → window.__pluginMessageCallback
+//
+// postMessage retries until __sendToKotlin is available, covering the gap between
+// React mount (useEffect) and Kotlin's onLoadEnd() injection.
 
 export const bridge = {
     postMessage: (type: string, data?: unknown) => {
         const tryPost = () => {
-            const b = (window as any).pluginBridge;
-            if (b) {
-                b.postMessage(type, data);
+            const sendToKotlin = (window as any).__sendToKotlin;
+            if (sendToKotlin) {
+                sendToKotlin(JSON.stringify({ type, data }));
             } else if ((window as any).acquireVsCodeApi) {
                 // VSCode environment — backward compatibility
                 const vscode = (window as any).acquireVsCodeApi();
