@@ -4,11 +4,8 @@ import com.intellij.testFramework.fixtures.BasePlatformTestCase
 
 class FolderListWebViewPanelTest : BasePlatformTestCase() {
 
-    // Inline helper matching the production filter predicate exactly.
-    // FolderListWebViewPanel will use:
-    //   meta.projectPath.trimStart('/') == folderPath ||
-    //   meta.projectPath.trimStart('/').startsWith("$folderPath/")
-    // (projectPath has leading slash from cwd; PathSegmentNode.fullPath does not)
+    // Mirrors the production filter predicate in FolderListWebViewPanel.loadFolderData().
+    // meta.projectPath has a leading slash (cwd value), folderPath does not.
     private fun matchesFolderPath(projectPath: String, folderPath: String): Boolean =
         projectPath.trimStart('/') == folderPath ||
         projectPath.trimStart('/').startsWith("$folderPath/")
