@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-folder-panel/06-00-PLAN.md
-last_updated: "2026-03-14T13:06:46.135Z"
+stopped_at: Completed 06-folder-panel/06-02-PLAN.md
+last_updated: "2026-03-14T13:13:43.177Z"
 last_activity: "2026-03-13 — Completed 03-01 (Service layer: PersistentStateComponent + project service + startup activity + plugin.xml registrations)"
 progress:
   total_phases: 11
   completed_phases: 6
   total_plans: 19
-  completed_plans: 16
+  completed_plans: 18
   percent: 89
 ---
 
@@ -65,6 +65,8 @@ Progress: [█████████░] 89% (Phase 0 complete + Phase 1 compl
 | Phase 05-jcef-viewer P02 | 4 | 2 tasks | 8 files |
 | Phase 05-jcef-viewer P01 | 20 | 2 tasks | 9 files |
 | Phase 06-folder-panel P00 | 2 | 2 tasks | 2 files |
+| Phase 06-folder-panel P02 | 4 | 2 tasks | 4 files |
+| Phase 06-folder-panel P01 | 4 | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -120,6 +122,8 @@ Recent decisions affecting current work:
 - [Phase 05-jcef-viewer]: ConversationFileEditor extends UserDataHolderBase to satisfy FileEditor's UserDataHolder contract without manual getUserData/putUserData implementation
 - [Phase 06-folder-panel]: Test stubs reference no production classes — inline helper functions replicate predicates so tests compile before Wave 1 implementation exists
 - [Phase 06-folder-panel]: FolderListEditorProviderTest uses PlainTextFileType.INSTANCE as placeholder for FolderListFileType; Wave 1 tests will swap in real type
+- [Phase 06-folder-panel]: FolderListView sends bridge.postMessage('ready') itself (not App.tsx) to avoid race condition where Kotlin responds before the component's onMessage handler is registered
+- [Phase 06-folder-panel]: URL-param routing via getViewParam() in App.tsx keeps single Vite bundle with zero config changes needed
 
 ### Pending Todos
 
@@ -133,6 +137,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-14T13:06:46.129Z
-Stopped at: Completed 06-folder-panel/06-00-PLAN.md
+Last session: 2026-03-14T13:13:32.068Z
+Stopped at: Completed 06-folder-panel/06-02-PLAN.md
 Resume file: None
