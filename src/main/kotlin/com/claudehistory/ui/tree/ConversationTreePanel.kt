@@ -13,6 +13,7 @@ import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.DefaultActionGroup
+import com.claudehistory.terminal.TerminalManager
 import com.claudehistory.ui.webview.ConversationEditorProvider
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.fileEditor.FileEditorManager
@@ -331,7 +332,17 @@ class ConversationTreePanel(
                             }
                         }
                     },
-                    stubAction("Resume in Terminal", AllIcons.Debugger.Console, "Coming in Phase 7"),
+                    object : AnAction("Resume in Terminal", "Resume this Claude session in the terminal", AllIcons.Debugger.Console) {
+                        override fun getActionUpdateThread() = ActionUpdateThread.BGT
+                        override fun actionPerformed(e: AnActionEvent) {
+                            val project = e.project ?: return
+                            TerminalManager.getInstance(project).resumeSession(
+                                node.meta.sessionId,
+                                node.meta.projectPath,
+                                node.meta.account.takeIf { it.isNotBlank() }
+                            )
+                        }
+                    },
                     stubAction("Export", AllIcons.ToolbarDecorator.Export, "Coming in Phase 8"),
                     copySessionIdAction(node.meta.sessionId)
                 )
