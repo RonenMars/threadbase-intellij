@@ -61,19 +61,19 @@
 
 ### Conversation Viewer
 
-- [ ] **VIEW-01**: Conversation opens in JCEF webview panel (editor tab or tool window)
-- [ ] **VIEW-02**: React webview renders full conversation with human/assistant turns
-- [ ] **VIEW-03**: Markdown content rendered with syntax highlighting
-- [ ] **VIEW-04**: Tool calls (bash, read_file, write_file, str_replace) displayed as structured cards
-- [ ] **VIEW-05**: Tool results collapsed by default with expand toggle
-- [ ] **VIEW-06**: Bridge adapter: `window.pluginBridge` replaces `acquireVsCodeApi()` for IntelliJ
-- [ ] **VIEW-07**: Copy message content to clipboard works via bridge
+- [x] **VIEW-01**: Conversation opens in JCEF webview panel (editor tab or tool window)
+- [x] **VIEW-02**: React webview renders full conversation with human/assistant turns
+- [x] **VIEW-03**: Markdown content rendered with syntax highlighting
+- [x] **VIEW-04**: Tool calls (bash, read_file, write_file, str_replace) displayed as structured cards
+- [x] **VIEW-05**: Tool results collapsed by default with expand toggle
+- [x] **VIEW-06**: Bridge adapter: `window.pluginBridge` replaces `acquireVsCodeApi()` for IntelliJ
+- [x] **VIEW-07**: Copy message content to clipboard works via bridge
 - [ ] **VIEW-08**: Export from viewer triggers file save dialog
-- [ ] **VIEW-09**: "Open External" links open in system browser
-- [ ] **VIEW-10**: "Resume" action from viewer creates terminal session
-- [ ] **VIEW-11**: Webview respects IDE dark/light theme
-- [ ] **VIEW-12**: JCEF browser disposed properly when panel closes (no leaked processes)
-- [ ] **VIEW-13**: Graceful fallback panel shown when JCEF is unavailable with export option
+- [x] **VIEW-09**: "Open External" links open in system browser
+- [x] **VIEW-10**: "Resume" action from viewer creates terminal session
+- [x] **VIEW-11**: Webview respects IDE dark/light theme
+- [x] **VIEW-12**: JCEF browser disposed properly when panel closes (no leaked processes)
+- [x] **VIEW-13**: Graceful fallback panel shown when JCEF is unavailable with export option
 
 ### Terminal
 
@@ -184,19 +184,19 @@
 | TREE-12 | Phase 4 | Complete |
 | TREE-13 | Phase 4 | Complete |
 | TREE-14 | Phase 4 | Complete |
-| VIEW-01 | Phase 5 | Pending |
-| VIEW-02 | Phase 5 | Pending |
-| VIEW-03 | Phase 5 | Pending |
-| VIEW-04 | Phase 5 | Pending |
-| VIEW-05 | Phase 5 | Pending |
-| VIEW-06 | Phase 5 | Pending |
-| VIEW-07 | Phase 5 | Pending |
+| VIEW-01 | Phase 5 | Complete |
+| VIEW-02 | Phase 5 | Complete |
+| VIEW-03 | Phase 5 | Complete |
+| VIEW-04 | Phase 5 | Complete |
+| VIEW-05 | Phase 5 | Complete |
+| VIEW-06 | Phase 5 | Complete |
+| VIEW-07 | Phase 5 | Complete |
 | VIEW-08 | Phase 5 | Pending |
-| VIEW-09 | Phase 5 | Pending |
-| VIEW-10 | Phase 5 | Pending |
-| VIEW-11 | Phase 5 | Pending |
-| VIEW-12 | Phase 5 | Pending |
-| VIEW-13 | Phase 5 | Pending |
+| VIEW-09 | Phase 5 | Complete |
+| VIEW-10 | Phase 5 | Complete |
+| VIEW-11 | Phase 5 | Complete |
+| VIEW-12 | Phase 5 | Complete |
+| VIEW-13 | Phase 5 | Complete |
 | TERM-01 | Phase 7 | Pending |
 | TERM-02 | Phase 7 | Pending |
 | TERM-03 | Phase 7 | Pending |
