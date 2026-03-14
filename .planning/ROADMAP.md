@@ -179,7 +179,11 @@ Plans:
 **Key risks**:
   - Pitfall 11: Never cast `TerminalWidget` to `JBTerminalWidget` or `ShellTerminalWidget` — `ClassCastException` on 2025.2+ reworked terminal
   - Research flag: `TerminalSendTextBuilder` and `TerminalToolWindowTabsManager` are marked experimental in 2025.3 — verify stability before implementing; have fallback (copy session ID to clipboard + modal with instructions) ready
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 07-00-PLAN.md — Wave 0 test stubs: TerminalManagerTest covering TERM-01 through TERM-05 (TERM-01, TERM-02, TERM-03, TERM-04, TERM-05)
+- [ ] 07-01-PLAN.md — TerminalManager @Service rewrite + plugin.xml registration (TERM-01, TERM-02, TERM-03, TERM-04, TERM-05)
+- [ ] 07-02-PLAN.md — Wiring: tree panel stub replaced + webview account fix + human smoke test (TERM-01, TERM-02, TERM-03, TERM-04, TERM-05)
 
 ### Phase 8: Actions, Menus, Export
 **Goal**: All AnActions registered in plugin.xml, context menu wired per node type, Ctrl+Shift+H search shortcut, export dialog with file save — completing the full interaction surface
@@ -237,7 +241,7 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 4. Tree UI | 2/2 | Complete   | 2026-03-13 |
 | 5. Conversation Viewer | 4/4 | Complete   | 2026-03-14 |
 | 6. Tree UX Polish | 4/4 | Complete   | 2026-03-14 |
-| 7. Terminal Integration | 0/? | Not started | - |
+| 7. Terminal Integration | 0/3 | Not started | - |
 | 8. Actions, Menus, Export | 0/? | Not started | - |
 | 9. Testing | 0/? | Not started | - |
 | 10. Build, Signing, Release | 0/? | Not started | - |
