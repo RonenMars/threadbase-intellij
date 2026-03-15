@@ -90,18 +90,13 @@ class ConversationTreeStructure(private val project: Project) : SimpleTreeStruct
             }
         }
 
-        // Assign children to each PathSegmentNode: directories first (alphabetical), then files (alphabetical)
+        // Assign children to each PathSegmentNode: directories first (alphabetical),
+        // then conversations in their pre-sorted order (sortOption applied by caller).
         for ((path, node) in nodeMap) {
             val children = childrenMap[path] ?: emptyList()
-            val sorted = children.sortedWith(compareBy(
-                { if (it is PathSegmentNode) 0 else 1 },
-                { when (it) {
-                    is PathSegmentNode -> it.pathSegment.lowercase()
-                    is ConversationNode -> it.meta.preview.lowercase()
-                    else -> ""
-                }}
-            ))
-            node.setChildren(sorted)
+            val folders = children.filterIsInstance<PathSegmentNode>().sortedBy { it.pathSegment.lowercase() }
+            val conversations = children.filterIsInstance<ConversationNode>() // insertion order = sortOption
+            node.setChildren(folders + conversations)
         }
 
         return topLevel.sortedBy { it.pathSegment.lowercase() }
