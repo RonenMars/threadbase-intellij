@@ -16,3 +16,9 @@ gradle/wrapper/gradle-wrapper.jar
 # Node (for future webview)
 node_modules/
 webview/dist/
+
+# Test output
+test-results/
+
+# Logs
+*.log
