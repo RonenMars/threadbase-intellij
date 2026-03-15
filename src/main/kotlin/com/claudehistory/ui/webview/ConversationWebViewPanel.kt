@@ -2,6 +2,7 @@ package com.claudehistory.ui.webview
 
 import com.claudehistory.core.export.ExportFormatter
 import com.claudehistory.core.model.ExportFormat
+import com.claudehistory.core.profiles.ProfileManager
 import com.claudehistory.services.HistoryService
 import com.claudehistory.terminal.TerminalManager
 import com.intellij.ide.BrowserUtil
@@ -78,7 +79,11 @@ class ConversationWebViewPanel(
                 "continueChat" -> {
                     val sessionId = obj["sessionId"]?.jsonPrimitive?.content ?: return
                     val projectPath = obj["projectPath"]?.jsonPrimitive?.content
-                    TerminalManager.getInstance(project).resumeSession(sessionId, projectPath)
+                    val account = HistoryService.getInstance(project).getAllMeta()
+                        .find { it.sessionId == sessionId }?.account ?: ""
+                    val profiles = ProfileManager.loadSharedProfiles()
+                    val configDir = ProfileManager.resolveConfigDir(profiles, account)
+                    TerminalManager.getInstance(project).resumeSession(sessionId, projectPath, configDir)
                 }
                 else -> {
                     thisLogger().debug("ConversationWebViewPanel: unknown message type '$type'")

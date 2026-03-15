@@ -21,27 +21,42 @@ class TerminalManagerTest {
      * Local helper that mirrors the production command-building logic in
      * TerminalManager.buildResumeCommand().
      */
-    private fun buildCmd(sessionId: String, projectPath: String? = null): String {
-        val resume = "claude --resume $sessionId"
-        val dir = projectPath?.takeIf { it.isNotBlank() } ?: return resume
-        return "cd \"$dir\" && $resume"
+    private fun buildCmd(sessionId: String, projectPath: String? = null, configDir: String? = null): String {
+        val claudeCmd = if (configDir != null) {
+            "CLAUDE_CONFIG_DIR=\"$configDir\" command claude --resume $sessionId"
+        } else {
+            "command claude --resume $sessionId"
+        }
+        val dir = projectPath?.takeIf { it.isNotBlank() } ?: return claudeCmd
+        return "cd \"$dir\" && $claudeCmd"
     }
 
     // ---- TERM-02: command building ----
 
     @Test
     fun `TERM-02 command without project path`() {
-        assertEquals("claude --resume abc12345", buildCmd("abc12345"))
+        assertEquals("command claude --resume abc12345", buildCmd("abc12345"))
     }
 
     @Test
     fun `TERM-02 command with project path prefixes cd`() {
-        assertEquals("cd \"/Users/ronen/myproject\" && claude --resume abc12345", buildCmd("abc12345", "/Users/ronen/myproject"))
+        assertEquals(
+            "cd \"/Users/ronen/myproject\" && command claude --resume abc12345",
+            buildCmd("abc12345", "/Users/ronen/myproject")
+        )
     }
 
     @Test
     fun `TERM-02 blank project path omitted`() {
-        assertEquals("claude --resume abc12345", buildCmd("abc12345", ""))
+        assertEquals("command claude --resume abc12345", buildCmd("abc12345", ""))
+    }
+
+    @Test
+    fun `TERM-02 configDir sets CLAUDE_CONFIG_DIR and uses command claude`() {
+        assertEquals(
+            "cd \"/project\" && CLAUDE_CONFIG_DIR=\"/Users/ronen/.claude-work\" command claude --resume abc12345",
+            buildCmd("abc12345", "/project", "/Users/ronen/.claude-work")
+        )
     }
 
     // ---- TERM-05: session-active tracking via ConcurrentHashMap ----

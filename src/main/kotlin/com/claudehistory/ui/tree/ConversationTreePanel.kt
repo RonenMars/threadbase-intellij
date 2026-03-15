@@ -13,6 +13,7 @@ import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.DefaultActionGroup
+import com.claudehistory.core.profiles.ProfileManager
 import com.claudehistory.terminal.TerminalManager
 import com.claudehistory.ui.webview.ConversationEditorProvider
 import com.intellij.openapi.application.ApplicationManager
@@ -336,9 +337,12 @@ class ConversationTreePanel(
                         override fun getActionUpdateThread() = ActionUpdateThread.BGT
                         override fun actionPerformed(e: AnActionEvent) {
                             val project = e.project ?: return
+                            val profiles = ProfileManager.loadSharedProfiles()
+                            val configDir = ProfileManager.resolveConfigDir(profiles, node.meta.account)
                             TerminalManager.getInstance(project).resumeSession(
                                 node.meta.sessionId,
-                                node.meta.projectPath
+                                node.meta.projectPath,
+                                configDir
                             )
                         }
                     },

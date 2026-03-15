@@ -23,21 +23,49 @@ object ProfileManager {
 
     private val json = Json { ignoreUnknownKeys = true; prettyPrint = true }
 
+    /** Shared profiles file — single source of truth across all cc-history apps. */
+    val SHARED_PROFILES_FILE: Path = Path.of(
+        System.getProperty("user.home"), ".config", "threadbase", "profiles.json"
+    )
+
+    /**
+     * Load profiles. Checks the shared ~/.config/threadbase/profiles.json first;
+     * falls back to the app-specific storageDir/profiles.json.
+     */
     fun loadProfiles(storageDir: Path): ProfilesConfig {
-        val profilesFile = storageDir.resolve("profiles.json")
-        if (!profilesFile.exists()) {
-            return ProfilesConfig(listOf(DEFAULT_PROFILE))
-        }
+        loadFromFile(SHARED_PROFILES_FILE)?.let { return it }
+        return loadFromFile(storageDir.resolve("profiles.json")) ?: ProfilesConfig(listOf(DEFAULT_PROFILE))
+    }
+
+    /**
+     * Load profiles from the shared file only (no app-specific fallback).
+     * Useful when no storageDir is available at the call site.
+     */
+    fun loadSharedProfiles(): ProfilesConfig {
+        return loadFromFile(SHARED_PROFILES_FILE) ?: ProfilesConfig(listOf(DEFAULT_PROFILE))
+    }
+
+    private fun loadFromFile(file: Path): ProfilesConfig? {
+        if (!file.exists()) return null
         return try {
-            val text = profilesFile.readText()
-            val parsed = json.decodeFromString<ProfilesConfig>(text)
-            if (parsed.profiles.isEmpty()) {
-                ProfilesConfig(listOf(DEFAULT_PROFILE))
-            } else {
-                parsed
-            }
-        } catch (e: Exception) {
-            ProfilesConfig(listOf(DEFAULT_PROFILE))
+            val parsed = json.decodeFromString<ProfilesConfig>(file.readText())
+            if (parsed.profiles.isNotEmpty()) parsed else null
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Resolve the expanded configDir path for the given profile account id.
+     * Returns null if the profile isn't found or is disabled.
+     */
+    fun resolveConfigDir(config: ProfilesConfig, accountId: String): String? {
+        val home = System.getProperty("user.home")
+        val profile = config.profiles.find { it.id == accountId && it.enabled } ?: return null
+        return if (profile.configDir.startsWith("~")) {
+            home + profile.configDir.substring(1)
+        } else {
+            profile.configDir
         }
     }
 

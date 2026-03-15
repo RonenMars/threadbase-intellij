@@ -25,7 +25,7 @@ class TerminalManager(
 
     private val activeSessions = ConcurrentHashMap<String, String>()  // sessionId -> tabName
 
-    fun resumeSession(sessionId: String, projectPath: String?) {
+    fun resumeSession(sessionId: String, projectPath: String?, configDir: String? = null) {
         cs.launch(Dispatchers.EDT) {
             val tabName = "Claude: ${sessionId.take(8)}"
             val workingDir = projectPath?.takeIf { it.isNotBlank() } ?: project.basePath
@@ -36,13 +36,13 @@ class TerminalManager(
 
                 delay(500)
 
-                val command = buildResumeCommand(sessionId, workingDir)
+                val command = buildResumeCommand(sessionId, workingDir, configDir)
                 widget.sendCommandToExecute(command)
 
                 activeSessions[sessionId] = tabName
             } catch (e: Exception) {
                 thisLogger().warn("TerminalManager: failed to create terminal, falling back to clipboard", e)
-                val command = buildResumeCommand(sessionId, workingDir)
+                val command = buildResumeCommand(sessionId, workingDir, configDir)
                 ApplicationManager.getApplication().invokeLater {
                     CopyPasteManager.getInstance().setContents(StringSelection(command))
                     Messages.showInfoMessage(
@@ -55,10 +55,14 @@ class TerminalManager(
         }
     }
 
-    internal fun buildResumeCommand(sessionId: String, projectPath: String?): String {
-        val resume = "claude --resume $sessionId"
-        val dir = projectPath?.takeIf { it.isNotBlank() } ?: return resume
-        return "cd \"$dir\" && $resume"
+    internal fun buildResumeCommand(sessionId: String, projectPath: String?, configDir: String?): String {
+        val claudeCmd = if (configDir != null) {
+            "CLAUDE_CONFIG_DIR=\"$configDir\" command claude --resume $sessionId"
+        } else {
+            "command claude --resume $sessionId"
+        }
+        val dir = projectPath?.takeIf { it.isNotBlank() } ?: return claudeCmd
+        return "cd \"$dir\" && $claudeCmd"
     }
 
     fun isSessionActive(sessionId: String): Boolean = activeSessions.containsKey(sessionId)
