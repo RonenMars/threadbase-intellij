@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { bridge } from './bridge';
 import { Conversation } from './types';
 import { ConversationView } from './components/ConversationView';
@@ -7,6 +7,7 @@ import './index.css';
 export default function App() {
     const [conversation, setConversation] = useState<Conversation | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [navigateToIndex, setNavigateToIndex] = useState<number | null>(null);
 
     useEffect(() => {
         bridge.onMessage((message) => {
@@ -14,9 +15,15 @@ export default function App() {
                 try {
                     const conv: Conversation = JSON.parse(message.data as string);
                     setConversation(conv);
+                    setNavigateToIndex(null);
                 } catch (e) {
                     setError('Failed to parse conversation data');
                     console.error('[App] loadConversation parse error:', e);
+                }
+            } else if (message.type === 'navigate') {
+                const index = parseInt(message.data as string, 10);
+                if (!isNaN(index)) {
+                    setNavigateToIndex(index);
                 }
             }
         });
@@ -39,5 +46,5 @@ export default function App() {
         );
     }
 
-    return <ConversationView conversation={conversation} />;
+    return <ConversationView conversation={conversation} navigateToIndex={navigateToIndex} />;
 }

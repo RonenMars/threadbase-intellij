@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
@@ -8,11 +8,13 @@ interface Props {
     message: ConversationMessage;
 }
 
-export function MessageCard({ message }: Props) {
+export const MessageCard = forwardRef<HTMLDivElement, Props>(({ message }, ref) => {
     const roleLabel = message.type === 'user' ? 'You' : 'Claude';
+    const meta = message.metadata;
+    const hasMetadata = meta && (meta.model || meta.inputTokens != null || meta.outputTokens != null || meta.stopReason);
 
     return (
-        <div className="message-card" data-role={message.type}>
+        <div className="message-card" data-role={message.type} ref={ref}>
             <div className="message-role-label">{roleLabel}</div>
             {message.content ? (
                 <ReactMarkdown
@@ -36,6 +38,26 @@ export function MessageCard({ message }: Props) {
                     {message.content}
                 </ReactMarkdown>
             ) : null}
+            {hasMetadata && (
+                <div className="message-metadata-footer">
+                    {meta.model && (
+                        <span className="metadata-model" title={meta.model}>
+                            {meta.model.length > 30 ? meta.model.substring(0, 30) + '…' : meta.model}
+                        </span>
+                    )}
+                    {meta.inputTokens != null && (
+                        <span className="metadata-tokens">in: {meta.inputTokens.toLocaleString()}</span>
+                    )}
+                    {meta.outputTokens != null && (
+                        <span className="metadata-tokens">out: {meta.outputTokens.toLocaleString()}</span>
+                    )}
+                    {meta.stopReason && (
+                        <span className="metadata-stop-reason">{meta.stopReason}</span>
+                    )}
+                </div>
+            )}
         </div>
     );
-}
+});
+
+MessageCard.displayName = 'MessageCard';
