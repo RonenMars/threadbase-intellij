@@ -16,10 +16,19 @@ import com.intellij.openapi.actionSystem.DefaultActionGroup
 import com.claudehistory.core.profiles.ProfileManager
 import com.claudehistory.terminal.TerminalManager
 import com.claudehistory.ui.webview.ConversationEditorProvider
+import com.claudehistory.core.export.ExportFormatter
+import com.claudehistory.core.model.ExportFormat
+import com.intellij.notification.NotificationGroupManager
+import com.intellij.notification.NotificationType
 import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.fileChooser.FileChooserFactory
+import com.intellij.openapi.fileChooser.FileSaverDescriptor
 import com.intellij.openapi.fileEditor.FileEditorManager
+import com.intellij.openapi.ide.CopyPasteManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
+import java.awt.datatransfer.StringSelection
+import java.io.File
 import com.intellij.ui.AnimatedIcon
 import com.intellij.ui.ScrollPaneFactory
 import com.intellij.ui.SearchTextField
@@ -134,6 +143,9 @@ class ConversationTreePanel(
     // Cached flat list for search and rebuild operations
     private var cachedMeta: List<ConversationMeta> = emptyList()
 
+    // Exposed so FocusSearchAction can request focus on the search field
+    internal val searchTextField = SearchTextField(true)
+
     init {
         Disposer.register(disposable) { supervisorJob.cancel() }
 
@@ -169,13 +181,13 @@ class ConversationTreePanel(
             }
         })
 
-        // Context menu (TREE-08) — only show popup for ConversationNode; suppress entirely for folder nodes
-        val actionGroup = ConversationTreeActionGroup(tree)
+        // Context menu (TREE-08) — show popup for both ConversationNode and PathSegmentNode
+        val actionGroup = ConversationTreeActionGroup(project, tree, cs)
         tree.addMouseListener(object : PopupHandler() {
             override fun invokePopup(comp: java.awt.Component, x: Int, y: Int) {
                 val path = tree.getPathForLocation(x, y) ?: return
                 val node = TreeUtil.getUserObject(path.lastPathComponent)
-                if (node !is ConversationNode) return
+                if (node !is ConversationNode && node !is PathSegmentNode) return
                 com.intellij.openapi.actionSystem.ActionManager.getInstance()
                     .createActionPopupMenu("ClaudeHistoryTreePopup", actionGroup)
                     .component.show(comp, x, y)
@@ -183,17 +195,16 @@ class ConversationTreePanel(
         })
 
         // Search field with 300ms debounce (TREE-09)
-        val searchField = SearchTextField(true)
-        searchField.textEditor.emptyText.text = "Search conversations..."
+        searchTextField.textEditor.emptyText.text = "Search conversations..."
         var debounceTimer: Timer? = null
-        searchField.addDocumentListener(object : DocumentListener {
+        searchTextField.addDocumentListener(object : DocumentListener {
             override fun insertUpdate(e: DocumentEvent) = onTextChanged()
             override fun removeUpdate(e: DocumentEvent) = onTextChanged()
             override fun changedUpdate(e: DocumentEvent) = onTextChanged()
             private fun onTextChanged() {
                 debounceTimer?.stop()
                 debounceTimer = Timer(300) {
-                    setSearchQuery(searchField.text)
+                    setSearchQuery(searchTextField.text)
                 }.also { t ->
                     t.isRepeats = false
                     t.start()
@@ -204,7 +215,7 @@ class ConversationTreePanel(
         // Toolbar (Refresh, Sort, DateFilter)
         val toolbar = createTreeToolbar(project, this)
         val toolbarAndSearch = JPanel(BorderLayout())
-        toolbarAndSearch.add(searchField, BorderLayout.CENTER)
+        toolbarAndSearch.add(searchTextField, BorderLayout.CENTER)
         toolbarAndSearch.add(toolbar.component, BorderLayout.EAST)
 
         // Main layout: search+toolbar at top, tree below
@@ -306,6 +317,12 @@ class ConversationTreePanel(
     /** Returns the underlying Tree component for use as toolbar target component. */
     fun treeComponent(): Tree = tree
 
+    /** Focuses the search text field and selects all text. Called by FocusSearchAction. */
+    fun focusSearch() {
+        searchTextField.textEditor.requestFocusInWindow()
+        searchTextField.textEditor.selectAll()
+    }
+
     private fun openConversation(project: Project, meta: ConversationMeta) {
         val virtualFile = ConversationEditorProvider.getOrCreateVirtualFile(meta)
         ApplicationManager.getApplication().invokeLater {
@@ -315,9 +332,14 @@ class ConversationTreePanel(
 
     /**
      * Context menu action group. Provides different actions depending on the selected node type.
-     * All stub actions call Messages.showInfoMessage as placeholders for future phases.
+     * ConversationNode: Open, Resume, Export, Copy Session ID.
+     * PathSegmentNode: Browse Folder (stub).
      */
-    private class ConversationTreeActionGroup(private val tree: Tree) : DefaultActionGroup() {
+    private class ConversationTreeActionGroup(
+        private val project: Project,
+        private val tree: Tree,
+        private val cs: CoroutineScope
+    ) : DefaultActionGroup() {
         override fun getChildren(e: AnActionEvent?): Array<AnAction> {
             val path = tree.selectionPath ?: return emptyArray()
             val node = TreeUtil.getUserObject(path.lastPathComponent)
@@ -346,21 +368,66 @@ class ConversationTreePanel(
                             )
                         }
                     },
-                    stubAction("Export", AllIcons.ToolbarDecorator.Export, "Coming in Phase 8"),
+                    exportAction(node),
                     copySessionIdAction(node.meta.sessionId)
                 )
-                is PathSegmentNode -> emptyArray()
+                is PathSegmentNode -> arrayOf(browseFolderAction(node))
                 else -> emptyArray()
             }
         }
 
-        private fun stubAction(text: String, icon: javax.swing.Icon?, message: String): AnAction {
-            return object : AnAction(text, text, icon) {
+        private fun exportAction(node: ConversationNode): AnAction {
+            return object : AnAction("Export...", "Export conversation to file", AllIcons.ToolbarDecorator.Export) {
                 override fun getActionUpdateThread() = ActionUpdateThread.BGT
                 override fun actionPerformed(e: AnActionEvent) {
-                    val project = e.project ?: return
-                    ApplicationManager.getApplication().invokeLater {
-                        Messages.showInfoMessage(project, message, text)
+                    val format = Messages.showDialog(
+                        project,
+                        "Choose export format:",
+                        "Export Conversation",
+                        arrayOf("Markdown", "JSON", "Plain Text"),
+                        0,
+                        Messages.getQuestionIcon()
+                    )
+                    if (format < 0) return
+                    val exportFormat = when (format) {
+                        0 -> ExportFormat.MARKDOWN
+                        1 -> ExportFormat.JSON
+                        else -> ExportFormat.TEXT
+                    }
+                    cs.launch {
+                        try {
+                            val service = HistoryService.getInstance(project)
+                            val conversation = service.loadConversation(node.meta.id) ?: return@launch
+                            val content = ExportFormatter.buildExportContent(conversation, exportFormat)
+                            ApplicationManager.getApplication().invokeLater {
+                                val descriptor = FileSaverDescriptor(
+                                    "Export Conversation",
+                                    "Save conversation as ${exportFormat.name.lowercase()}",
+                                    content.extension
+                                )
+                                val dialog = FileChooserFactory.getInstance()
+                                    .createSaveFileDialog(descriptor, project)
+                                val result = dialog.save(
+                                    null as com.intellij.openapi.vfs.VirtualFile?,
+                                    content.defaultFilename
+                                )
+                                result?.file?.let { file ->
+                                    File(file.path).writeText(content.content)
+                                    NotificationGroupManager.getInstance()
+                                        .getNotificationGroup("Claude History")
+                                        .createNotification(
+                                            "Export complete",
+                                            "Saved to ${file.name}",
+                                            NotificationType.INFORMATION
+                                        )
+                                        .notify(project)
+                                }
+                            }
+                        } catch (ex: Exception) {
+                            com.intellij.openapi.diagnostic.Logger
+                                .getInstance(ConversationTreeActionGroup::class.java)
+                                .warn("Export failed for conversation ${node.meta.id}", ex)
+                        }
                     }
                 }
             }
@@ -370,8 +437,23 @@ class ConversationTreePanel(
             return object : AnAction("Copy Session ID", "Copy session ID to clipboard", AllIcons.Actions.Copy) {
                 override fun getActionUpdateThread() = ActionUpdateThread.BGT
                 override fun actionPerformed(e: AnActionEvent) {
-                    val clipboard = java.awt.Toolkit.getDefaultToolkit().systemClipboard
-                    clipboard.setContents(java.awt.datatransfer.StringSelection(sessionId), null)
+                    CopyPasteManager.getInstance().setContents(StringSelection(sessionId))
+                }
+            }
+        }
+
+        private fun browseFolderAction(node: PathSegmentNode): AnAction {
+            return object : AnAction("Browse Folder", "Browse this folder", AllIcons.Nodes.Folder) {
+                override fun getActionUpdateThread() = ActionUpdateThread.BGT
+                override fun actionPerformed(e: AnActionEvent) {
+                    NotificationGroupManager.getInstance()
+                        .getNotificationGroup("Claude History")
+                        .createNotification(
+                            "Browse Folder",
+                            "Folder browsing coming in a future release.",
+                            NotificationType.INFORMATION
+                        )
+                        .notify(project)
                 }
             }
         }
