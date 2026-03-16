@@ -45,6 +45,12 @@
     </extensions>
 
     <actions>
-        <!-- Actions registered in Phase 8 -->
+        <!-- Phase 8: Focus Search shortcut (Ctrl+Shift+H) -->
+        <action id="claudeHistory.focusSearch"
+                class="com.claudehistory.actions.FocusSearchAction"
+                text="Focus Claude History Search"
+                description="Focus the search field in the Claude History tool window">
+            <keyboard-shortcut first-keystroke="ctrl shift H" keymap="$default"/>
+        </action>
     </actions>
 </idea-plugin>
