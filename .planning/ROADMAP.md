@@ -245,3 +245,86 @@ Phases 0–5 are strictly sequential. Phases 7 and 8 can start after Phase 5 (no
 | 8. Actions, Menus, Export | 0/? | Not started | - |
 | 9. Testing | 0/? | Not started | - |
 | 10. Build, Signing, Release | 0/? | Not started | - |
+
+---
+
+## Milestone 2: Viewer & List Parity
+
+**Goal:** Post-launch enrichment milestone. Close the remaining gaps between the IntelliJ plugin and the Electron app that are meaningful in an IDE context — rich conversation reading (message navigation, token metadata), smarter list browsing (git branch badges, additional sort options), and Task tool card support in the shared React viewer.
+
+> **Pre-condition:** Milestone 1 (Phases 0–10) is complete and published to JetBrains Marketplace.
+
+> **Note on existing coverage:** Sort (2 options), date range filter, speed search, copy-message, and context menus are addressed in Milestone 1 Phases 4 and 8. This milestone adds what those phases do not cover.
+
+### Phase 11: Message Navigation + Token/Model Metadata
+
+**Goal:** Reading a long conversation reaches parity with Electron and VS Code — users can jump between messages with toolbar buttons and see token/model info per turn without scrolling through the full content.
+
+**Tasks:**
+
+**Message navigation:**
+- Add Prev / Next `AnAction` buttons to the `ConversationWebViewPanel` toolbar using `AllIcons.Actions.Back` / `AllIcons.Actions.Forward`
+- Add a message-index label between the buttons (e.g. `"12 / 47"`)
+- Send a `navigate` JSON message from Kotlin to the JCEF browser via `CefBrowser.executeJavaScript`
+- Handle `navigate` in the React webview: scroll target message into view with a brief highlight pulse
+- Direct-index jump: clicking the label opens an `InputDialog`; valid input navigates to that message index
+
+**Token & model metadata:**
+- Extend the React message component to render a metadata footer row when `usage` or `model` fields are present
+- Show: model name (truncated to 30 chars), input tokens, output tokens, stop reason
+- Style as muted secondary text using CSS variables already injected by the JCEF theme bridge
+
+**Success Criteria:**
+- Prev/Next buttons navigate between messages; index label tracks current position
+- Direct-index jump navigates to the correct message
+- Token count and model name appear on messages that carry usage data
+- All features work correctly in both light and dark IDE themes
+
+---
+
+### Phase 12: Git Branch Badges + Extended Sort Options
+
+**Goal:** Conversation tree items show which git branch they belong to, and users have four sort options instead of two — matching the Electron sidebar's filtering capabilities.
+
+**Tasks:**
+
+**Git branch badges:**
+- Extend `ConversationScanner.kt` to parse the git branch for each conversation by reading `.git/HEAD` relative to the conversation's project path (reuse worktree-parser logic if available)
+- Add `gitBranch: String?` to the `ConversationMeta` domain model in `core/model/Models.kt`
+- Update `ConversationNode`'s `SimpleColoredComponent` cell renderer to append the branch name as a right-aligned secondary label with `SimpleTextAttributes.GRAYED_SMALL_ATTRIBUTES`
+- Prefix branch name with `AllIcons.Vcs.Branch` icon; omit gracefully when `gitBranch` is null
+
+**Extended sort options:**
+- Add `OLDEST` and `ALPHA` values to the existing `SortOrder` enum in `core/filters/ConversationFilters.kt`
+- Apply the two new orderings in `HistoryService` sort logic
+- Update the sort `ComboBoxAction` in `TreeToolbarActions.kt` to expose all four options
+- Persist new sort values to `HistorySettings` (no schema change needed — stored as `String`)
+
+**Success Criteria:**
+- Branch badges appear on conversations with resolvable git metadata; absent gracefully when not in a git repo
+- All four sort options (Most Recent, Oldest, Most Messages, Alphabetical) are available and reorder the tree correctly
+- Sort preference persists across IDE restart
+- New sort options compose correctly with existing date range and project filters
+
+---
+
+### Phase 13: Task Tool Cards in the JCEF Viewer
+
+**Goal:** Conversations that use Claude's Task / TodoWrite tools render with a dedicated card instead of the generic fallback, giving IntelliJ users the same reading experience as VS Code and Electron.
+
+> **Dependency note:** The React webview components are shared with the VS Code extension. If VS Code Milestone 1 Phase 2 has already landed `TaskToolCard`, this phase is integration-only (rebuild assets, update resource path). If not, the component is implemented here first.
+
+**Tasks:**
+- Implement `TaskToolCard` React component in the shared webview component layer:
+  - `task_create` state: task title, initial description, "created" status badge
+  - `task_update` state: changed fields as before/after diff, new status badge
+  - `task_complete` state: checkmark with final task title
+- Wire `TaskToolCard` into the tool card dispatcher by matching `tool_use.name`: `Task`, `TodoWrite`, `TodoRead`
+- Rebuild and re-bundle the webview assets; update the resource path reference in `ConversationWebViewPanel.kt`
+- Verify rendering under both IntelliJ dark and light themes
+
+**Success Criteria:**
+- Conversations with Task/TodoWrite tool calls show `TaskToolCard` instead of the generic fallback
+- All three states (create, update, complete) render correctly
+- Card appearance is consistent with existing Edit/Bash/Read tool cards in both IDE themes
+- JCEF fallback plain-text panel is unaffected
