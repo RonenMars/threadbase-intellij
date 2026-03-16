@@ -2,7 +2,10 @@ import React, { forwardRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
-import { ConversationMessage } from '../types';
+import { ConversationMessage, ToolUseBlock } from '../types';
+import { TaskToolCard } from './TaskToolCard';
+
+const TASK_TOOL_NAMES = new Set(['Task', 'TodoWrite', 'TodoRead']);
 
 interface Props {
     message: ConversationMessage;
@@ -13,9 +16,15 @@ export const MessageCard = forwardRef<HTMLDivElement, Props>(({ message }, ref) 
     const meta = message.metadata;
     const hasMetadata = meta && (meta.model || meta.inputTokens != null || meta.outputTokens != null || meta.stopReason);
 
+    // Separate Task/TodoWrite/TodoRead tool blocks from other tool blocks
+    const taskBlocks = meta?.toolUseBlocks?.filter((b: ToolUseBlock) => TASK_TOOL_NAMES.has(b.name)) ?? [];
+
     return (
         <div className="message-card" data-role={message.type} ref={ref}>
             <div className="message-role-label">{roleLabel}</div>
+            {taskBlocks.map((block: ToolUseBlock, i: number) => (
+                <TaskToolCard key={block.id || i} block={block} />
+            ))}
             {message.content ? (
                 <ReactMarkdown
                     components={{

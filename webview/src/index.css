@@ -169,6 +169,155 @@ body {
     opacity: 0.75;
 }
 
+/* TaskToolCard */
+.task-tool-card {
+    border: 1px solid var(--tool-border);
+    border-radius: 4px;
+    margin: 8px 0;
+    background: var(--tool-bg);
+    overflow: hidden;
+}
+
+.task-tool-header {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.task-tool-icon {
+    font-size: 13px;
+}
+
+.task-tool-name {
+    font-family: monospace;
+    flex: 1;
+}
+
+.task-tool-toggle {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.task-tool-body {
+    padding: 8px 12px;
+    border-top: 1px solid var(--tool-border);
+    font-size: 13px;
+}
+
+.task-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.task-card-empty {
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 12px;
+}
+
+.task-summary {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.task-todo-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 2px 0;
+}
+
+.task-status-icon {
+    font-size: 12px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    width: 14px;
+}
+
+.task-todo-row[data-status='completed'] .task-status-icon,
+.task-todo-row[data-status='done'] .task-status-icon {
+    color: #4caf50;
+}
+
+.task-content {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.task-done {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-priority {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--border-color);
+    color: var(--text-secondary);
+    text-transform: lowercase;
+}
+
+.task-priority[data-priority='high'] {
+    background: #ff634720;
+    color: #ff6347;
+}
+
+.task-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.task-badge-create {
+    background: #4caf5020;
+    color: #4caf50;
+}
+
+.task-badge-update {
+    background: #2196f320;
+    color: #2196f3;
+}
+
+.task-badge-complete {
+    background: #4caf5030;
+    color: #4caf50;
+}
+
+.task-title {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.task-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.task-status-line {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.task-raw {
+    font-family: monospace;
+    font-size: 11px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    color: var(--text-secondary);
+}
+
 /* react-markdown code block overrides */
 pre {
     background: var(--code-bg);

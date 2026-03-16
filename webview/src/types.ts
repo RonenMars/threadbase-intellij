@@ -1,5 +1,11 @@
 export type MessageRole = 'user' | 'assistant';
 
+export interface ToolUseBlock {
+    id: string;
+    name: string;
+    input: Record<string, unknown>;
+}
+
 export interface MessageMetadata {
     model: string | null;
     stopReason: string | null;
@@ -10,6 +16,7 @@ export interface MessageMetadata {
     gitBranch: string | null;
     version: string | null;
     toolUses: string[] | null;
+    toolUseBlocks: ToolUseBlock[] | null;
 }
 
 export interface ConversationMessage {
