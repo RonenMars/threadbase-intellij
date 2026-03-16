@@ -277,4 +277,43 @@ class ConversationScannerTest {
         assertEquals(1, results.size, "Corrupted-mid-file should still produce a result")
         assertEquals(2, results[0].messageCount, "Should have 2 messages (corrupted line skipped)")
     }
+
+    @Test
+    fun `scanAllMeta populates gitBranch when git HEAD is present`(@TempDir tempDir: Path) = runBlocking {
+        // Create a fake git repo with HEAD pointing to "feature/test-branch"
+        val fakeProjectDir = tempDir.resolve("my-project")
+        fakeProjectDir.createDirectories()
+        val gitDir = fakeProjectDir.resolve(".git")
+        gitDir.createDirectories()
+        gitDir.resolve("HEAD").createFile().writeText("ref: refs/heads/feature/test-branch\n")
+
+        // Create projects dir with the JSONL pointing to fakeProjectDir as cwd
+        val projectsDir = tempDir.resolve("projects")
+        val projectDir = projectsDir.resolve("-tmp-my-project")
+        projectDir.createDirectories()
+        val content = """{"type":"user","message":{"content":[{"type":"text","text":"Hello"}]},"timestamp":"2025-01-15T10:00:00.000Z","sessionId":"sess-git","cwd":"${fakeProjectDir}"}"""
+        projectDir.resolve("sess-git.jsonl").createFile().writeText(content)
+
+        val scanner = ConversationScanner()
+        val results = scanner.scanAllMeta(listOf(Pair(projectsDir, "default")))
+
+        assertEquals(1, results.size)
+        assertEquals("feature/test-branch", results[0].gitBranch, "Should read branch from .git/HEAD")
+    }
+
+    @Test
+    fun `scanAllMeta sets gitBranch to null when no git repo found`(@TempDir tempDir: Path) = runBlocking {
+        // JSONL points to a directory with no .git folder
+        val projectsDir = tempDir.resolve("projects")
+        val projectDir = projectsDir.resolve("-tmp-no-git-project")
+        projectDir.createDirectories()
+        val content = """{"type":"user","message":{"content":[{"type":"text","text":"Hello"}]},"timestamp":"2025-01-15T10:00:00.000Z","sessionId":"sess-nogit","cwd":"${tempDir.resolve("no-git-dir")}"}"""
+        projectDir.resolve("sess-nogit.jsonl").createFile().writeText(content)
+
+        val scanner = ConversationScanner()
+        val results = scanner.scanAllMeta(listOf(Pair(projectsDir, "default")))
+
+        assertEquals(1, results.size)
+        assertNull(results[0].gitBranch, "gitBranch should be null when no .git directory found")
+    }
 }
