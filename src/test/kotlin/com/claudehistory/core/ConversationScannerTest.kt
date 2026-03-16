@@ -224,4 +224,57 @@ class ConversationScannerTest {
 
         assertTrue(results.isEmpty(), "memory directory should be skipped")
     }
+
+    @Test
+    fun `scanAllMeta handles Unicode content correctly`(@TempDir tempDir: Path) = runBlocking {
+        val unicodeContent = listOf(
+            """{"type":"user","message":{"content":[{"type":"text","text":"日本語のテスト: こんにちは世界！ 🎉 Ünïcödé tëxt"}]},"timestamp":"2025-01-15T10:00:00.000Z","sessionId":"sess-unicode","cwd":"/my/project"}""",
+            """{"type":"assistant","message":{"content":[{"type":"text","text":"Voici la réponse en français avec des accents: é, à, ü, ñ, 中文, 한국어, العربية"}]},"timestamp":"2025-01-15T10:00:05.000Z","sessionId":"sess-unicode"}"""
+        ).joinToString("\n")
+        val (projectsDir, _) = createFakeProjectsDir(tempDir, sessionFileName = "unicode.jsonl", content = unicodeContent)
+
+        val scanner = ConversationScanner()
+        val results = scanner.scanAllMeta(listOf(Pair(projectsDir, "default")))
+
+        assertEquals(1, results.size, "Unicode file should produce one result")
+        assertEquals(2, results[0].messageCount, "Should have 2 messages")
+        assertTrue(results[0].preview.isNotBlank(), "Preview should be non-blank for Unicode content")
+    }
+
+    @Test
+    fun `scanAllMeta handles message longer than 10000 chars without error`(@TempDir tempDir: Path) = runBlocking {
+        val longText = "A".repeat(15000)
+        val content = listOf(
+            """{"type":"user","message":{"content":[{"type":"text","text":"$longText"}]},"timestamp":"2025-01-15T10:00:00.000Z","sessionId":"sess-large","cwd":"/my/project"}""",
+            """{"type":"assistant","message":{"content":[{"type":"text","text":"Short reply."}]},"timestamp":"2025-01-15T10:00:05.000Z","sessionId":"sess-large"}"""
+        ).joinToString("\n")
+        val (projectsDir, _) = createFakeProjectsDir(tempDir, sessionFileName = "large.jsonl", content = content)
+
+        val scanner = ConversationScanner()
+        val results = scanner.scanAllMeta(listOf(Pair(projectsDir, "default")))
+
+        assertEquals(1, results.size, "Large message file should produce one result without error")
+        assertEquals(2, results[0].messageCount)
+        // preview is capped at 200 chars
+        assertTrue(results[0].preview.length <= 200, "Preview should be capped at 200 chars")
+        // contentSnippet is capped at 5000 chars
+        assertTrue(results[0].contentSnippet.length <= 5000, "contentSnippet should be capped at 5000 chars")
+    }
+
+    @Test
+    fun `scanAllMeta handles corrupted line mid-file correctly`(@TempDir tempDir: Path) = runBlocking {
+        val content = listOf(
+            """{"type":"user","message":{"content":[{"type":"text","text":"Start of conversation"}]},"timestamp":"2025-01-15T10:00:00.000Z","sessionId":"sess-corrupt","cwd":"/my/project"}""",
+            // Simulates a corrupted/truncated line in the middle
+            """{"type":"assistant","message":{"content":CORRUPTED_JSON_HERE""",
+            """{"type":"assistant","message":{"content":[{"type":"text","text":"End of conversation"}]},"timestamp":"2025-01-15T10:00:10.000Z","sessionId":"sess-corrupt"}"""
+        ).joinToString("\n")
+        val (projectsDir, _) = createFakeProjectsDir(tempDir, sessionFileName = "corrupt.jsonl", content = content)
+
+        val scanner = ConversationScanner()
+        val results = scanner.scanAllMeta(listOf(Pair(projectsDir, "default")))
+
+        assertEquals(1, results.size, "Corrupted-mid-file should still produce a result")
+        assertEquals(2, results[0].messageCount, "Should have 2 messages (corrupted line skipped)")
+    }
 }

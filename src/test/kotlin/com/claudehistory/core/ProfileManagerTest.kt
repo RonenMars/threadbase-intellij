@@ -16,10 +16,16 @@ class ProfileManagerTest {
 
     private val json = Json { prettyPrint = true }
 
+    /**
+     * Returns a non-existent path to use as the sharedProfilesFile override, ensuring
+     * tests are isolated from any real ~/.config/threadbase/profiles.json on the machine.
+     */
+    private fun noSharedProfiles(tempDir: Path): Path = tempDir.resolve("no-shared-profiles.json")
+
     @Test
     fun `loadProfiles with nonexistent dir returns default profile`(@TempDir tempDir: Path) {
         val nonexistent = tempDir.resolve("doesnotexist")
-        val result = ProfileManager.loadProfiles(nonexistent)
+        val result = ProfileManager.loadProfiles(nonexistent, sharedProfilesFile = noSharedProfiles(tempDir))
         assertEquals(1, result.profiles.size)
         assertEquals("default", result.profiles[0].id)
     }
@@ -36,7 +42,7 @@ class ProfileManagerTest {
         val config = ProfilesConfig(listOf(profile))
         tempDir.resolve("profiles.json").writeText(json.encodeToString(config))
 
-        val result = ProfileManager.loadProfiles(tempDir)
+        val result = ProfileManager.loadProfiles(tempDir, sharedProfilesFile = noSharedProfiles(tempDir))
         assertEquals(1, result.profiles.size)
         assertEquals("work", result.profiles[0].id)
         assertEquals("Work", result.profiles[0].label)
@@ -45,7 +51,7 @@ class ProfileManagerTest {
     @Test
     fun `loadProfiles with malformed profiles json returns default profile`(@TempDir tempDir: Path) {
         tempDir.resolve("profiles.json").writeText("not valid json {{{")
-        val result = ProfileManager.loadProfiles(tempDir)
+        val result = ProfileManager.loadProfiles(tempDir, sharedProfilesFile = noSharedProfiles(tempDir))
         assertEquals(1, result.profiles.size)
         assertEquals("default", result.profiles[0].id)
     }
@@ -54,7 +60,7 @@ class ProfileManagerTest {
     fun `loadProfiles with empty profiles list in JSON returns default profile`(@TempDir tempDir: Path) {
         val config = ProfilesConfig(emptyList())
         tempDir.resolve("profiles.json").writeText(json.encodeToString(config))
-        val result = ProfileManager.loadProfiles(tempDir)
+        val result = ProfileManager.loadProfiles(tempDir, sharedProfilesFile = noSharedProfiles(tempDir))
         assertEquals(1, result.profiles.size)
         assertEquals("default", result.profiles[0].id)
     }

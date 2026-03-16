@@ -31,9 +31,13 @@ object ProfileManager {
     /**
      * Load profiles. Checks the shared ~/.config/threadbase/profiles.json first;
      * falls back to the app-specific storageDir/profiles.json.
+     *
+     * @param storageDir app-specific storage directory (fallback profiles.json location)
+     * @param sharedProfilesFile override for the shared profiles path; defaults to SHARED_PROFILES_FILE.
+     *   Pass a non-existent path in tests to isolate them from the developer's real profiles.
      */
-    fun loadProfiles(storageDir: Path): ProfilesConfig {
-        loadFromFile(SHARED_PROFILES_FILE)?.let { return it }
+    fun loadProfiles(storageDir: Path, sharedProfilesFile: Path = SHARED_PROFILES_FILE): ProfilesConfig {
+        loadFromFile(sharedProfilesFile)?.let { return it }
         return loadFromFile(storageDir.resolve("profiles.json")) ?: ProfilesConfig(listOf(DEFAULT_PROFILE))
     }
 

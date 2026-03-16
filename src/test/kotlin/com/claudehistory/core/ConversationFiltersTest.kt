@@ -130,4 +130,23 @@ class ConversationFiltersTest {
         assertEquals("alpha", result[0].projectName)
         assertEquals("gamma", result[3].projectName)
     }
+
+    @Test
+    fun `applySorting LEAST_MESSAGES lowest messageCount first`() {
+        val result = ConversationFilters.applySorting(items, SortOption.LEAST_MESSAGES)
+        assertEquals("thirtyfive-days", result[0].id) // messageCount = 1
+        assertEquals("today", result[3].id) // messageCount = 10
+    }
+
+    @Test
+    fun `applyFilters with dateRange ALL includes all items`() {
+        val result = ConversationFilters.applyFilters(items, FilterOptions(dateRange = DateRangeOption.ALL))
+        assertEquals(4, result.size)
+    }
+
+    @Test
+    fun `applyFilters on empty list returns empty list`() {
+        val result = ConversationFilters.applyFilters(emptyList(), FilterOptions())
+        assertTrue(result.isEmpty())
+    }
 }
