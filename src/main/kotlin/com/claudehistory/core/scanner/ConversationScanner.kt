@@ -232,6 +232,7 @@ class ConversationScanner {
 
         val projectPath = if (cwd.isNotEmpty()) cwd else fallbackProjectName
         val preview = previewParts.joinToString(" ").take(PREVIEW_MAX)
+        val gitBranch = readGitBranch(projectPath)
 
         ConversationMeta(
             id = filePath.toString(),
@@ -248,7 +249,8 @@ class ConversationScanner {
             contentSnippet = snippetParts.joinToString(" "),
             lastMessageSender = lastSender,
             account = account,
-            model = model
+            model = model,
+            gitBranch = gitBranch
         )
     }
 
@@ -292,6 +294,36 @@ class ConversationScanner {
             .replace(Regex("[^\\S\\n]+"), " ")
             .replace(Regex("\\n{3,}"), "\n\n")
             .trim()
+    }
+
+    /**
+     * Read the current git branch from .git/HEAD at the given project path.
+     * Returns the branch name (e.g. "main") or null if not resolvable.
+     * Walks up parent directories to find a .git/HEAD file (handles worktrees and submodules).
+     */
+    private fun readGitBranch(projectPath: String): String? {
+        if (projectPath.isBlank()) return null
+        return try {
+            var dir = Path.of(projectPath)
+            var depth = 0
+            while (depth < 6 && dir.parent != null) {
+                val headFile = dir.resolve(".git").resolve("HEAD")
+                if (headFile.isRegularFile()) {
+                    val content = headFile.toFile().readText().trim()
+                    // Format: "ref: refs/heads/main"
+                    return if (content.startsWith("ref: refs/heads/")) {
+                        content.removePrefix("ref: refs/heads/")
+                    } else {
+                        null // detached HEAD — don't show a branch name
+                    }
+                }
+                dir = dir.parent
+                depth++
+            }
+            null
+        } catch (_: Exception) {
+            null
+        }
     }
 
     fun decodeProjectName(encoded: String): String {

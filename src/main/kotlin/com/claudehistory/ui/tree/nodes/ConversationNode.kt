@@ -25,8 +25,13 @@ class ConversationNode(
 
         presentation.addText(title, SimpleTextAttributes.REGULAR_ATTRIBUTES)
         presentation.addText("  $date", SimpleTextAttributes.GRAYED_ATTRIBUTES)
+        if (meta.gitBranch != null) {
+            presentation.addText("  ${meta.gitBranch}", SimpleTextAttributes.GRAYED_SMALL_ATTRIBUTES)
+        }
         presentation.setIcon(AllIcons.FileTypes.Text)
-        presentation.tooltip = "Session: ${meta.sessionId}\nProject: ${meta.projectPath}\nMessages: ${meta.messageCount}"
+
+        val tooltipBranch = if (meta.gitBranch != null) "\nBranch: ${meta.gitBranch}" else ""
+        presentation.tooltip = "Session: ${meta.sessionId}\nProject: ${meta.projectPath}\nMessages: ${meta.messageCount}$tooltipBranch"
     }
 
     /** sortKey uses ISO-8601 timestamp — lexicographic order equals chronological order. */
