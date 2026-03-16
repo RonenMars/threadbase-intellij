@@ -7,6 +7,19 @@
         Find past conversations, view full threads with syntax highlighting, and resume sessions in the terminal.
     ]]></description>
 
+    <change-notes><![CDATA[
+        <b>1.0.0</b> — Milestone 1 Release
+        <ul>
+            <li>Browse, search, and filter Claude Code conversation history in a dedicated tool window</li>
+            <li>JCEF-powered conversation viewer with syntax highlighting and message rendering</li>
+            <li>Resume conversations directly in the IDE terminal (claude --resume)</li>
+            <li>Export conversations as Markdown, JSON, or plain text</li>
+            <li>Profile support for multiple Claude accounts</li>
+            <li>Ctrl+Shift+H shortcut to focus the search field</li>
+            <li>Context menu: Open, Resume in Terminal, Export, Copy Session ID</li>
+        </ul>
+    ]]></change-notes>
+
     <!-- Required for all modern plugins; enables cross-IDE compatibility (WebStorm + IDEA) -->
     <depends>com.intellij.modules.platform</depends>
     <!-- Terminal integration (bundled plugin; required for Phase 7 resume feature) -->
