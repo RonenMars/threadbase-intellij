@@ -1,9 +1,9 @@
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.1.21"
-    id("org.jetbrains.intellij.platform") version "2.12.0"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.1.21"
+    id("org.jetbrains.kotlin.jvm") version "2.3.10"
+    id("org.jetbrains.intellij.platform") version "2.13.1"
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.3.10"
 }
 
 group = "com.claudehistory"
@@ -26,13 +26,13 @@ dependencies {
     }
 
     // Serialization — NOT bundled by platform
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.10.0")
 
     // Coroutines — DO NOT add as implementation; bundled by platform (intellij-deps-kotlinx.coroutines)
     // Adding it would create a duplicate on the classpath and cause ClassCastException
 
     // Testing
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.14.3")
     testImplementation("io.mockk:mockk:1.14.9") {
         // Exclude coroutines — platform bundles its own patched version; adding it causes NoSuchMethodError
         exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
@@ -42,9 +42,9 @@ dependencies {
     testRuntimeOnly("org.opentest4j:opentest4j:1.3.0")
     testImplementation("junit:junit:4.13.2")
     // Required by Gradle 9 when using useJUnitPlatform() — not included transitively
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.14.3")
     // Required to run JUnit 4 (BasePlatformTestCase) tests via useJUnitPlatform()
-    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.11.4")
+    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.14.3")
 }
 
 kotlin {
