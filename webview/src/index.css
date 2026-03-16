@@ -129,6 +129,46 @@ body {
     overflow-y: auto;
 }
 
+/* Message navigation highlight pulse */
+@keyframes highlightPulse {
+    0%   { background-color: var(--accent-color); opacity: 0.25; }
+    100% { opacity: 0; }
+}
+
+.message-highlight {
+    animation: highlightPulse 1.2s ease-out;
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Token/model metadata footer */
+.message-metadata-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-color);
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.metadata-model {
+    font-style: italic;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metadata-tokens {
+    font-family: monospace;
+}
+
+.metadata-stop-reason {
+    opacity: 0.75;
+}
+
 /* react-markdown code block overrides */
 pre {
     background: var(--code-bg);
