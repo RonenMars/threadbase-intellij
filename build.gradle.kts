@@ -90,7 +90,7 @@ tasks {
         commandLine("npm", "run", "build")
         inputs.dir("webview/src")
         inputs.file("webview/package.json")
-        inputs.file("webview/vite.config.ts")
+        inputs.file("webview/vite.config.mts")
         outputs.dir("src/main/resources/webview")
     }
 

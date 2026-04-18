@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 /* Theme variables — injected data-theme attribute by Kotlin injectBridge() */
 :root {
     --bg-primary: #ffffff;

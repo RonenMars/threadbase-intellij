@@ -4,6 +4,7 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { ConversationMessage, ToolUseBlock } from '../types';
 import { TaskToolCard } from './TaskToolCard';
+import { ToolInvocationBadge } from '@threadbase/ui';
 
 const TASK_TOOL_NAMES = new Set(['Task', 'TodoWrite', 'TodoRead']);
 
@@ -18,6 +19,7 @@ export const MessageCard = forwardRef<HTMLDivElement, Props>(({ message }, ref) 
 
     // Separate Task/TodoWrite/TodoRead tool blocks from other tool blocks
     const taskBlocks = meta?.toolUseBlocks?.filter((b: ToolUseBlock) => TASK_TOOL_NAMES.has(b.name)) ?? [];
+    const otherBlocks = meta?.toolUseBlocks?.filter((b: ToolUseBlock) => !TASK_TOOL_NAMES.has(b.name)) ?? [];
 
     return (
         <div className="message-card" data-role={message.type} ref={ref}>
@@ -25,6 +27,9 @@ export const MessageCard = forwardRef<HTMLDivElement, Props>(({ message }, ref) 
             {taskBlocks.map((block: ToolUseBlock, i: number) => (
                 <TaskToolCard key={block.id || i} block={block} />
             ))}
+            {otherBlocks.length > 0 && (
+                <ToolInvocationBadge blocks={otherBlocks} />
+            )}
             {message.content ? (
                 <ReactMarkdown
                     components={{

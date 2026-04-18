@@ -1,10 +1,8 @@
-export type MessageRole = 'user' | 'assistant';
+import type { ToolUseBlock } from '@threadbase/core';
 
-export interface ToolUseBlock {
-    id: string;
-    name: string;
-    input: Record<string, unknown>;
-}
+export type { ToolUseBlock };
+
+export type MessageRole = 'user' | 'assistant';
 
 export interface MessageMetadata {
     model: string | null;
