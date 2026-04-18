@@ -1,0 +1,19 @@
+/* Threadbase UI theme mapping — IntelliJ (maps to existing CSS variables) */
+:root {
+  --tb-text: var(--text-primary);
+  --tb-text-muted: var(--text-secondary);
+  --tb-bg: var(--bg-primary);
+  --tb-bg-surface: var(--tool-bg);
+  --tb-bg-surface-hover: var(--bg-secondary);
+  --tb-border: var(--border-color);
+  --tb-diff-added-bg: rgba(74, 222, 128, 0.1);
+  --tb-diff-added-text: #4ade80;
+  --tb-diff-removed-bg: rgba(248, 113, 113, 0.1);
+  --tb-diff-removed-text: #f87171;
+  --tb-code-bg: var(--code-bg);
+  --tb-code-text: var(--text-primary);
+  --tb-accent: var(--accent-color);
+  --tb-success: #4caf50;
+  --tb-error: #ef4444;
+  --tb-warning: #fbbf24;
+}
