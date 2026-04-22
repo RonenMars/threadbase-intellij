@@ -1,6 +1,7 @@
 package com.claudehistory.services
 
 import com.claudehistory.core.model.DateRangeOption
+import com.claudehistory.core.model.HistoryMessageDisplay
 import com.claudehistory.core.model.SortOption
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.PersistentStateComponent
@@ -18,6 +19,7 @@ class HistorySettings : PersistentStateComponent<HistorySettings.State> {
         var dateRange: String = "ALL"
         var lastSearchQuery: String = ""
         var defaultProfile: String = "default"
+        var historyMessageDisplay: String = "FIRST"
     }
 
     private var myState = State()
@@ -64,5 +66,15 @@ class HistorySettings : PersistentStateComponent<HistorySettings.State> {
         get() = myState.defaultProfile
         set(value) {
             myState.defaultProfile = value
+        }
+
+    var historyMessageDisplay: HistoryMessageDisplay
+        get() = try {
+            HistoryMessageDisplay.valueOf(myState.historyMessageDisplay)
+        } catch (e: IllegalArgumentException) {
+            HistoryMessageDisplay.FIRST
+        }
+        set(value) {
+            myState.historyMessageDisplay = value.name
         }
 }

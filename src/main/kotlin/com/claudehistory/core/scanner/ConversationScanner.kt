@@ -5,6 +5,7 @@ import com.claudehistory.core.model.ConversationMeta
 import com.claudehistory.core.model.ConversationMessage
 import com.claudehistory.core.model.MessageMetadata
 import com.claudehistory.core.model.MessageRole
+import com.claudehistory.core.model.MessageSnapshot
 import com.claudehistory.core.model.ToolUseBlock
 import com.intellij.openapi.diagnostic.thisLogger
 import kotlinx.coroutines.Dispatchers
@@ -165,6 +166,8 @@ class ConversationScanner {
         val SNIPPET_MAX = 5000
         val PREVIEW_MAX = 200
         var model: String? = null
+        var firstMessage: MessageSnapshot? = null
+        var lastMessage: MessageSnapshot? = null
 
         Files.newBufferedReader(filePath).use { reader ->
             reader.lineSequence().forEach { line ->
@@ -213,6 +216,12 @@ class ConversationScanner {
                     lastSender = if (type == "user") MessageRole.user else MessageRole.assistant
 
                     if (content.isNotBlank()) {
+                        val ts = entry["timestamp"]?.jsonPrimitive?.contentOrNull ?: ""
+                        if (firstMessage == null) {
+                            firstMessage = MessageSnapshot(text = content.take(200), timestamp = ts)
+                        }
+                        lastMessage = MessageSnapshot(text = content.take(200), timestamp = ts)
+
                         val currentPreviewLen = previewParts.sumOf { it.length }
                         if (currentPreviewLen < PREVIEW_MAX) {
                             previewParts.add(content)
@@ -250,7 +259,9 @@ class ConversationScanner {
             lastMessageSender = lastSender,
             account = account,
             model = model,
-            gitBranch = gitBranch
+            gitBranch = gitBranch,
+            firstMessage = firstMessage,
+            lastMessage = lastMessage
         )
     }
 

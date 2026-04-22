@@ -14,7 +14,14 @@ enum class MessageRole {
     assistant
 }
 
-// 2. ConversationMeta — 14 fields matching VSCode types.ts
+// 2. MessageSnapshot — first/last message preview
+@Serializable
+data class MessageSnapshot(
+    val text: String,
+    val timestamp: String
+)
+
+// 3. ConversationMeta — 14 fields matching VSCode types.ts
 @Serializable
 data class ConversationMeta(
     val id: String,
@@ -30,7 +37,9 @@ data class ConversationMeta(
     val lastMessageSender: MessageRole,
     val account: String,
     val model: String? = null,       // LLM model from first assistant message metadata
-    val gitBranch: String? = null    // Git branch read from .git/HEAD at project path
+    val gitBranch: String? = null,   // Git branch read from .git/HEAD at project path
+    val firstMessage: MessageSnapshot? = null,
+    val lastMessage: MessageSnapshot? = null
 )
 
 // 3. ContentBlock sealed class with type discriminator
@@ -123,7 +132,10 @@ data class ProfilesConfig(
     val profiles: List<Profile>
 )
 
-// 10. ExportFormat
+// 10. HistoryMessageDisplay
+enum class HistoryMessageDisplay { FIRST, LAST }
+
+// 11. ExportFormat
 enum class ExportFormat { MARKDOWN, JSON, TEXT }
 
 // 11. SortOption
