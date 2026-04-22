@@ -1,6 +1,8 @@
 package com.claudehistory.ui.tree.nodes
 
 import com.claudehistory.core.model.ConversationMeta
+import com.claudehistory.core.model.HistoryMessageDisplay
+import com.claudehistory.services.HistorySettings
 import com.intellij.icons.AllIcons
 import com.intellij.ide.projectView.PresentationData
 import com.intellij.ui.SimpleTextAttributes
@@ -20,7 +22,18 @@ class ConversationNode(
     override fun buildChildren(): Array<SimpleNode> = NO_CHILDREN
 
     override fun update(presentation: PresentationData) {
-        val title = if (meta.preview.isBlank()) "Untitled conversation" else meta.preview.take(60)
+        val settings = HistorySettings.getInstance()
+        val preferredMsg = if (settings.historyMessageDisplay == HistoryMessageDisplay.LAST) {
+            meta.lastMessage ?: meta.firstMessage
+        } else {
+            meta.firstMessage ?: meta.lastMessage
+        }
+
+        val title = when {
+            preferredMsg != null -> preferredMsg.text.take(60)
+            meta.preview.isNotBlank() -> meta.preview.take(60)
+            else -> "Untitled conversation"
+        }
         val date = formatRelativeDate(meta.timestamp)
 
         presentation.addText(title, SimpleTextAttributes.REGULAR_ATTRIBUTES)
@@ -31,11 +44,23 @@ class ConversationNode(
         presentation.setIcon(AllIcons.FileTypes.Text)
 
         val tooltipBranch = if (meta.gitBranch != null) "\nBranch: ${meta.gitBranch}" else ""
-        presentation.tooltip = "Session: ${meta.sessionId}\nProject: ${meta.projectPath}\nMessages: ${meta.messageCount}$tooltipBranch"
+        val tooltipStart = if (meta.firstMessage != null) "\nStarted: ${formatTimestamp(meta.firstMessage.timestamp)}" else ""
+        val tooltipLast = if (meta.lastMessage != null) "\nLast: ${formatTimestamp(meta.lastMessage.timestamp)}" else ""
+        presentation.tooltip = "Session: ${meta.sessionId}\nProject: ${meta.projectPath}\nMessages: ${meta.messageCount}$tooltipBranch$tooltipStart$tooltipLast"
     }
 
     /** sortKey uses ISO-8601 timestamp — lexicographic order equals chronological order. */
     override val sortKey: String get() = meta.timestamp
+
+    private fun formatTimestamp(iso: String): String {
+        return try {
+            val instant = Instant.parse(iso)
+            val local = java.time.LocalDateTime.ofInstant(instant, java.time.ZoneId.systemDefault())
+            local.format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+        } catch (_: Exception) {
+            iso
+        }
+    }
 
     private fun formatRelativeDate(timestamp: String): String {
         return try {
