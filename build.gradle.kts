@@ -26,7 +26,7 @@ dependencies {
     }
 
     // Serialization — NOT bundled by platform
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.10.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
 
     // Coroutines — DO NOT add as implementation; bundled by platform (intellij-deps-kotlinx.coroutines)
     // Adding it would create a duplicate on the classpath and cause ClassCastException
