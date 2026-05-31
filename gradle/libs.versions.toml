@@ -3,7 +3,7 @@ kotlin = "2.1.21"
 intellij-platform = "2.12.0"
 lucene = "9.12.3"
 kotlinx-serialization = "1.7.3"
-junit-jupiter = "5.11.4"
+junit-jupiter = "6.1.0"
 mockk = "1.14.9"
 opentest4j = "1.3.0"
 

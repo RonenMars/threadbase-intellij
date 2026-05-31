@@ -32,7 +32,7 @@ dependencies {
     // Adding it would create a duplicate on the classpath and cause ClassCastException
 
     // Testing
-    testImplementation("org.junit.jupiter:junit-jupiter:5.14.3")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.0")
     testImplementation("io.mockk:mockk:1.14.9") {
         // Exclude coroutines — platform bundles its own patched version; adding it causes NoSuchMethodError
         exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
