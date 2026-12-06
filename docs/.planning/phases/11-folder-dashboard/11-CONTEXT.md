@@ -1,5 +1,7 @@
 # Phase 11: Folder Dashboard
 
+Tracked in [#13](https://github.com/RonenMars/threadbase-intellij/issues/13).
+
 ## Goal
 
 Provide a rich, tab-based folder view that adds genuine value over the sidebar tree —
