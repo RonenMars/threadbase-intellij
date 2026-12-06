@@ -114,6 +114,8 @@
 
 ### Folder List Panel
 
+Tracked in [#13](https://github.com/RonenMars/threadbase-intellij/issues/13).
+
 - **FLDR-01**: Second JCEF panel for browsing conversations within a specific folder
 - **FLDR-02**: Folder list supports sort and date range filtering
 - **FLDR-03**: Active terminal sessions highlighted in folder list
@@ -121,8 +123,8 @@
 ### Enhanced Browsing
 
 - **EBRS-01**: Worktree branch name displayed alongside conversation entries
-- **EBRS-02**: Auto-scope tree to current open project on tool window open
-- **EBRS-03**: Full-text search within a single conversation (highlight matches)
+- **EBRS-02**: Auto-scope tree to current open project on tool window open. Tracked in [#14](https://github.com/RonenMars/threadbase-intellij/issues/14).
+- **EBRS-03**: Full-text search within a single conversation (highlight matches). Tracked in [#15](https://github.com/RonenMars/threadbase-intellij/issues/15).
 
 ## Out of Scope
 

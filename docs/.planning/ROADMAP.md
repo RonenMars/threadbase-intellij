@@ -201,6 +201,9 @@ Plans:
 **Plans**: TBD
 
 ### Phase 9: Testing
+
+Tracked in [#16](https://github.com/RonenMars/threadbase-intellij/issues/16).
+
 **Goal**: Core layer unit test coverage at ≥90% (Kover), service integration tests via BasePlatformTestCase, edge cases verified — delivering confidence for Marketplace release
 **Depends on**: Phase 3 (service layer complete), Phase 5 (JCEF fallback path testable)
 **Requirements**: QUAL-01, QUAL-02, QUAL-03
@@ -215,6 +218,9 @@ Plans:
 **Plans**: TBD
 
 ### Phase 10: Build, Signing, Release
+
+Tracked in [#18](https://github.com/RonenMars/threadbase-intellij/issues/18).
+
 **Goal**: Plugin ZIP signed with valid certificate, `verifyPlugin` passes with no deprecated API warnings, JetBrains Marketplace publishing configured
 **Depends on**: Phase 9 (tests passing), Phase 8 (feature complete)
 **Requirements**: QUAL-04, QUAL-05
