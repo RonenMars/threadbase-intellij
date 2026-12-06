@@ -218,6 +218,9 @@ Tracked in [#16](https://github.com/RonenMars/threadbase-intellij/issues/16).
 **Plans**: TBD
 
 ### Phase 10: Build, Signing, Release
+
+Tracked in [#18](https://github.com/RonenMars/threadbase-intellij/issues/18).
+
 **Goal**: Plugin ZIP signed with valid certificate, `verifyPlugin` passes with no deprecated API warnings, JetBrains Marketplace publishing configured
 **Depends on**: Phase 9 (tests passing), Phase 8 (feature complete)
 **Requirements**: QUAL-04, QUAL-05
