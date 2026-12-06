@@ -7,7 +7,6 @@ import com.claudehistory.core.model.MessageMetadata
 import com.claudehistory.core.model.MessageRole
 import com.claudehistory.core.model.MessageSnapshot
 import com.claudehistory.core.model.ToolUseBlock
-import com.intellij.openapi.diagnostic.thisLogger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -351,7 +350,7 @@ class ConversationScanner {
         conversationCache[id]?.let { return it }
 
         val meta = metaCache[id] ?: sessionIdIndex[id] ?: run {
-            thisLogger().warn("ConversationScanner: loadConversation miss for '$id' — metaCache.size=${metaCache.size}, sessionIdIndex.size=${sessionIdIndex.size}, knownInIndex=${sessionIdIndex.containsKey(id)}")
+            java.util.logging.Logger.getLogger(ConversationScanner::class.java.name).warning("ConversationScanner: loadConversation miss for '$id' — metaCache.size=${metaCache.size}, sessionIdIndex.size=${sessionIdIndex.size}, knownInIndex=${sessionIdIndex.containsKey(id)}")
             return null
         }
 
