@@ -21,6 +21,13 @@ jobs:
           java-version: '21'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install webview dependencies
+        run: npm ci
+        working-directory: webview
       - name: Sign and publish plugin
         run: ./gradlew signPlugin publishPlugin
         env:
